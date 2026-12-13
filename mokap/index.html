@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mokaplar: Güç Plast ve Kardelen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<style>
+/* VOICE: a calm studio proof sheet for a packaging designer, Neta Plastik's own colours.
+   IDEA: a print proof laid out on the light table, with the live model as the main sheet.
+   PICTURE: the turning 3D pack, large, first.
+   COLOUR and TYPE: navy #24245E ink, white ground, Güç Plast green tint; Outfit throughout.
+   LAYOUT: viewer on top, stills in a row, comparison and notes below. */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#14142E);--ink:light-dark(#24245E,#ECECF6);--muted:light-dark(#5B5B70,#B4B4CC);--soft:light-dark(#F3F3F6,#1E1E40);--line:light-dark(#E2E2EA,#33335C);--tint:light-dark(#EFF6DA,#26331A);--btn:light-dark(#24245E,#ECECF6);--btnink:light-dark(#FFFFFF,#14142E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Outfit',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stripe{display:flex;height:6px}.stripe i{flex:1}
+.top{padding-top:36px;padding-bottom:20px;display:flex;flex-direction:column;gap:10px}
+.top h1{font-size:clamp(32px,4.4vw,48px);letter-spacing:-.01em}
+.top p{margin:0;color:var(--muted);max-width:68ch}
+</style>
+<div class="stripe" aria-hidden="true"><i style="background:#3B5A3E"></i><i style="background:#B5D65F"></i><i style="background:#1C4D92"></i><i style="background:#EF6840"></i></div>
+<header class="wrap top">
+<h1>Mokaplar: Güç Plast ve Kardelen</h1>
+<p>22 çöp torbası ambalajı, baskı dosyalarındaki gerçek ölçüleriyle 3D modele sarıldı. Aynı modellerden hem sitede dönen 3D hem de şeffaf zeminli sabit render çıkıyor.</p>
+</header>
+
+<style>
+.viewer{background:var(--soft);border-radius:28px;overflow:hidden;position:relative}
+.fig{position:relative;height:clamp(340px,52vw,560px);cursor:grab;touch-action:none}
+.fig:active{cursor:grabbing}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.status{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:15px;pointer-events:none;padding:20px;text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:16px 20px;border-top:1px solid var(--line)}
+.pick{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.pick select{font:inherit;font-weight:500;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:62vw}
+.hint{color:var(--muted);font-size:14px}
+.ghost{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #1C4D92;outline-offset:2px}
+</style>
+<section class="wrap" aria-labelledby="v-title">
+<h2 id="v-title" style="font-size:22px;margin:8px 0 14px">1 · Sitede dönen 3D</h2>
+<div class="viewer">
+<div class="fig" id="fig"><canvas id="cv" aria-label="Seçilen ambalajın döndürülebilir 3D modeli"></canvas><div class="status" id="status">3D model yükleniyor…</div></div>
+<div class="bar">
+<label class="pick">Ürün<select id="pick"><optgroup label="Güç Plast"><option value="guc_mini_j" selected>Mini · Jelatin</option><option value="guc_mini_k">Mini · Kağıt bant</option><option value="guc_orta_j">Orta · Jelatin</option><option value="guc_orta_k">Orta · Kağıt bant</option><option value="guc_buyuk_j">Büyük · Jelatin</option><option value="guc_buyuk_k">Büyük · Kağıt bant</option><option value="guc_battal_j">Battal · Jelatin</option><option value="guc_battal_k">Battal · Kağıt bant</option><option value="guc_jumbo_j">Jumbo · Jelatin</option><option value="guc_end300_k">Endüstriyel battal 300 gr · Kağıt bant</option><option value="guc_end400_k">Endüstriyel jumbo 400 gr · Kağıt bant</option><option value="guc_end500_k">Endüstriyel jumbo 500 gr · Kağıt bant</option></optgroup><optgroup label="Kardelen"><option value="kar_mini_j">Mini · Jelatin</option><option value="kar_mini_k">Mini · Kağıt bant</option><option value="kar_orta_j">Orta · Jelatin</option><option value="kar_orta_k">Orta · Kağıt bant</option><option value="kar_buyuk_j">Büyük · Jelatin</option><option value="kar_buyuk_k">Büyük · Kağıt bant</option><option value="kar_battal_j">Battal · Jelatin</option><option value="kar_battal_k">Battal · Kağıt bant</option><option value="kar_jumbo_j">Jumbo · Jelatin</option><option value="kar_jumbo_k">Jumbo · Kağıt bant</option></optgroup></select></label>
+<span class="hint">Sürükleyip çevirin, tekerlek ya da iki parmakla yakınlaştırın.</span>
+<button type="button" class="ghost" id="reset">Başa al</button>
+</div>
+</div>
+</section>
+
+<style>
+.gh{font-size:18px;margin:28px 0 12px;display:flex;gap:10px;align-items:baseline}.gh span{font-size:14px;font-weight:400;color:var(--muted)}
+.stills{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.still{margin:0;border-radius:20px;padding:16px 14px 12px;display:flex;flex-direction:column;gap:8px;background:var(--soft)}
+.still img{width:100%;aspect-ratio:16/10;object-fit:contain;display:block}
+.still figcaption{font-size:14px;color:var(--muted)}
+</style>
+<section class="wrap" aria-labelledby="s-title" style="padding-top:48px">
+<h2 id="s-title" style="font-size:22px;margin:0 0 6px">2 · Sabit renderlar</h2>
+<p style="margin:0;color:var(--muted);max-width:68ch">Zemin şeffaf: aynı görsel gri kartta da marka renginde kartta da kullanılabiliyor. Asıl dosyalar 2000 px.</p>
+<h3 class="gh">Güç Plast <span>12 ambalaj</span></h3><div class="stills"><figure class="still"><img src="render/all/guc_mini_j.webp" alt="Güç Plast mini boy çöp torbası, jelatin ambalaj" loading="lazy"><figcaption>Mini · Jelatin</figcaption></figure><figure class="still"><img src="render/all/guc_mini_k.webp" alt="Güç Plast mini boy çöp torbası, kağıt bant ambalaj" loading="lazy"><figcaption>Mini · Kağıt bant</figcaption></figure><figure class="still"><img src="render/all/guc_orta_j.webp" alt="Güç Plast orta boy çöp torbası, jelatin ambalaj" loading="lazy"><figcaption>Orta · Jelatin</figcaption></figure><figure class="still"><img src="render/all/guc_orta_k.webp" alt="Güç Plast orta boy çöp torbası, kağıt bant ambalaj" loading="lazy"><figcaption>Orta · Kağıt bant</figcaption></figure><figure class="still"><img src="render/all/guc_buyuk_j.webp" alt="Güç Plast büyük boy çöp torbası, jelatin ambalaj" loading="lazy"><figcaption>Büyük · Jelatin</figcaption></figure><figure class="still"><img src="render/all/guc_buyuk_k.webp" alt="Güç Plast büyük boy çöp torbası, kağıt bant ambalaj" loading="lazy"><figcaption>Büyük · Kağıt bant</figcaption></figure><figure class="still"><img src="render/all/guc_battal_j.webp" alt="Güç Plast battal boy çöp torbası, jelatin ambalaj" loading="lazy"><figcaption>Battal · Jelatin</figcaption></figure><figure class="still"><img src="render/all/guc_battal_k.webp" alt="Güç Plast battal boy çöp torbası, kağıt bant ambalaj" loading="lazy"><figcaption>Battal · Kağıt bant</figcaption></figure><figure class="still"><img src="render/all/guc_jumbo_j.webp" alt="Güç Plast jumbo boy çöp torbası, jelatin ambalaj" loading="lazy"><figcaption>Jumbo · Jelatin</figcaption></figure><figure class="still"><img src="render/all/guc_end300_k.webp" alt="Güç Plast endüstriyel battal 300 gr çöp torbası, kağıt bant" loading="lazy"><figcaption>Endüstriyel battal 300 gr · Kağıt bant</figcaption></figure><figure class="still"><img src="render/all/guc_end400_k.webp" alt="Güç Plast endüstriyel jumbo 400 gr çöp torbası, kağıt bant" loading="lazy"><figcaption>Endüstriyel jumbo 400 gr · Kağıt bant</figcaption></figure><figure class="still"><img src="render/all/guc_end500_k.webp" alt="Güç Plast endüstriyel jumbo 500 gr çöp torbası, kağıt bant" loading="lazy"><figcaption>Endüstriyel jumbo 500 gr · Kağıt bant</figcaption></figure></div><h3 class="gh">Kardelen <span>10 ambalaj</span></h3><div class="stills"><figure class="still"><img src="render/all/kar_mini_j.webp" alt="Kardelen mini boy çöp torbası, jelatin ambalaj" loading="lazy"><figcaption>Mini · Jelatin</figcaption></figure><figure class="still"><img src="render/all/kar_mini_k.webp" alt="Kardelen mini boy çöp torbası, kağıt bant ambalaj" loading="lazy"><figcaption>Mini · Kağıt bant</figcaption></figure><figure class="still"><img src="render/all/kar_orta_j.webp" alt="Kardelen orta boy çöp torbası, jelatin ambalaj" loading="lazy"><figcaption>Orta · Jelatin</figcaption></figure><figure class="still"><img src="render/all/kar_orta_k.webp" alt="Kardelen orta boy çöp torbası, kağıt bant ambalaj" loading="lazy"><figcaption>Orta · Kağıt bant</figcaption></figure><figure class="still"><img src="render/all/kar_buyuk_j.webp" alt="Kardelen büyük boy çöp torbası, jelatin ambalaj" loading="lazy"><figcaption>Büyük · Jelatin</figcaption></figure><figure class="still"><img src="render/all/kar_buyuk_k.webp" alt="Kardelen büyük boy çöp torbası, kağıt bant ambalaj" loading="lazy"><figcaption>Büyük · Kağıt bant</figcaption></figure><figure class="still"><img src="render/all/kar_battal_j.webp" alt="Kardelen battal boy çöp torbası, jelatin ambalaj" loading="lazy"><figcaption>Battal · Jelatin</figcaption></figure><figure class="still"><img src="render/all/kar_battal_k.webp" alt="Kardelen battal boy çöp torbası, kağıt bant ambalaj" loading="lazy"><figcaption>Battal · Kağıt bant</figcaption></figure><figure class="still"><img src="render/all/kar_jumbo_j.webp" alt="Kardelen jumbo boy çöp torbası, jelatin ambalaj" loading="lazy"><figcaption>Jumbo · Jelatin</figcaption></figure><figure class="still"><img src="render/all/kar_jumbo_k.webp" alt="Kardelen jumbo boy çöp torbası, kağıt bant ambalaj" loading="lazy"><figcaption>Jumbo · Kağıt bant</figcaption></figure></div>
+</section>
+
+<style>
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-size:14px;color:var(--muted);font-weight:500}
+.cmp tbody th{font-weight:600;width:22%}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 32px;margin:0;padding:0;list-style:none}
+.notes li{padding:14px 0;border-top:1px solid var(--line);color:var(--muted)}
+.notes b{color:var(--ink);font-weight:600;display:block}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack th,.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack tbody th{width:auto;padding-inline-start:0}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--muted)}}
+</style>
+<section class="wrap" aria-labelledby="c-title" style="padding:48px max(4vw,16px) 72px">
+<h2 id="c-title" style="font-size:22px;margin:0 0 14px">İki yöntem yan yana</h2>
+<table class="cmp stack">
+<thead><tr><th></th><th>Sabit render</th><th>Dönen 3D</th></tr></thead>
+<tbody>
+<tr><th>Sayfa hızı</th><td>Ürün başına bir WebP, yaklaşık 60–130 KB</td><td>Ürün sayfasında three.js (yaklaşık 170 KB) + doku, tıklanınca yüklenebilir</td></tr>
+<tr><th>Nerede</th><td>Ürün kartları, katalog, sosyal medya, pazaryerleri</td><td>Yalnızca ürün sayfası</td></tr>
+<tr><th>Yeni ürün</th><td>Dokuyu değiştirip bir komutla tüm açılar yeniden çıkar</td><td>Doku dosyasını eklemek yeterli</td></tr>
+<tr><th>Öneri</th><td>Her yerde kullanılır</td><td>Ürün sayfasında ek olarak, "3D'de çevir" düğmesiyle</td></tr>
+</tbody>
+</table>
+<h2 style="font-size:22px;margin:40px 0 6px">Notlar</h2>
+<ul class="notes">
+<li><b>Dosyalar</b>gucplast_kagit&amp;jelatin.pdf ve kardelen_kagit&amp;jelatin.pdf. Sayfalar gerçek ölçekte olduğu için film ve bant ölçüleri doğrudan sayfadan alındı (ör. Jumbo jelatin film 27,5 × 23,3 cm).</li>
+<li><b>Eksikler</b>Mini 30'lu dosyası Drive'da yok, Mini 40'lı kullanıldı. Güç Plast Jumbo'nun kağıt bandı baskı dosyasında yok.</li>
+<li><b>Rulo rengi</b>Torba renkleri bilinmediği için hepsinde açık mavi kullanıldı; ürün başına tek satırla değişir.</li>
+
+</ul>
+</section>
+
+
+<script type="module">
+{
+  const status = document.getElementById('status');
+  try {
+    const { OrbitControls } = await import('./vendor/OrbitControls.js');
+    const { createStage } = await import('./pack3d.js');
+    const packs = await (await fetch('packs.json')).json();
+    const fig = document.getElementById('fig'), cv = document.getElementById('cv'), pick = document.getElementById('pick');
+    const stage = await createStage(cv, {});
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ctl = new OrbitControls(stage.camera, cv);
+    Object.assign(ctl, { enableDamping: true, enablePan: false, maxPolarAngle: 1.5, autoRotate: !reduce, autoRotateSpeed: 1.1 });
+    ctl.addEventListener('start', () => { ctl.autoRotate = false; });
+    let home = null;
+
+    const frame = () => {
+      const c = stage.fit(0.8);
+      ctl.target.copy(c);
+      const d = stage.camera.position.distanceTo(c);
+      ctl.minDistance = d * 0.45; ctl.maxDistance = d * 2;
+      home = stage.camera.position.clone();
+      ctl.update();
+    };
+    const resize = () => {
+      const w = fig.clientWidth, h = fig.clientHeight;
+      stage.size(w, h, Math.min(devicePixelRatio || 1, 2));
+      if (home) frame();
+    };
+    const ro = new ResizeObserver(resize);
+    ro.observe(fig);
+    resize();
+
+    const show = async (key) => {
+      const cfg = packs.find((p) => p.key === key);
+      if (!cfg) return;
+      status.textContent = 'Yükleniyor…';
+      status.style.display = '';
+      await stage.setPack(key, cfg, cfg.tex);
+      frame();
+      status.style.display = 'none';
+    };
+    pick.addEventListener('change', () => show(pick.value).catch((e) => { status.textContent = 'Bu ambalaj açılamadı (' + String(e && e.message || e).slice(0, 120) + ').'; }));
+    document.getElementById('reset').addEventListener('click', () => {
+      if (home) { stage.camera.position.copy(home); ctl.autoRotate = !reduce; ctl.update(); }
+    });
+    await show(pick.value);
+
+    let visible = true;
+    const io = new IntersectionObserver(es => { visible = es[0].isIntersecting; });
+    io.observe(fig);
+    const loop = () => { if (visible) { ctl.update(); stage.render(); } requestAnimationFrame(loop); };
+    loop();
+  } catch (e) {
+    const msg = String((e && e.message) || e || '');
+    status.textContent = /webgl/i.test(msg)
+      ? 'Bu tarayıcıda WebGL kapalı olduğu için 3D açılamadı. Sabit renderlar aşağıda.'
+      : '3D açılamadı (' + msg.slice(0, 160) + '). Sabit renderlar aşağıda.';
+    status.style.display = '';
+  }
+}
+</script>
+</body>
+</html>

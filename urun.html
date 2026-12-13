@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Neta Plastik · Mini boy çöp torbası</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html.dc-loading body{visibility:hidden}</style>
+<script>document.documentElement.classList.add("dc-loading")</script>
+<script src="dc.js"></script>
+</head>
+<body>
+<template id="dc">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#24245E;text-decoration:none}a:hover{color:#1C4D92}
+button{font-family:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #1C4D92;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family: 'Outfit', system-ui, sans-serif; color: #24245E; background: #FFFFFF; min-width: 0">
+<dc-import name="Header" active="urunler" hint-size="100%,81px"></dc-import>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 24px 32px 0">
+<nav aria-label="Konum" style="font-size: 14px; color: #5B5B70; display: flex; flex-wrap: wrap; gap: 8px"><a href="index.html" style="color: #5B5B70">Anasayfa</a><span aria-hidden="true">/</span><a href="urunler.html" style="color: #5B5B70">Ürünler</a><span aria-hidden="true">/</span><a href="urunler.html" style="color: #5B5B70">Çöp torbaları</a><span aria-hidden="true">/</span><span>Mini boy çöp torbası</span></nav>
+</div>
+
+<section aria-labelledby="urun-adi">
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px 32px 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+
+<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div style="background: #EFF6DA; border-radius: 28px; aspect-ratio: 4 / 3; padding: 28px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; position: relative">
+<img src="{{ mainImg }}" alt="{{ mainAlt }}" style="width: 100%; height: 100%; object-fit: contain; display: block">
+<a href="mokap/index.html" style="position: absolute; right: 18px; bottom: 18px; background: #FFFFFF; color: #24245E; border-radius: 12px; padding: 12px 16px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 2px rgba(36,36,94,0.12)"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#24245E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path></svg>3D'de çevir</a>
+</div>
+<div role="group" aria-label="Görseller" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="3">
+<button type="button" onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" aria-label="{{ t.label }}" style="{{ t.style }}"><img src="{{ t.img }}" alt="" style="width: 100%; height: 100%; object-fit: contain; display: block"></button>
+</sc-for>
+</div>
+</div>
+
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<img src="assets/29b6ec3bdf31e5e87ef7485134c45768.svg" alt="Güç Plast" style="width: 132px; height: auto; display: block">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<h1 id="urun-adi" style="margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05">Mini boy çöp torbası</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #5B5B70">Mutfak, banyo ve ofis kovaları için 10 litrelik rulo çöp torbası. Orijinal polietilenden, ince ama dayanıklı.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div style="border: 1px solid #E6E6EE; border-radius: 16px; padding: 14px 16px"><div style="font-size: 13px; color: #5B5B70">Hacim</div><div style="font-size: 24px; font-weight: 600; margin-top: 2px">10 L</div></div>
+<div style="border: 1px solid #E6E6EE; border-radius: 16px; padding: 14px 16px"><div style="font-size: 13px; color: #5B5B70">Ölçü</div><div style="font-size: 24px; font-weight: 600; margin-top: 2px; white-space: nowrap">40×50 cm</div></div>
+<div style="border: 1px solid #E6E6EE; border-radius: 16px; padding: 14px 16px"><div style="font-size: 13px; color: #5B5B70">Pakette</div><div style="font-size: 24px; font-weight: 600; margin-top: 2px">40 adet</div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-size: 15px; font-weight: 600">Ambalaj</div>
+<div role="group" aria-label="Ambalaj tipi" style="display: flex; gap: 10px">
+<button type="button" onClick="{{ pickJel }}" aria-pressed="{{ jelOn }}" style="{{ jelStyle }}">Jelatin</button>
+<button type="button" onClick="{{ pickKag }}" aria-pressed="{{ kagOn }}" style="{{ kagStyle }}">Kağıt bant</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
+<a href="iletisim.html" style="background: #24245E; color: #FFFFFF; padding: 15px 24px; border-radius: 12px; font-size: 16px; font-weight: 600">Bu ürün için teklif alın</a>
+<a href="#" style="border: 1.5px solid #24245E; padding: 14px 22px; border-radius: 12px; font-size: 16px; font-weight: 600">Kataloğu indirin</a>
+</div>
+<div style="display: flex; gap: 10px; align-items: center; font-size: 14px; color: #5B5B70"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3B5A3E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L19 7"></path></svg>Gıdayla temasa uygun, insan sağlığına uygun üretim</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="teknik" style="background: #F3F3F6">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px">
+<h2 id="teknik" style="margin: 0; font-size: 32px; font-weight: 600; line-height: 1.1">Teknik bilgiler</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #5B5B70">Koli ve palet bilgileri teklifle birlikte paylaşılır.</p>
+</div>
+<div style="flex: 2 1 560px; min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 8px 24px">
+<table style="width: 100%; border-collapse: collapse; font-size: 16px">
+<tbody>
+<tr><th scope="row" style="text-align: left; font-weight: 500; color: #5B5B70; padding: 14px 0; border-bottom: 1px solid #E6E6EE; width: 40%">Marka</th><td style="padding: 14px 0; border-bottom: 1px solid #E6E6EE; font-weight: 600">Güç Plast</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500; color: #5B5B70; padding: 14px 0; border-bottom: 1px solid #E6E6EE">Hacim</th><td style="padding: 14px 0; border-bottom: 1px solid #E6E6EE; font-weight: 600">10 L</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500; color: #5B5B70; padding: 14px 0; border-bottom: 1px solid #E6E6EE">Ölçü</th><td style="padding: 14px 0; border-bottom: 1px solid #E6E6EE; font-weight: 600">40 × 50 cm</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500; color: #5B5B70; padding: 14px 0; border-bottom: 1px solid #E6E6EE">Paket içi</th><td style="padding: 14px 0; border-bottom: 1px solid #E6E6EE; font-weight: 600">40 adet, rulo</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500; color: #5B5B70; padding: 14px 0; border-bottom: 1px solid #E6E6EE">Ambalaj</th><td style="padding: 14px 0; border-bottom: 1px solid #E6E6EE; font-weight: 600">{{ packName }}</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500; color: #5B5B70; padding: 14px 0; border-bottom: 1px solid #E6E6EE">Barkod</th><td style="padding: 14px 0; border-bottom: 1px solid #E6E6EE; font-weight: 600; font-variant-numeric: tabular-nums">{{ barcode }}</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500; color: #5B5B70; padding: 14px 0; border-bottom: 1px solid #E6E6EE">Hammadde</th><td style="padding: 14px 0; border-bottom: 1px solid #E6E6EE; font-weight: 600">Orijinal polietilen</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500; color: #5B5B70; padding: 14px 0; border-bottom: 1px solid #E6E6EE">Renk ve koku</th><td style="padding: 14px 0; border-bottom: 1px solid #E6E6EE; color: #5B5B70">[eklenecek]</td></tr>
+<tr><th scope="row" style="text-align: left; font-weight: 500; color: #5B5B70; padding: 14px 0">Koli içi</th><td style="padding: 14px 0; color: #5B5B70">[eklenecek]</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="diger" style="background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 88px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px">
+<h2 id="diger" style="margin: 0; font-size: 32px; font-weight: 600; line-height: 1.1">Güç Plast'ın diğer boyları</h2>
+<a href="urunler.html" style="font-size: 16px; font-weight: 600">Tüm çöp torbaları →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px">
+<a href="urun.html" style="display: flex; flex-direction: column; gap: 10px"><div style="background: #F3F3F6; border-radius: 18px; aspect-ratio: 4 / 3; padding: 16px; box-sizing: border-box"><img src="assets/889b59c089a9a135a2d4835719a1fe25.webp" alt="Güç Plast orta boy çöp torbası" style="width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block"></div><div style="font-size: 18px; font-weight: 600">Orta boy</div><div style="font-size: 15px; color: #5B5B70">30 L · 55×60 cm · 20 adet</div></a>
+<a href="urun.html" style="display: flex; flex-direction: column; gap: 10px"><div style="background: #F3F3F6; border-radius: 18px; aspect-ratio: 4 / 3; padding: 16px; box-sizing: border-box"><img src="assets/466fde46e41ee7177ca97c160a2843fc.webp" alt="Güç Plast büyük boy çöp torbası" style="width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block"></div><div style="font-size: 18px; font-weight: 600">Büyük boy</div><div style="font-size: 15px; color: #5B5B70">50 L · 65×80 cm · 10 adet</div></a>
+<a href="urun.html" style="display: flex; flex-direction: column; gap: 10px"><div style="background: #F3F3F6; border-radius: 18px; aspect-ratio: 4 / 3; padding: 16px; box-sizing: border-box"><img src="assets/4e2ae6a00843b65d5822a0a0402822b2.webp" alt="Güç Plast battal boy çöp torbası" style="width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block"></div><div style="font-size: 18px; font-weight: 600">Battal boy</div><div style="font-size: 15px; color: #5B5B70">70 L · 75×90 cm · 10 adet</div></a>
+<a href="urun.html" style="display: flex; flex-direction: column; gap: 10px"><div style="background: #F3F3F6; border-radius: 18px; aspect-ratio: 4 / 3; padding: 16px; box-sizing: border-box"><img src="assets/240f1e121188eb070aa0def605c83108.webp" alt="Güç Plast jumbo boy çöp torbası" style="width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; display: block"></div><div style="font-size: 18px; font-weight: 600">Jumbo boy</div><div style="font-size: 15px; color: #5B5B70">90 L · 80×110 cm · 10 adet</div></a>
+</div>
+</div>
+</section>
+
+<section aria-label="Teklif" style="background: #24245E; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 56px 32px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
+<h2 style="margin: 0; font-size: 32px; font-weight: 600; line-height: 1.15">Toplu alım ya da kendi markanız için</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #E1E1EE">Mini boyu farklı gramaj, renk ve kokuda, sizin markanızla da üretebiliriz.</p>
+</div>
+<a href="iletisim.html" style="background: #B5D65F; color: #24245E; padding: 15px 24px; border-radius: 12px; font-size: 16px; font-weight: 600">Teklif alın</a>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,368px"></dc-import>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { view: 0 }; }
+  renderVals() {
+    const B = 'assets/';
+    const views = [
+      { img: B + 'f380ff6d4a211033f2256517d01f1b9e.webp', label: 'Jelatin ambalaj, üç çeyrek açı', pack: 'jelatin' },
+      { img: B + '3adf48c123ddc9f78ca1ef327e57247c.webp', label: 'Jelatin ambalaj, önden', pack: 'jelatin' },
+      { img: B + 'cacce9952ee56e9a935ac91f6839d211.webp', label: 'Kağıt bantlı rulo', pack: 'kagit' }
+    ];
+    const v = views[this.state.view];
+    const jel = v.pack === 'jelatin';
+    const thumbs = views.map((t, i) => ({
+      img: t.img, label: t.label, on: String(i === this.state.view),
+      style: 'background: #F3F3F6; border-radius: 14px; aspect-ratio: 4 / 3; padding: 10px; cursor: pointer; border: 2px solid ' + (i === this.state.view ? '#24245E' : 'transparent'),
+      pick: () => this.setState({ view: i })
+    }));
+    const pill = (on) => 'min-height: 44px; padding: 0 18px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; ' + (on ? 'background: #24245E; color: #FFFFFF; border: 1.5px solid #24245E' : 'background: #FFFFFF; color: #24245E; border: 1.5px solid #D9D9E3');
+    return {
+      thumbs, mainImg: v.img, mainAlt: 'Güç Plast mini boy çöp torbası, ' + v.label.toLocaleLowerCase('tr'),
+      jelOn: String(jel), kagOn: String(!jel), jelStyle: pill(jel), kagStyle: pill(!jel),
+      pickJel: () => this.setState({ view: 0 }), pickKag: () => this.setState({ view: 2 }),
+      packName: jel ? 'Jelatin (şeffaf film)' : 'Kağıt bant',
+      barcode: jel ? '8 683529 710098' : '8 683529 710371'
+    };
+  }
+}
+</script>
+</body>
+</html>

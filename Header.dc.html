@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Üst menü</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html.dc-loading body{visibility:hidden}</style>
+<script>document.documentElement.classList.add("dc-loading")</script>
+<script src="dc.js"></script>
+</head>
+<body>
+<template id="dc">
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<header style="font-family: 'Outfit', system-ui, sans-serif; color: #24245E; background: #FFFFFF; border-bottom: 1px solid #E6E6EE">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px">
+<a href="index.html" aria-label="Neta Plastik anasayfa" style="display: block"><img src="assets/440522a9ddfc3854d3e960a9d4a6e808.svg" alt="Neta Plastik" style="width: 172px; height: auto; display: block"></a>
+<nav aria-label="Ana menü" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; font-weight: 500; flex: 1 1 auto">
+<a href="urunler.html" style="{{ st.urunler }}">Ürünler</a>
+<a href="marka.html" style="{{ st.markalar }}">Markalar</a>
+<a href="ozel-uretim.html" style="{{ st.ozel }}">Özel üretim</a>
+<a href="kurumsal.html" style="{{ st.kurumsal }}">Kurumsal</a>
+<a href="iletisim.html" style="{{ st.iletisim }}">İletişim</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 16px">
+<div role="group" aria-label="Dil" style="display: flex; border: 1px solid #D9D9E3; border-radius: 10px; overflow: hidden; font-size: 14px; font-weight: 600">
+<a href="#" aria-current="true" style="padding: 9px 12px; background: #24245E; color: #FFFFFF; text-decoration: none">TR</a>
+<a href="#" style="padding: 9px 12px; color: #5B5B70; text-decoration: none">EN</a>
+</div>
+<a href="iletisim.html" style="background: #24245E; color: #FFFFFF; padding: 12px 20px; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none">Teklif al</a>
+</div>
+</div>
+</header>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["","urunler","markalar","ozel","kurumsal","iletisim"],"default":""},"$preview":{"width":1440,"height":81}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const a = this.props.active ?? '';
+    const base = 'color: #24245E; text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent';
+    const on = 'color: #24245E; text-decoration: none; padding: 6px 0; border-bottom: 2px solid #24245E; font-weight: 600';
+    const st = {};
+    ['urunler', 'markalar', 'ozel', 'kurumsal', 'iletisim'].forEach((k) => { st[k] = k === a ? on : base; });
+    return { st };
+  }
+}
+</script>
+</body>
+</html>
