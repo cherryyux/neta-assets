@@ -152,7 +152,7 @@
   function panel(redraw) {
     const css = document.createElement('style');
     css.textContent = Object.entries(VURGU).filter(([k]) => k !== 'beyaz').map(([k, o]) => `html[data-vurgu="${k}"] [data-vurgu-yazi]{color:${o.renk} !important}`).join('\n') + `
-#renk{position:fixed;left:16px;bottom:16px;z-index:9999;font:14px/1.35 'Outfit',system-ui,sans-serif;color:#1d1d1f}
+#renk{position:fixed;left:16px;bottom:16px;z-index:55;font:14px/1.35 'Outfit',system-ui,sans-serif;color:#1d1d1f}
 #renk>button{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;border:0;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.18);font:inherit;font-weight:600;cursor:pointer;color:inherit}
 #renk .dot{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
 #renk .box{position:absolute;left:0;bottom:54px;width:340px;max-height:calc(100vh - 90px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.2);padding:16px;display:none}
@@ -224,6 +224,8 @@
       }
       if (m) {
         const val = evaluate(m[1], scope);
+        if (name === 'value' || name === 'checked') el.__bound = true;
+        if (name === 'checked') { el.checked = !!val; if (val) el.setAttribute('checked', ''); continue; }
         if (val === false && !name.startsWith('aria-')) continue;
         if (val == null) continue;
         el.setAttribute(name, String(val));
@@ -274,9 +276,16 @@
     const draw = () => {
       const a = document.activeElement, fields = [...mount.querySelectorAll('input,textarea,select')];
       const fi = fields.indexOf(a), sel = fi >= 0 && 'selectionStart' in a ? [a.selectionStart, a.selectionEnd] : null;
+      // what people typed is kept across a re-render (e.g. opening the KVKK pop-up); fields tied to state are left to the state
+      const sy = window.scrollY;
       const frag = document.createDocumentFragment();
       renderChildren(p.root, frag, Object.assign(Object.create(null), inst.renderVals() || {}));
       mount.replaceChildren(frag);
+      mount.querySelectorAll('input,textarea,select').forEach((f, i) => {
+        const o = fields[i];   // the field the person was filling in goes back in place, chosen files included
+        if (o && !o.__bound && !f.__bound && o.tagName === f.tagName && o.type === f.type) f.replaceWith(o);
+      });
+      if (window.scrollY !== sy) window.scrollTo(0, sy);
       if (fi >= 0) {
         const f = mount.querySelectorAll('input,textarea,select')[fi];
         if (f) { f.focus(); if (sel) try { f.setSelectionRange(sel[0], sel[1]); } catch (e) { /* not a text field */ } }
