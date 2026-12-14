@@ -8,7 +8,6 @@ Yeni sitenin tasarım sayfaları, tarayıcıda gezilebilir hâlde. Gerçek site 
 - urun.html — Ürün sayfası örneği (Güç Plast Mini; Jelatin / Kağıt bant geçişi)
 - marka.html — Marka sayfası örneği (Güç Plast)
 - ozel-uretim.html, kurumsal.html, iletisim.html, kariyer.html, kvkk.html
-- anasayfa-gri.html — anasayfanın koyu gri renk denemesi (menüde yok)
 - mokap/ — çöp torbası ambalajlarının dönen 3D mokapları
 
 Header.dc.html ve Footer.dc.html ortak üst menü ve altbilgi; dc.js sayfaları bunlarla birleştiriyor.
