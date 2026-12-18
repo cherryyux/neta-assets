@@ -127,7 +127,11 @@
     A: { ad: 'A', alt: 'Ürün grupları' },
     B: { ad: 'B', alt: 'İki ana ürün sahnesi' },
     C: { ad: 'C', alt: 'Belgeli üretim' },
-    D: { ad: 'D', alt: 'Açık yeşil zemin, liste' }
+    D: { ad: 'D', alt: 'Açık yeşil zemin, liste' },
+    E: { ad: 'E', alt: 'Koyu sahne' },
+    F: { ad: 'F', alt: 'Kayan ürün rafı' },
+    G: { ad: 'G', alt: 'Yazının içinde ürünler' },
+    H: { ad: 'H', alt: 'Doğa ve belgeler' }
   };
   const store = {
     get(k) { try { return localStorage.getItem('neta-' + k); } catch (e) { return null; } },

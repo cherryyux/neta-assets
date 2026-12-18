@@ -8,6 +8,15 @@
 <script>document.documentElement.classList.add("dc-loading")</script>
 <script src="dc.js"></script>
 <style>
+@keyframes ust-f-kay { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ust-f-raf { animation: ust-f-kay 70s linear infinite; }
+.ust-f-serit:hover .ust-f-raf { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .ust-f-raf { animation: none; } }
+@keyframes ust-h-don { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.ust-h-don { transform-box: view-box; transform-origin: 50% 50%; animation: ust-h-don 36s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .ust-h-don { animation: none; } }
+</style>
+<style>
 /* homepage top-section options A-D on phones (the canvas boards are desktop only) */
 @media (max-width: 640px) {
   section[data-ust="A"] > div > div:last-child { grid-template-columns: 1fr !important; }
@@ -27,6 +36,26 @@
   section[data-ust="D"] > div > div:last-child > a > span:first-child { width: 96px !important; height: 76px !important; }
   section[data-ust="D"] > div > div:last-child > a > span:nth-child(2) > span:nth-child(2) { font-size: 19px !important; }
   section[data-ust="D"] > div > div:last-child > a > span:nth-child(2) > span:nth-child(3) { font-size: 13px !important; }
+  section[data-ust="E"] > div > div:first-child { padding-bottom: 8px !important; }
+  section[data-ust="E"] h1, section[data-ust="F"] h1 { font-size: 44px !important; }
+  section[data-ust="E"] .ust-e-sahne { height: 360px !important; flex-basis: 100% !important; }
+  section[data-ust="E"] .ust-e-sahne > div { width: 64px !important; border-radius: 18px 18px 0 0 !important; }
+  section[data-ust="E"] .ust-e-sahne > div:nth-of-type(1) { left: 10px !important; height: 150px !important; }
+  section[data-ust="E"] .ust-e-sahne > div:nth-of-type(2) { left: 84px !important; height: 230px !important; }
+  section[data-ust="E"] .ust-e-sahne > div:nth-of-type(3) { left: 158px !important; height: 190px !important; }
+  section[data-ust="E"] .ust-e-sahne > div:nth-of-type(4) { left: 232px !important; height: 135px !important; }
+  section[data-ust="E"] .ust-e-sahne > img:nth-of-type(1) { left: -8px !important; top: 92px !important; width: 190px !important; }
+  section[data-ust="E"] .ust-e-sahne > img:nth-of-type(2) { right: -4px !important; top: 62px !important; width: 150px !important; }
+  section[data-ust="E"] .ust-e-sahne > img:nth-of-type(3) { left: 14px !important; bottom: 16px !important; width: 260px !important; }
+  section[data-ust="E"] .ust-e-sahne > a { font-size: 13px !important; }
+  section[data-ust="E"] .ust-e-sahne > a:first-of-type { top: 22px !important; }
+  section[data-ust="E"] .ust-e-sahne > a:last-of-type { top: 0 !important; }
+  section[data-ust="F"] .ust-f-raf { zoom: 0.6; }
+  section[data-ust="G"] h1 { font-size: 46px !important; }
+  section[data-ust="G"] nav { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0 16px !important; }
+  section[data-ust="H"] h1 { font-size: 44px !important; }
+  section[data-ust="H"] > div > div:first-child { padding-bottom: 0 !important; }
+  section[data-ust="H"] .ust-h-sahne { flex: none !important; width: 600px !important; zoom: 0.5; margin: 0 auto; }
 }
 </style>
 </head>
@@ -204,6 +233,99 @@ input,select,textarea,button{font-family:inherit}
 <a href="urunler.html" style="background: #FFFFFF; border-radius: 22px; padding: 14px 20px 14px 14px; display: flex; align-items: center; gap: 18px; box-shadow: 0 2px 12px rgba(59, 90, 62, 0.08); color: #24245E; min-width: 0"><span style="flex: none; width: 178px; height: 132px; border-radius: 16px; background: #F3F3F6; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="assets/440cd259b09494c2d44df499da2449e5.jpg" alt="Güç Plast buzdolabı poşeti kutusu" style="width: 92%; height: 92%; object-fit: contain; mix-blend-mode: multiply; display: block"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B5B70">02</span><span style="display: block; font-size: 24px; font-weight: 600; margin-top: 2px">Buzdolabı poşeti</span><span style="display: block; font-size: 14px; color: #4A4A60; margin-top: 2px">3 boy · 20×30, 24×38, 30×45 cm</span></span><span aria-hidden="true" style="font-size: 22px">→</span></a>
 <a href="urunler.html" style="background: #FFFFFF; border-radius: 22px; padding: 14px 20px 14px 14px; display: flex; align-items: center; gap: 18px; box-shadow: 0 2px 12px rgba(59, 90, 62, 0.08); color: #24245E; min-width: 0"><span style="flex: none; width: 124px; height: 92px; border-radius: 16px; background: #F3F3F6; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="assets/c5d4e8d5ed31f3a1ac7b8a0839fa9e66.jpg" alt="Güç Plast alüminyum folyo" style="width: 92%; height: 92%; object-fit: contain; mix-blend-mode: multiply; display: block"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B5B70">03</span><span style="display: block; font-size: 20px; font-weight: 600; margin-top: 2px">Mutfak ürünleri</span><span style="display: block; font-size: 14px; color: #4A4A60; margin-top: 2px">Streç film, folyo, pişirme kağıdı, fırın ve buz torbası</span></span><span aria-hidden="true" style="font-size: 22px">→</span></a>
 <a href="urunler.html" style="background: #FFFFFF; border-radius: 22px; padding: 14px 20px 14px 14px; display: flex; align-items: center; gap: 18px; box-shadow: 0 2px 12px rgba(59, 90, 62, 0.08); color: #24245E; min-width: 0"><span style="flex: none; width: 124px; height: 92px; border-radius: 16px; background: #F3F3F6; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="assets/c5b5278e1746f89513b631bb66a4ea46.jpg" alt="DoggyBag köpek dışkı toplama torbası" style="width: 92%; height: 92%; object-fit: contain; mix-blend-mode: multiply; display: block"></span><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B5B70">04</span><span style="display: block; font-size: 20px; font-weight: 600; margin-top: 2px">Evcil hayvan</span><span style="display: block; font-size: 14px; color: #4A4A60; margin-top: 2px">DoggyBag ve KittyBag</span></span><span aria-hidden="true" style="font-size: 22px">→</span></a>
+</div>
+</div>
+</section>
+<section aria-labelledby="hero-title-e" data-ust="E" style="background: #24245E; color: #FFFFFF; position: relative; overflow: hidden">
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 88px 32px 0; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding-bottom: 96px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #C9C9E0">
+<span aria-hidden="true" style="display: flex; gap: 3px"><span style="width: 14px; height: 6px; border-radius: 3px; background: #3B5A3E"></span><span style="width: 14px; height: 6px; border-radius: 3px; background: #B5D65F"></span><span style="width: 14px; height: 6px; border-radius: 3px; background: #1C4D92"></span><span style="width: 14px; height: 6px; border-radius: 3px; background: #EF6840"></span></span>
+1974'ten beri · Kemalpaşa, İzmir
+</div>
+<h1 id="hero-title-e" style="margin: 0; font-size: 64px; font-weight: 600; line-height: 1.03; letter-spacing: -0.02em; color: #FFFFFF">Evin her gün kullandığı ambalajı biz üretiyoruz.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #C9C9E0; max-width: 520px">Çöp torbası, buzdolabı poşeti, streç film, alüminyum folyo, pişirme kağıdı ve evcil hayvan torbalarını dört markamızla üretiyoruz. Zincir marketler ve toptancılar için kendi markalarıyla da üretim yapıyoruz.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
+<a href="urunler.html" style="background: #B5D65F; color: #24245E; padding: 15px 24px; border-radius: 12px; font-size: 16px; font-weight: 600">Ürünleri inceleyin</a>
+<a href="#teklif" style="border: 1.5px solid rgba(255, 255, 255, 0.55); color: #FFFFFF; padding: 14px 22px; border-radius: 12px; font-size: 16px; font-weight: 600">Özel üretim teklifi alın</a>
+</div>
+</div>
+<div class="ust-e-sahne" style="flex: 1 1 600px; min-width: 0; position: relative; height: 560px">
+<div aria-hidden="true" style="position: absolute; left: 36px; bottom: 0; width: 118px; height: 250px; border-radius: 30px 30px 0 0; background: #3B5A3E"></div><div aria-hidden="true" style="position: absolute; left: 170px; bottom: 0; width: 118px; height: 380px; border-radius: 30px 30px 0 0; background: #B5D65F"></div><div aria-hidden="true" style="position: absolute; left: 304px; bottom: 0; width: 118px; height: 310px; border-radius: 30px 30px 0 0; background: #1C4D92"></div><div aria-hidden="true" style="position: absolute; left: 438px; bottom: 0; width: 118px; height: 220px; border-radius: 30px 30px 0 0; background: #EF6840"></div>
+<img src="assets/75a836936d29dd0f2509e3255fd06dba.webp" alt="Kardelen battal boy çöp torbası" style="position: absolute; left: -10px; top: 118px; width: 330px; height: auto; display: block; transform: rotate(-9deg)">
+<img src="assets/c6082c1963db8c54ff94082cad8d2b3a.webp" alt="Güç Plast buzdolabı poşeti kutuları" style="position: absolute; right: -6px; top: 70px; width: 300px; height: auto; display: block">
+<img src="assets/1c61ba7e43d48630f1d2b4dd130fef11.webp" alt="Güç Plast jumbo boy çöp torbası" style="position: absolute; left: 70px; bottom: 26px; width: 450px; height: auto; display: block">
+<a href="urunler.html" style="position: absolute; left: 0; top: 40px; display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-size: 15px; font-weight: 600"><span style="width: 10px; height: 10px; border-radius: 50%; background: #B5D65F"></span>Çöp torbası · 5 boy</a>
+<a href="urunler.html" style="position: absolute; right: 0; top: 18px; display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-size: 15px; font-weight: 600"><span style="width: 10px; height: 10px; border-radius: 50%; background: #EF6840"></span>Buzdolabı poşeti · 3 boy</a>
+</div>
+</div>
+</section>
+<section aria-labelledby="hero-title-f" data-ust="F" style="background: #FFFFFF; position: relative; overflow: hidden">
+<div style="max-width: 1100px; margin: 0 auto; padding: 84px 32px 48px; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B5B70">
+<span aria-hidden="true" style="display: flex; gap: 3px"><span style="width: 14px; height: 6px; border-radius: 3px; background: #3B5A3E"></span><span style="width: 14px; height: 6px; border-radius: 3px; background: #B5D65F"></span><span style="width: 14px; height: 6px; border-radius: 3px; background: #1C4D92"></span><span style="width: 14px; height: 6px; border-radius: 3px; background: #EF6840"></span></span>
+1974'ten beri · Kemalpaşa, İzmir
+</div>
+<h1 id="hero-title-f" style="margin: 0; font-size: 80px; font-weight: 600; line-height: 1.0; letter-spacing: -0.03em; max-width: 1000px">Evin her gün kullandığı ambalajı biz üretiyoruz.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #5B5B70; max-width: 640px">Çöp torbası, buzdolabı poşeti, streç film, alüminyum folyo, pişirme kağıdı ve evcil hayvan torbalarını dört markamızla üretiyoruz. Zincir marketler ve toptancılar için kendi markalarıyla da üretim yapıyoruz.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 4px">
+<a href="urunler.html" style="background: #24245E; color: #FFFFFF; padding: 15px 24px; border-radius: 12px; font-size: 16px; font-weight: 600">Ürünleri inceleyin</a>
+<a href="#teklif" style="border: 1.5px solid #24245E; padding: 14px 22px; border-radius: 12px; font-size: 16px; font-weight: 600">Özel üretim teklifi alın</a>
+</div>
+</div>
+<div class="ust-f-serit" style="position: relative; overflow: hidden; padding: 8px 0 0; background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 62%, #F3F3F6 62%, #F3F3F6 100%)">
+<div class="ust-f-raf" style="display: flex; align-items: flex-end; gap: 56px; width: max-content; padding: 0 28px 44px">
+<img src="assets/7e9a6b9fe20a7391189f6a13ba3b509b.webp" alt="Güç Plast jumbo boy çöp torbası" style="height: 176px; width: auto; flex: none; display: block"><img src="assets/7e82e6652b05fd5b4eac78a9eaeb8d64.webp" alt="Güç Plast buzdolabı poşeti orta boy" style="height: 112px; width: auto; flex: none; display: block"><img src="assets/4ee8b98c762921c57618e1947c51cd82.webp" alt="Kardelen orta boy çöp torbası" style="height: 168px; width: auto; flex: none; display: block"><img src="assets/43bcf23296db03a4137a33b596da044b.webp" alt="KittyBag kedi kumu torbası" style="height: 96px; width: auto; flex: none; display: block"><img src="assets/437b2c85c6d030523c5cc8d33994fb51.webp" alt="Güç Plast battal boy çöp torbası" style="height: 172px; width: auto; flex: none; display: block"><img src="assets/130d56b999c4ff0bfefc3038a1910aad.webp" alt="Güç Plast buzdolabı poşeti büyük boy" style="height: 112px; width: auto; flex: none; display: block"><img src="assets/8dc298d3ca9a563318d2b07e66f0b9bf.webp" alt="Güç Plast mini boy çöp torbası" style="height: 176px; width: auto; flex: none; display: block"><img src="assets/a1b449c52f3c8459f730866be5e60568.webp" alt="Güç Plast fırın torbası" style="height: 160px; width: auto; flex: none; display: block"><img src="assets/1702adcfe074f0a45121432ca770845f.webp" alt="Kardelen büyük boy çöp torbası" style="height: 164px; width: auto; flex: none; display: block"><img src="assets/851cad9392f865b029f16fca9eb661e0.webp" alt="DoggyBag köpek dışkı torbası" style="height: 92px; width: auto; flex: none; display: block"><img src="assets/cec05265749874ffc9eef6812ecfa7cc.webp" alt="Güç Plast orta boy çöp torbası" style="height: 168px; width: auto; flex: none; display: block"><img src="assets/942be2291e2189b11b69ccc359f75af3.webp" alt="Güç Plast buzdolabı poşeti küçük boy" style="height: 112px; width: auto; flex: none; display: block"><img src="assets/c0925a89721f7376713177efc175ba19.webp" alt="Kardelen mini boy çöp torbası" style="height: 176px; width: auto; flex: none; display: block"><img src="assets/6b0dc482f02f79beb996aacb509e61e4.webp" alt="Güç Plast buz torbası" style="height: 150px; width: auto; flex: none; display: block"><img src="assets/717861c96200203bd627bf8a0e5485b4.webp" alt="Güç Plast büyük boy çöp torbası" style="height: 164px; width: auto; flex: none; display: block">
+<span aria-hidden="true" style="display: flex; align-items: flex-end; gap: 56px"><img src="assets/7e9a6b9fe20a7391189f6a13ba3b509b.webp" alt="" style="height: 176px; width: auto; flex: none; display: block"><img src="assets/7e82e6652b05fd5b4eac78a9eaeb8d64.webp" alt="" style="height: 112px; width: auto; flex: none; display: block"><img src="assets/4ee8b98c762921c57618e1947c51cd82.webp" alt="" style="height: 168px; width: auto; flex: none; display: block"><img src="assets/43bcf23296db03a4137a33b596da044b.webp" alt="" style="height: 96px; width: auto; flex: none; display: block"><img src="assets/437b2c85c6d030523c5cc8d33994fb51.webp" alt="" style="height: 172px; width: auto; flex: none; display: block"><img src="assets/130d56b999c4ff0bfefc3038a1910aad.webp" alt="" style="height: 112px; width: auto; flex: none; display: block"><img src="assets/8dc298d3ca9a563318d2b07e66f0b9bf.webp" alt="" style="height: 176px; width: auto; flex: none; display: block"><img src="assets/a1b449c52f3c8459f730866be5e60568.webp" alt="" style="height: 160px; width: auto; flex: none; display: block"><img src="assets/1702adcfe074f0a45121432ca770845f.webp" alt="" style="height: 164px; width: auto; flex: none; display: block"><img src="assets/851cad9392f865b029f16fca9eb661e0.webp" alt="" style="height: 92px; width: auto; flex: none; display: block"><img src="assets/cec05265749874ffc9eef6812ecfa7cc.webp" alt="" style="height: 168px; width: auto; flex: none; display: block"><img src="assets/942be2291e2189b11b69ccc359f75af3.webp" alt="" style="height: 112px; width: auto; flex: none; display: block"><img src="assets/c0925a89721f7376713177efc175ba19.webp" alt="" style="height: 176px; width: auto; flex: none; display: block"><img src="assets/6b0dc482f02f79beb996aacb509e61e4.webp" alt="" style="height: 150px; width: auto; flex: none; display: block"><img src="assets/717861c96200203bd627bf8a0e5485b4.webp" alt="" style="height: 164px; width: auto; flex: none; display: block"></span>
+</div>
+</div>
+</section>
+<section aria-labelledby="hero-title-g" data-ust="G" style="background: #FFFFFF; position: relative; overflow: hidden">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 32px 72px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B5B70">
+<span aria-hidden="true" style="display: flex; gap: 3px"><span style="width: 14px; height: 6px; border-radius: 3px; background: #3B5A3E"></span><span style="width: 14px; height: 6px; border-radius: 3px; background: #B5D65F"></span><span style="width: 14px; height: 6px; border-radius: 3px; background: #1C4D92"></span><span style="width: 14px; height: 6px; border-radius: 3px; background: #EF6840"></span></span>
+1974'ten beri · Kemalpaşa, İzmir
+</div>
+<h1 id="hero-title-g" style="margin: 0; font-size: 96px; font-weight: 600; line-height: 1.06; letter-spacing: -0.035em">Evin her gün <span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 1.7em; height: 0.8em; border-radius: 999px; background: #B5D65F; vertical-align: -0.06em; margin: 0 0.06em; overflow: hidden"><img src="assets/1c61ba7e43d48630f1d2b4dd130fef11.webp" alt="" style="width: 104%; height: 104%; object-fit: contain; display: block"></span> kullandığı ambalajı <span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 2.1em; height: 0.8em; border-radius: 999px; background: #EF6840; vertical-align: -0.06em; margin: 0 0.06em; overflow: hidden"><img src="assets/0921e36e5cceebf9cce4eac21bf5d6b4.webp" alt="" style="width: 88%; height: 88%; object-fit: contain; display: block"></span> biz <span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 1.9em; height: 0.8em; border-radius: 999px; background: #1C4D92; vertical-align: -0.06em; margin: 0 0.06em; overflow: hidden"><img src="assets/84a52152d1b98ac066a8ff7309000f12.webp" alt="" style="width: 88%; height: 88%; object-fit: contain; display: block"></span> üretiyoruz.</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-end; justify-content: space-between">
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #5B5B70; max-width: 560px; flex: 1 1 420px">Çöp torbası, buzdolabı poşeti, streç film, alüminyum folyo, pişirme kağıdı ve evcil hayvan torbalarını dört markamızla üretiyoruz. Zincir marketler ve toptancılar için kendi markalarıyla da üretim yapıyoruz.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="urunler.html" style="background: #24245E; color: #FFFFFF; padding: 15px 24px; border-radius: 12px; font-size: 16px; font-weight: 600">Ürünleri inceleyin</a>
+<a href="#teklif" style="border: 1.5px solid #24245E; padding: 14px 22px; border-radius: 12px; font-size: 16px; font-weight: 600">Özel üretim teklifi alın</a>
+</div>
+</div>
+<nav aria-label="Ürün grupları" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 24px"><a href="urunler.html" style="display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-top: 2px solid #24245E; min-width: 0"><span style="font-size: 18px; font-weight: 600">Çöp torbaları <span aria-hidden="true">→</span></span><span style="font-size: 14px; color: #5B5B70">5 boy</span></a><a href="urunler.html" style="display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-top: 2px solid #24245E; min-width: 0"><span style="font-size: 18px; font-weight: 600">Buzdolabı poşeti <span aria-hidden="true">→</span></span><span style="font-size: 14px; color: #5B5B70">3 boy</span></a><a href="urunler.html" style="display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-top: 2px solid #24245E; min-width: 0"><span style="font-size: 18px; font-weight: 600">Mutfak ürünleri <span aria-hidden="true">→</span></span><span style="font-size: 14px; color: #5B5B70">streç, folyo, pişirme</span></a><a href="urunler.html" style="display: flex; flex-direction: column; gap: 2px; padding: 16px 0; border-top: 2px solid #24245E; min-width: 0"><span style="font-size: 18px; font-weight: 600">Evcil hayvan <span aria-hidden="true">→</span></span><span style="font-size: 14px; color: #5B5B70">DoggyBag, KittyBag</span></a></nav>
+</div>
+</section>
+<section aria-labelledby="hero-title-h" data-ust="H" style="background: #1F3B2B; color: #FFFFFF; position: relative; overflow: hidden">
+<svg aria-hidden="true" width="220" height="352" viewBox="0 0 100 160" style="position: absolute; left: -70px; top: 420px; transform: rotate(-38deg); display: block"><path d="M50 4 C88 40 96 98 50 156 C4 98 12 40 50 4 Z" fill="#264733"></path><path d="M50 18 L50 150" stroke="#2E5039" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+<div style="position: relative; max-width: 1240px; margin: 0 auto; padding: 88px 32px 0; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding-bottom: 88px">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #CFE3BD">
+<span aria-hidden="true" style="display: flex; gap: 3px"><span style="width: 14px; height: 6px; border-radius: 3px; background: #3B5A3E"></span><span style="width: 14px; height: 6px; border-radius: 3px; background: #B5D65F"></span><span style="width: 14px; height: 6px; border-radius: 3px; background: #1C4D92"></span><span style="width: 14px; height: 6px; border-radius: 3px; background: #EF6840"></span></span>
+1974'ten beri · Kemalpaşa, İzmir
+</div>
+<h1 id="hero-title-h" style="margin: 0; font-size: 64px; font-weight: 600; line-height: 1.03; letter-spacing: -0.02em; color: #FFFFFF">Evin her gün kullandığı ambalajı biz üretiyoruz.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #D6E4CE; max-width: 520px">Çöp torbası, buzdolabı poşeti, streç film, alüminyum folyo, pişirme kağıdı ve evcil hayvan torbalarını dört markamızla üretiyoruz. Zincir marketler ve toptancılar için kendi markalarıyla da üretim yapıyoruz.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px">
+<a href="urunler.html" style="background: #B5D65F; color: #1F3B2B; padding: 15px 24px; border-radius: 12px; font-size: 16px; font-weight: 600">Ürünleri inceleyin</a>
+<a href="#teklif" style="border: 1.5px solid rgba(255, 255, 255, 0.55); color: #FFFFFF; padding: 14px 22px; border-radius: 12px; font-size: 16px; font-weight: 600">Özel üretim teklifi alın</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-top: 18px; border-top: 1px solid rgba(207, 227, 189, 0.25)">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B5D65F">Belgeli tesis</span>
+<span style="font-size: 15px; color: #D6E4CE">ISO 9001 · ISO 14001 · ISO 22000 · ISO 45001 · TSE TS EN 13592</span>
+</div>
+</div>
+<div class="ust-h-sahne" style="flex: 1 1 600px; min-width: 0; position: relative; height: 600px">
+<div aria-hidden="true" style="position: absolute; left: 80px; top: 60px; width: 470px; height: 470px; border-radius: 50%; background: #2A4D37"></div>
+<svg aria-hidden="true" width="190" height="304" viewBox="0 0 100 160" style="position: absolute; left: 330px; top: 10px; transform: rotate(32deg); display: block"><path d="M50 4 C88 40 96 98 50 156 C4 98 12 40 50 4 Z" fill="#78BC84"></path><path d="M50 18 L50 150" stroke="#5FA56C" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+<svg aria-hidden="true" width="150" height="240" viewBox="0 0 100 160" style="position: absolute; left: 70px; top: 70px; transform: rotate(-40deg); display: block"><path d="M50 4 C88 40 96 98 50 156 C4 98 12 40 50 4 Z" fill="#4F7F5A"></path><path d="M50 18 L50 150" stroke="#447150" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+<svg aria-hidden="true" width="160" height="256" viewBox="0 0 100 160" style="position: absolute; left: 400px; top: 250px; transform: rotate(72deg); display: block"><path d="M50 4 C88 40 96 98 50 156 C4 98 12 40 50 4 Z" fill="#B5D65F"></path><path d="M50 18 L50 150" stroke="#9FC24A" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+<img src="assets/0921e36e5cceebf9cce4eac21bf5d6b4.webp" alt="Güç Plast buzdolabı poşeti orta boy kutusu" style="position: absolute; left: 230px; top: 150px; width: 300px; height: auto; display: block; transform: rotate(-8deg)">
+<img src="assets/1c61ba7e43d48630f1d2b4dd130fef11.webp" alt="Güç Plast jumbo boy çöp torbası" style="position: absolute; left: 60px; top: 250px; width: 440px; height: auto; display: block">
+<svg aria-hidden="true" width="130" height="208" viewBox="0 0 100 160" style="position: absolute; left: 20px; top: 380px; transform: rotate(-70deg); display: block"><path d="M50 4 C88 40 96 98 50 156 C4 98 12 40 50 4 Z" fill="#A4CB3F"></path><path d="M50 18 L50 150" stroke="#8DB233" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>
+<svg role="img" aria-label="ISO 14001" width="150" height="150" viewBox="0 0 160 160" style="position: absolute; left: 0px; top: 40px; display: block; overflow: visible"><defs><path id="ust-h-halka1" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"></path></defs><circle cx="80" cy="80" r="78" fill="#B5D65F"></circle><circle cx="80" cy="80" r="46" fill="none" stroke="#1F3B2B" stroke-width="1.5" opacity="0.35"></circle><g class="ust-h-don"><text font-size="11.5" font-weight="600" letter-spacing="1.5" fill="#1F3B2B"><textPath href="#ust-h-halka1" textLength="385" lengthAdjust="spacing">ÇEVRE YÖNETİM SİSTEMİ · BELGELİ TESİS · </textPath></text></g><text x="80" y="77" text-anchor="middle" font-size="22" font-weight="700" fill="#1F3B2B">ISO</text><text x="80" y="101" text-anchor="middle" font-size="22" font-weight="700" fill="#1F3B2B">14001</text></svg>
+<svg role="img" aria-label="TSE " width="140" height="140" viewBox="0 0 160 160" style="position: absolute; left: 440px; top: 430px; display: block; overflow: visible"><defs><path id="ust-h-halka2" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"></path></defs><circle cx="80" cy="80" r="78" fill="#FFFFFF"></circle><circle cx="80" cy="80" r="46" fill="none" stroke="#1F3B2B" stroke-width="1.5" opacity="0.35"></circle><g class="ust-h-don"><text font-size="11.5" font-weight="600" letter-spacing="1.5" fill="#1F3B2B"><textPath href="#ust-h-halka2" textLength="385" lengthAdjust="spacing">EV ÇÖP TORBASI STANDARDI · TS EN 13592 · </textPath></text></g><text x="80" y="88" text-anchor="middle" font-size="30" font-weight="700" fill="#1F3B2B">TSE</text></svg>
 </div>
 </div>
 </section>
