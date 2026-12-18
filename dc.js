@@ -121,6 +121,14 @@
     lavanta: { ad: 'Lavanta (personel kartı)', renk: '#B3B1CB' },
     pastel: { ad: 'Pastel turuncu (personel kartı)', renk: '#EB9A7C' }
   };
+  // homepage top section: the current one and options A-D (sections marked data-ust in index.html)
+  const UST = {
+    mevcut: { ad: 'Şimdiki', alt: 'Marka kutuları' },
+    A: { ad: 'A', alt: 'Ürün grupları' },
+    B: { ad: 'B', alt: 'İki ana ürün sahnesi' },
+    C: { ad: 'C', alt: 'Belgeli üretim' },
+    D: { ad: 'D', alt: 'Açık yeşil zemin, liste' }
+  };
   const store = {
     get(k) { try { return localStorage.getItem('neta-' + k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem('neta-' + k, v); } catch (e) { /* storage off: links carry it */ } }
@@ -128,12 +136,14 @@
   const q = new URLSearchParams(location.search);
   const secim = {
     ana: ANA[q.get('ana')] ? q.get('ana') : (ANA[store.get('ana')] ? store.get('ana') : 'lacivert'),
-    vurgu: VURGU[q.get('vurgu')] ? q.get('vurgu') : (VURGU[store.get('vurgu')] ? store.get('vurgu') : 'beyaz')
+    vurgu: VURGU[q.get('vurgu')] ? q.get('vurgu') : (VURGU[store.get('vurgu')] ? store.get('vurgu') : 'beyaz'),
+    ust: UST[q.get('ust')] ? q.get('ust') : (UST[store.get('ust')] ? store.get('ust') : 'mevcut')
   };
   const swap = (s, map, re) => s.replace(re, (m) => map[m.toUpperCase().replace(/\s+/g, '')] || m);
   function paint(root) {
     const map = ANA[secim.ana].map, keys = Object.keys(map);
     document.documentElement.dataset.vurgu = secim.vurgu;
+    document.documentElement.dataset.ust = secim.ust;
     for (const [node, orig] of styles) node.textContent = orig;
     if (keys.length) {
       const re = new RegExp(keys.map((k) => k.startsWith('#') ? k + '(?![0-9a-f])' : k.replace(/[().,]/g, '\\$&').replace(/,/g, ',\\s*')).join('|'), 'gi');
@@ -142,7 +152,7 @@
       }
       for (const [node, orig] of styles) node.textContent = swap(orig, map, re);
     }
-    const qs = 'ana=' + secim.ana + '&vurgu=' + secim.vurgu;
+    const qs = 'ana=' + secim.ana + '&vurgu=' + secim.vurgu + '&ust=' + secim.ust;
     for (const a of root.querySelectorAll('a[href$=".html"], a[href*=".html?"], a[href*=".html#"]')) {
       const [path, hash] = a.getAttribute('href').split('#');
       a.setAttribute('href', path.split('?')[0] + '?' + qs + (hash ? '#' + hash : ''));
@@ -162,17 +172,27 @@
 #renk .opt{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px;font-size:13px;line-height:1.2;border-radius:10px;border:1.5px solid #e3e3e8;background:#fff;font:inherit;cursor:pointer;text-align:left;color:inherit}
 #renk .opt[aria-pressed="true"]{border-color:#1d1d1f;font-weight:600}
 #renk .opt .dot{flex:none}
-#renk p{margin:0;font-size:12.5px;color:#6b6b72}`;
+#renk p{margin:0;font-size:12.5px;color:#6b6b72}
+#renk>button{max-width:calc(100vw - 32px)}
+#renk .etiket{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#renk>button .dot{flex:none}
+#renk .opt small{display:block;font-size:11.5px;font-weight:400;color:#6b6b72;margin-top:1px}
+#renk .harf{flex:none;width:24px;height:24px;border-radius:7px;background:#F3F3F6;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+#renk .opt[aria-pressed="true"] .harf{background:#1d1d1f;color:#fff}
+` + Object.keys(UST).map((k) => `html:not([data-ust="${k}"]) [data-ust="${k}"]{display:none !important}`).join('\n');
     document.head.appendChild(css);
     const wrap = document.createElement('div');
     wrap.id = 'renk';
+    const ustVar = !!document.querySelector('#dc-root [data-ust]');
+    const ustOpt = (key, o) => `<button class="opt" data-g="ust" data-k="${key}" aria-pressed="${secim.ust === key}"><span class="harf">${key === 'mevcut' ? '–' : o.ad}</span><span>${key === 'mevcut' ? o.ad : o.alt}${key === 'mevcut' ? `<small>${o.alt}</small>` : ''}</span></button>`;
     const opt = (grp, key, o) => `<button class="opt" data-g="${grp}" data-k="${key}" aria-pressed="${secim[grp] === key}"><span class="dot" style="background:${o.renk}"></span>${o.ad}</button>`;
     const fill = () => {
-      wrap.innerHTML = `<div class="box" role="dialog" aria-label="Renk denemesi">
+      wrap.innerHTML = `<div class="box" role="dialog" aria-label="Renk ve üst bölüm denemesi">
+${ustVar ? `<h4>Anasayfa üst bölüm</h4><div class="row">${Object.entries(UST).map(([k, o]) => ustOpt(k, o)).join('')}</div>` : ''}
 <h4>Ana renk</h4><div class="row">${Object.entries(ANA).map(([k, o]) => opt('ana', k, o)).join('')}</div>
 <h4>Koyu zemindeki iletişim yazıları</h4><div class="row">${Object.entries(VURGU).map(([k, o]) => opt('vurgu', k, o)).join('')}</div>
 <p>Seçim sayfalar arasında korunur. Kömür + fıstık yeşili, şu anki siteye en yakın hâl.</p></div>
-<button class="toggle" aria-expanded="${wrap.classList.contains('open')}"><span class="dot" style="background:${ANA[secim.ana].renk}"></span><span class="dot" style="background:${VURGU[secim.vurgu].renk}"></span>Renk: ${ANA[secim.ana].ad} · ${VURGU[secim.vurgu].ad}</button>`;
+<button class="toggle" aria-expanded="${wrap.classList.contains('open')}"><span class="dot" style="background:${ANA[secim.ana].renk}"></span><span class="dot" style="background:${VURGU[secim.vurgu].renk}"></span><span class="etiket">${ustVar ? `Üst bölüm: ${secim.ust === 'mevcut' ? 'şimdiki' : secim.ust} · ` : ''}Renk: ${ANA[secim.ana].ad} · ${VURGU[secim.vurgu].ad}</span></button>`;
     };
     wrap.addEventListener('click', (e) => {
       const b = e.target.closest('button');
@@ -180,9 +200,10 @@
       if (b.classList.contains('toggle')) { wrap.classList.toggle('open'); fill(); return; }
       secim[b.dataset.g] = b.dataset.k;
       store.set(b.dataset.g, b.dataset.k);
-      history.replaceState(null, '', location.pathname + '?ana=' + secim.ana + '&vurgu=' + secim.vurgu + location.hash);
+      history.replaceState(null, '', location.pathname + '?ana=' + secim.ana + '&vurgu=' + secim.vurgu + '&ust=' + secim.ust + location.hash);
       fill();
       redraw();
+      if (b.dataset.g === 'ust') window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     document.addEventListener('click', (e) => { if (!e.composedPath().includes(wrap) && wrap.classList.contains('open')) { wrap.classList.remove('open'); fill(); } });
     fill();
