@@ -131,7 +131,10 @@
     E: { ad: 'E', alt: 'Koyu sahne' },
     F: { ad: 'F', alt: 'Kayan ürün rafı' },
     G: { ad: 'G', alt: 'Yazının içinde ürünler' },
-    H: { ad: 'H', alt: 'Doğa ve belgeler' }
+    H: { ad: 'H', alt: 'Doğa ve belgeler' },
+    I: { ad: 'I', alt: 'Gün ışığı, kaide' },
+    J: { ad: 'J', alt: 'Dev yaprak' },
+    K: { ad: 'K', alt: 'Tepeler ve güneş' }
   };
   const store = {
     get(k) { try { return localStorage.getItem('neta-' + k); } catch (e) { return null; } },
