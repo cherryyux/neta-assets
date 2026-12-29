@@ -121,11 +121,8 @@
     lavanta: { ad: 'Lavanta (personel kartı)', renk: '#B3B1CB' },
     pastel: { ad: 'Pastel turuncu (personel kartı)', renk: '#EB9A7C' }
   };
-  // homepage top section: the current one and options A-D (sections marked data-ust in index.html)
+  // homepage top section: options C-K (sections marked data-ust in index.html)
   const UST = {
-    mevcut: { ad: 'Şimdiki', alt: 'Marka kutuları' },
-    A: { ad: 'A', alt: 'Ürün grupları' },
-    B: { ad: 'B', alt: 'İki ana ürün sahnesi' },
     C: { ad: 'C', alt: 'Belgeli üretim' },
     D: { ad: 'D', alt: 'Açık yeşil zemin, liste' },
     E: { ad: 'E', alt: 'Koyu sahne' },
@@ -144,7 +141,7 @@
   const secim = {
     ana: ANA[q.get('ana')] ? q.get('ana') : (ANA[store.get('ana')] ? store.get('ana') : 'lacivert'),
     vurgu: VURGU[q.get('vurgu')] ? q.get('vurgu') : (VURGU[store.get('vurgu')] ? store.get('vurgu') : 'beyaz'),
-    ust: UST[q.get('ust')] ? q.get('ust') : (UST[store.get('ust')] ? store.get('ust') : 'mevcut')
+    ust: UST[q.get('ust')] ? q.get('ust') : (UST[store.get('ust')] ? store.get('ust') : 'H')
   };
   const swap = (s, map, re) => s.replace(re, (m) => map[m.toUpperCase().replace(/\s+/g, '')] || m);
   function paint(root) {
@@ -191,7 +188,7 @@
     const wrap = document.createElement('div');
     wrap.id = 'renk';
     const ustVar = !!document.querySelector('#dc-root [data-ust]');
-    const ustOpt = (key, o) => `<button class="opt" data-g="ust" data-k="${key}" aria-pressed="${secim.ust === key}"><span class="harf">${key === 'mevcut' ? '–' : o.ad}</span><span>${key === 'mevcut' ? o.ad : o.alt}${key === 'mevcut' ? `<small>${o.alt}</small>` : ''}</span></button>`;
+    const ustOpt = (key, o) => `<button class="opt" data-g="ust" data-k="${key}" aria-pressed="${secim.ust === key}"><span class="harf">${o.ad}</span><span>${o.alt}</span></button>`;
     const opt = (grp, key, o) => `<button class="opt" data-g="${grp}" data-k="${key}" aria-pressed="${secim[grp] === key}"><span class="dot" style="background:${o.renk}"></span>${o.ad}</button>`;
     const fill = () => {
       wrap.innerHTML = `<div class="box" role="dialog" aria-label="Renk ve üst bölüm denemesi">
@@ -199,7 +196,7 @@ ${ustVar ? `<h4>Anasayfa üst bölüm</h4><div class="row">${Object.entries(UST)
 <h4>Ana renk</h4><div class="row">${Object.entries(ANA).map(([k, o]) => opt('ana', k, o)).join('')}</div>
 <h4>Koyu zemindeki iletişim yazıları</h4><div class="row">${Object.entries(VURGU).map(([k, o]) => opt('vurgu', k, o)).join('')}</div>
 <p>Seçim sayfalar arasında korunur. Kömür + fıstık yeşili, şu anki siteye en yakın hâl.</p></div>
-<button class="toggle" aria-expanded="${wrap.classList.contains('open')}"><span class="dot" style="background:${ANA[secim.ana].renk}"></span><span class="dot" style="background:${VURGU[secim.vurgu].renk}"></span><span class="etiket">${ustVar ? `Üst bölüm: ${secim.ust === 'mevcut' ? 'şimdiki' : secim.ust} · ` : ''}Renk: ${ANA[secim.ana].ad} · ${VURGU[secim.vurgu].ad}</span></button>`;
+<button class="toggle" aria-expanded="${wrap.classList.contains('open')}"><span class="dot" style="background:${ANA[secim.ana].renk}"></span><span class="dot" style="background:${VURGU[secim.vurgu].renk}"></span><span class="etiket">${ustVar ? `Üst bölüm: ${secim.ust} · ` : ''}Renk: ${ANA[secim.ana].ad} · ${VURGU[secim.vurgu].ad}</span></button>`;
     };
     wrap.addEventListener('click', (e) => {
       const b = e.target.closest('button');
