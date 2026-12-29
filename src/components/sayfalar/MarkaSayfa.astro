@@ -101,10 +101,11 @@ const g = gorseller[mk.id];
   .yigin { display: flex; flex-direction: column; min-width: 0; }
   .haplar { display: flex; flex-wrap: wrap; gap: 10px; }
   .m-gorseller { flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .m-g { background: #FFFFFF; border-radius: 24px; padding: 18px; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; }
-  .m-g.genis { grid-column: 1 / -1; aspect-ratio: 16 / 8; padding: 20px; }
+  .m-g { position: relative; background: #FFFFFF; border-radius: 24px; aspect-ratio: 4 / 3; overflow: hidden; }
+  .m-g.genis { grid-column: 1 / -1; aspect-ratio: 16 / 8; }
   .m-gorseller.tek .m-g.genis { aspect-ratio: 4 / 3; }
-  .m-g :global(img) { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .m-g :global(img) { position: absolute; inset: 18px; width: calc(100% - 36px); height: calc(100% - 36px); object-fit: contain; display: block; }
+  .m-g > :global(*:not(img)) { position: absolute; inset: 0; }
   .bolum { padding-top: 80px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 28px; }
   .boy-izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
   .boy { border-radius: 18px; overflow: hidden; border: 1px solid var(--cizgi); }
