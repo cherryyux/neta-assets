@@ -22,6 +22,8 @@ const tam = (p: string) => site + p;
 const kendi = dil === 'tr' ? trYol : enYol;
 const diger = dil === 'tr' ? enYol : trYol;
 const paylasim = tam(gorsel ?? yol('img/hero/guc_jumbo_j.webp'));
+// her derlemede değişir; tarayıcı eski betiği önbellekten getirmesin
+const surum = '?v=' + Date.now().toString(36);
 ---
 <!doctype html>
 <html lang={dil}>
@@ -60,7 +62,7 @@ const paylasim = tam(gorsel ?? yol('img/hero/guc_jumbo_j.webp'));
   <main id="icerik"><slot /></main>
   <Footer dil={dil} />
   <slot name="son" />
-  <script is:inline src={yol('js/site.js')} defer></script>
-  {SITE.onizlemePaneli && <script is:inline src={yol('js/onizleme.js')} defer></script>}
+  <script is:inline src={yol('js/site.js') + surum} defer></script>
+  {SITE.onizlemePaneli && <script is:inline src={yol('js/onizleme.js') + surum} defer></script>}
 </body>
 </html>

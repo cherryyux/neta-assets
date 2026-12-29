@@ -8,12 +8,30 @@ const { dil, secenek, panel } = Astro.props;
 const t = sec(dil);
 const id = 'hero-title' + (panel ? '-' + secenek.toLowerCase() : '');
 const LEAF = 'M50 4 C88 40 96 98 50 156 C4 98 12 40 50 4 Z';
-const yaprak = (x: number, y: number, w: number, rot: number, fill: string, vein: string) =>
-  `<svg aria-hidden="true" width="${w}" height="${Math.round(w * 1.6)}" viewBox="0 0 100 160" style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${rot}deg);display:block"><path d="${LEAF}" fill="${fill}"></path><path d="M50 18 L50 150" stroke="${vein}" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>`;
+let sayac = 0;
+const uid = (p: string) => `${p}-${secenek.toLowerCase()}-${dil}-${sayac++}`;
+type Ayar = { blur?: number; op?: number; damar?: string; ters?: boolean };
+const stil = (x: number, y: number, rot: number, o: Ayar) =>
+  `position:absolute;left:${x}px;top:${y}px;transform:rotate(${rot}deg)${o.ters ? ' scaleX(-1)' : ''};${o.blur ? `filter:blur(${o.blur}px);` : ''}${o.op != null ? `opacity:${o.op};` : ''}display:block;overflow:visible`;
+// Uzun, hafif asimetrik yaprak: degrade dolgu, orta ve yan damarlar.
+const yaprak = (x: number, y: number, w: number, rot: number, c1: string, c2: string, o: Ayar = {}) => {
+  const id = uid('yg');
+  const d = o.damar ?? 'rgba(255,255,255,0.3)';
+  return `<svg aria-hidden="true" width="${w}" height="${w * 2}" viewBox="0 0 100 200" style="${stil(x, y, rot, o)}"><defs><linearGradient id="${id}" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><path d="M50 2 C80 34 97 84 89 132 C83 170 63 192 50 199 C37 192 17 170 11 132 C4 84 20 34 50 2Z" fill="url(#${id})"/><path d="M50 12 C52 70 52 140 50 196" stroke="${d}" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M51 48 C62 52 72 48 80 40 M51 78 C64 84 77 80 87 70 M51 108 C65 114 78 112 88 102 M51 138 C63 146 74 146 82 140 M49 58 C38 62 28 58 20 50 M49 88 C36 94 23 90 13 80 M49 118 C35 124 22 122 12 112 M49 148 C37 156 26 156 18 150" stroke="${d}" stroke-width="1" fill="none" stroke-linecap="round"/></svg>`;
+};
+// Okaliptüs dalı: kıvrık sap, sıra sıra yuvarlak yapraklar.
+const dal = (x: number, y: number, w: number, rot: number, renk: string, o: Ayar = {}) => {
+  const n: [number, number, number, number][] = [[34, 352, 1, 30], [44, 312, -1, 29], [56, 272, 1, 27], [70, 232, -1, 25], [86, 192, 1, 23], [104, 152, -1, 21], [122, 114, 1, 18], [140, 78, -1, 15], [156, 46, 1, 12]];
+  const yap = n.map(([cx, cy, s, r], i) => `<ellipse cx="${cx + s * (r + 4)}" cy="${cy - 4}" rx="${r * 0.82}" ry="${r}" transform="rotate(${s * 38} ${cx + s * (r + 4)} ${cy - 4})" fill="${renk}" fill-opacity="${0.82 + (i % 3) * 0.09}"/>`).join('');
+  return `<svg aria-hidden="true" width="${w}" height="${w * 2}" viewBox="0 0 200 400" style="${stil(x, y, rot, o)}"><path d="M24 396 C40 330 70 250 100 170 C120 115 140 70 162 30" stroke="${renk}" stroke-width="3.2" fill="none" stroke-linecap="round"/>${yap}</svg>`;
+};
+// Çizgi yaprak (J)
 const cizgiYaprak = (x: number, y: number, w: number, rot: number, col: string) =>
-  `<svg aria-hidden="true" width="${w}" height="${Math.round(w * 1.6)}" viewBox="0 0 100 160" style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${rot}deg);display:block"><path d="${LEAF}" fill="none" stroke="${col}" stroke-width="2.2"></path><path d="M50 18 L50 150 M50 60 L30 44 M50 60 L70 44 M50 92 L26 74 M50 92 L74 74 M50 122 L32 106 M50 122 L68 106" stroke="${col}" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>`;
+  `<svg aria-hidden="true" width="${w}" height="${w * 2}" viewBox="0 0 100 200" style="${stil(x, y, rot, {})}"><path d="M50 2 C80 34 97 84 89 132 C83 170 63 192 50 199 C37 192 17 170 11 132 C4 84 20 34 50 2Z" fill="none" stroke="${col}" stroke-width="1.4"/><path d="M50 12 C52 70 52 140 50 196 M51 60 C64 66 76 62 86 52 M51 100 C65 106 78 104 88 94 M51 140 C63 148 74 148 82 142 M49 70 C36 76 23 72 13 62 M49 110 C35 116 22 114 12 104 M49 150 C37 158 26 158 18 152" stroke="${col}" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>`;
+const golge = (x: number, y: number, w: number, h: number, koyu = 0.32) =>
+  `<div aria-hidden="true" class="golge" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;--g:${koyu}"></div>`;
 const muhur = (sid: string, halka: string, ust: string, alt: string, x: number, y: number, boy: number, zemin: string, yazi: string, etiket: string) =>
-  `<svg role="img" aria-label="${etiket}" width="${boy}" height="${boy}" viewBox="0 0 160 160" style="position:absolute;left:${x}px;top:${y}px;display:block;overflow:visible"><defs><path id="${sid}" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"></path></defs><circle cx="80" cy="80" r="78" fill="${zemin}"></circle><circle cx="80" cy="80" r="46" fill="none" stroke="${yazi}" stroke-width="1.5" opacity="0.35"></circle><g class="don"><text font-size="11.5" font-weight="600" letter-spacing="1.5" fill="${yazi}"><textPath href="#${sid}" textLength="385" lengthAdjust="spacing">${halka}</textPath></text></g><text x="80" y="${alt ? 77 : 88}" text-anchor="middle" font-size="${alt ? 22 : 30}" font-weight="700" fill="${yazi}">${ust}</text>${alt ? `<text x="80" y="101" text-anchor="middle" font-size="22" font-weight="700" fill="${yazi}">${alt}</text>` : ''}</svg>`;
+  `<svg role="img" aria-label="${etiket}" class="muhur" width="${boy}" height="${boy}" viewBox="0 0 160 160" style="position:absolute;left:${x}px;top:${y}px;display:block;overflow:visible"><defs><path id="${sid}" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"></path></defs><circle cx="80" cy="80" r="78" fill="${zemin}"></circle><circle cx="80" cy="80" r="46" fill="none" stroke="${yazi}" stroke-width="1.5" opacity="0.35"></circle><g class="don"><text font-size="11.5" font-weight="600" letter-spacing="1.5" fill="${yazi}"><textPath href="#${sid}" textLength="385" lengthAdjust="spacing">${halka}</textPath></text></g><text x="80" y="${alt ? 77 : 88}" text-anchor="middle" font-size="${alt ? 22 : 30}" font-weight="700" fill="${yazi}">${ust}</text>${alt ? `<text x="80" y="101" text-anchor="middle" font-size="22" font-weight="700" fill="${yazi}">${alt}</text>` : ''}</svg>`;
 const HALKA_ISO = t('ÇEVRE YÖNETİM SİSTEMİ · BELGELİ TESİS · ', 'ENVIRONMENTAL MANAGEMENT · CERTIFIED SITE · ');
 const HALKA_TSE = t('EV ÇÖP TORBASI STANDARDI · TS EN 13592 · ', 'HOUSEHOLD WASTE SACKS · TS EN 13592 · ');
 const ISO_ET = t('ISO 14001 çevre yönetim sistemi', 'ISO 14001 environmental management system');
@@ -24,7 +42,7 @@ const koyu = secenek === 'H';
 ---
 <section aria-labelledby={id} class:list={['ana-ust', 'ust-' + secenek.toLowerCase()]} data-ust={panel ? secenek : undefined}>
   {secenek === 'K' && (
-    <svg aria-hidden="true" class="tepeler" width="100%" height="320" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 236 C 320 180 620 160 900 126 C 1150 96 1320 70 1440 86 L1440 320 L0 320 Z" fill="#B5D65F"></path><path d="M0 276 C 400 250 720 236 1020 206 C 1240 186 1360 176 1440 182 L1440 320 L0 320 Z" fill="#78BC84"></path><path d="M0 304 C 520 296 940 284 1440 262 L1440 320 L0 320 Z" fill="#3B5A3E"></path></svg>
+    <svg aria-hidden="true" class="tepeler" width="100%" height="340" viewBox="0 0 1440 340" preserveAspectRatio="none"><defs><linearGradient id={'t1-' + sfx} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9EBC4"/><stop offset="1" stop-color="#C6DFA9"/></linearGradient><linearGradient id={'t2-' + sfx} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDD6E"/><stop offset="1" stop-color="#9FC24A"/></linearGradient><linearGradient id={'t3-' + sfx} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86C792"/><stop offset="1" stop-color="#5FA56C"/></linearGradient><linearGradient id={'t4-' + sfx} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46684A"/><stop offset="1" stop-color="#2F4A33"/></linearGradient></defs><path d="M0 190 C 260 150 520 150 760 120 C 1000 92 1240 60 1440 70 L1440 340 L0 340 Z" fill={'url(#t1-' + sfx + ')'}></path><path d="M0 250 C 320 200 620 182 900 150 C 1150 122 1320 100 1440 110 L1440 340 L0 340 Z" fill={'url(#t2-' + sfx + ')'}></path><path d="M0 292 C 400 266 720 252 1020 224 C 1240 204 1360 196 1440 200 L1440 340 L0 340 Z" fill={'url(#t3-' + sfx + ')'}></path><path d="M0 324 C 520 316 940 304 1440 282 L1440 340 L0 340 Z" fill={'url(#t4-' + sfx + ')'}></path></svg>
   )}
   {secenek === 'H' && <Fragment set:html={yaprak(-70, 420, 220, -38, '#264733', '#2E5039')} />}
   <div class="wrap ust-ic">
@@ -50,40 +68,54 @@ const koyu = secenek === 'H';
 
     {secenek === 'H' && (
       <div class="sahne">
-        <div aria-hidden="true" class="h-daire"></div>
-        <Fragment set:html={yaprak(330, 10, 190, 32, '#78BC84', '#5FA56C') + yaprak(70, 70, 150, -40, '#4F7F5A', '#447150') + yaprak(400, 250, 160, 72, '#B5D65F', '#9FC24A')} />
-        <img src={gorsel('hero/buzd_orta.webp')} alt={t('Güç Plast buzdolabı poşeti, orta boy kutu', 'Güç Plast freezer bags, medium box')} style="position:absolute;left:230px;top:150px;width:300px;transform:rotate(-8deg)">
-        <img src={gorsel('hero/guc_jumbo_j.webp')} alt={t('Güç Plast jumbo boy çöp torbası', 'Güç Plast jumbo garbage bags')} style="position:absolute;left:60px;top:250px;width:440px">
-        <Fragment set:html={yaprak(20, 380, 130, -70, '#A4CB3F', '#8DB233') + muhur('h1-' + sfx, HALKA_ISO, 'ISO', '14001', 0, 40, 150, '#B5D65F', '#1F3B2B', ISO_ET) + muhur('h2-' + sfx, HALKA_TSE, 'TSE', '', 440, 430, 140, '#FFFFFF', '#1F3B2B', TSE_ET)} />
+        <div aria-hidden="true" class="isik" style="left:-80px;top:-60px;width:760px;height:700px;--isik:rgba(181,214,95,0.22)"></div>
+        <Fragment set:html={dal(380, -70, 230, 22, '#2F5E42', { blur: 2.5 }) + yaprak(-10, 10, 170, -30, '#2E5A40', '#22462F', { blur: 3, damar: 'rgba(255,255,255,0.08)' }) + yaprak(440, 150, 160, 34, '#2E5A40', '#22462F', { blur: 3.5, damar: 'rgba(255,255,255,0.08)' })} />
+        <div aria-hidden="true" class="kaide h-kaide" style="left:36px;top:446px;width:530px"><div class="govde"></div><div class="ust"></div></div>
+        <Fragment set:html={golge(70, 470, 420, 48, 0.6) + golge(300, 478, 290, 40, 0.6)} />
+        <img class="urun" src={gorsel('hero/guc_jumbo_j.webp')} alt={t('Güç Plast jumbo boy çöp torbası', 'Güç Plast jumbo garbage bags')} style="left:56px;top:252px;width:430px">
+        <img class="urun" src={gorsel('hero/buzd_orta.webp')} alt={t('Güç Plast buzdolabı poşeti, orta boy kutu', 'Güç Plast freezer bags, medium box')} style="left:296px;top:388px;width:280px;transform:rotate(-2deg)">
+        <Fragment set:html={yaprak(-46, 388, 150, -64, '#C3E06E', '#8DB233', { damar: 'rgba(31,59,43,0.25)' }) + yaprak(528, 236, 100, 44, '#8FCB98', '#4F8F5C', { blur: 1.5 }) + yaprak(530, 470, 170, 38, '#A4CB3F', '#6F9A2A', { blur: 6, op: 0.95 })} />
+        <Fragment set:html={muhur('h1-' + sfx, HALKA_ISO, 'ISO', '14001', 14, 64, 150, '#B5D65F', '#1F3B2B', ISO_ET) + muhur('h2-' + sfx, HALKA_TSE, 'TSE', '', 456, 150, 124, '#FFFFFF', '#1F3B2B', TSE_ET)} />
       </div>
     )}
     {secenek === 'I' && (
       <div class="sahne">
-        <div aria-hidden="true" class="i-kemer"><Fragment set:html={[[-40, -30, 200, 30], [190, -60, 220, -25], [40, 150, 160, 60], [250, 190, 180, -50], [-30, 330, 170, 15]].map(([x, y, w, r]) => yaprak(x, y, w, r, 'rgba(59,90,62,0.13)', 'rgba(59,90,62,0)')).join('')} /></div>
-        <Fragment set:html={yaprak(70, 250, 150, -32, '#78BC84', '#5FA56C') + yaprak(400, 220, 160, 36, '#B5D65F', '#9FC24A')} />
-        <div aria-hidden="true" class="i-kaide"><div class="govde"></div><div class="ust"></div></div>
-        <img src={gorsel('hero/buzd_4al3.webp')} alt={t('Güç Plast buzdolabı poşeti kutuları', 'Güç Plast freezer bag boxes')} style="position:absolute;left:150px;top:230px;width:250px">
-        <img src={gorsel('hero/guc_jumbo_j.webp')} alt={t('Güç Plast jumbo boy çöp torbası', 'Güç Plast jumbo garbage bags')} style="position:absolute;left:190px;top:340px;width:330px">
+        <div aria-hidden="true" class="i-kemer">
+          <div class="i-huzme"></div>
+          <Fragment set:html={dal(250, -40, 200, 28, 'rgba(59,90,62,0.22)', { blur: 7 }) + yaprak(-30, 60, 170, -24, 'rgba(59,90,62,0.16)', 'rgba(59,90,62,0.10)', { blur: 8, damar: 'rgba(0,0,0,0)' }) + yaprak(150, 210, 150, 40, 'rgba(59,90,62,0.12)', 'rgba(59,90,62,0.08)', { blur: 9, damar: 'rgba(0,0,0,0)' })} />
+        </div>
+        <Fragment set:html={dal(-36, 190, 150, -28, '#6FA35A', { blur: 1.5 })} />
+        <div aria-hidden="true" class="kaide i-kaide" style="left:112px;top:456px;width:386px"><div class="govde"></div><div class="ust"></div></div>
+        <Fragment set:html={golge(140, 504, 330, 66, 0.16) + golge(176, 452, 220, 26, 0.28) + golge(170, 486, 330, 38, 0.32)} />
+        <img class="urun" src={gorsel('hero/buzd_4al3.webp')} alt={t('Güç Plast buzdolabı poşeti kutuları', 'Güç Plast freezer bag boxes')} style="left:168px;top:232px;width:236px">
+        <img class="urun" src={gorsel('hero/guc_jumbo_j.webp')} alt={t('Güç Plast jumbo boy çöp torbası', 'Güç Plast jumbo garbage bags')} style="left:176px;top:318px;width:330px">
+        <Fragment set:html={dal(470, 300, 170, 40, '#78BC84') + yaprak(468, 430, 120, 64, '#B5D65F', '#8DB233', { blur: 5, op: 0.95 })} />
+        <Fragment set:html={muhur('i-' + sfx, HALKA_ISO, 'ISO', '14001', 400, 40, 124, '#3B5A3E', '#FFFFFF', ISO_ET)} />
       </div>
     )}
     {secenek === 'J' && (
       <div class="sahne">
-        <Fragment set:html={cizgiYaprak(-10, 380, 110, -50, '#9DBF8A') + cizgiYaprak(470, 20, 120, 40, '#9DBF8A') + cizgiYaprak(500, 400, 90, 110, '#9DBF8A')} />
-        <svg aria-hidden="true" width="420" height="672" viewBox="0 0 100 160" style="position:absolute;left:110px;top:-30px;transform:rotate(24deg);display:block"><path d={LEAF} fill="#B5D65F"></path><path d="M50 14 L50 152" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg>
-        <img src={gorsel('hero/buzd_orta.webp')} alt={t('Güç Plast buzdolabı poşeti, orta boy kutu', 'Güç Plast freezer bags, medium box')} style="position:absolute;left:250px;top:170px;width:300px;transform:rotate(9deg)">
-        <img src={gorsel('hero/guc_jumbo_j.webp')} alt={t('Güç Plast jumbo boy çöp torbası', 'Güç Plast jumbo garbage bags')} style="position:absolute;left:40px;top:300px;width:450px;transform:rotate(-5deg)">
-        <Fragment set:html={muhur('j-' + sfx, HALKA_ISO, 'ISO', '14001', 10, 70, 140, '#3B5A3E', '#FFFFFF', ISO_ET)} />
+        <div aria-hidden="true" class="isik" style="left:-40px;top:20px;width:680px;height:620px;--isik:rgba(181,214,95,0.16)"></div>
+        <Fragment set:html={cizgiYaprak(-20, 360, 110, -50, '#B9CFA8') + cizgiYaprak(476, 10, 116, 40, '#B9CFA8') + cizgiYaprak(520, 380, 86, 110, '#C9DABB')} />
+        <Fragment set:html={yaprak(150, -40, 330, 26, '#D2EA8E', '#94BC3A', { damar: 'rgba(255,255,255,0.5)' })} />
+        <div aria-hidden="true" class="zemin-golge" style="left:20px;top:540px;width:560px;height:60px"></div>
+        <Fragment set:html={golge(60, 522, 400, 44, 0.36) + golge(340, 528, 260, 34, 0.38)} />
+        <img class="urun" src={gorsel('hero/guc_jumbo_j.webp')} alt={t('Güç Plast jumbo boy çöp torbası', 'Güç Plast jumbo garbage bags')} style="left:24px;top:300px;width:420px">
+        <img class="urun" src={gorsel('hero/buzd_orta.webp')} alt={t('Güç Plast buzdolabı poşeti, orta boy kutu', 'Güç Plast freezer bags, medium box')} style="left:330px;top:428px;width:262px;transform:rotate(-2deg)">
+        <Fragment set:html={muhur('j-' + sfx, HALKA_ISO, 'ISO', '14001', 20, 70, 140, '#3B5A3E', '#FFFFFF', ISO_ET)} />
       </div>
     )}
     {secenek === 'K' && (
       <div class="sahne">
-        <div aria-hidden="true" class="bulut" style="left:40px;top:80px"></div>
-        <div aria-hidden="true" class="bulut kucuk" style="left:330px;top:200px"></div>
-        <Fragment set:html={muhur('k-' + sfx, HALKA_ISO, 'ISO', '14001', 400, 30, 170, '#F4A438', '#24245E', ISO_ET)} />
-        <img src={gorsel('hero/buzd_4al3.webp')} alt={t('Güç Plast buzdolabı poşeti kutuları', 'Güç Plast freezer bag boxes')} style="position:absolute;left:330px;top:300px;width:250px">
-        <img src={gorsel('hero/guc_jumbo_j.webp')} alt={t('Güç Plast jumbo boy çöp torbası', 'Güç Plast jumbo garbage bags')} style="position:absolute;left:30px;top:390px;width:400px">
-        <a href={sayfa('urunler', dil) + '?grup=cop'} class="k-etiket" style="left:20px;top:330px"><span style="background:#3B5A3E"></span>{t('Çöp torbası · 5 boy', 'Garbage bags · 5 sizes')}</a>
-        <a href={sayfa('urunler', dil) + '?grup=buzdolabi'} class="k-etiket" style="left:360px;top:250px"><span style="background:#EF6840"></span>{t('Buzdolabı poşeti · 3 boy', 'Freezer bags · 3 sizes')}</a>
+        <div aria-hidden="true" class="isik" style="left:300px;top:-140px;width:440px;height:440px;--isik:rgba(255,214,140,0.55)"></div>
+        <div aria-hidden="true" class="bulut" style="left:30px;top:96px"></div>
+        <div aria-hidden="true" class="bulut kucuk" style="left:300px;top:210px"></div>
+        <Fragment set:html={muhur('k-' + sfx, HALKA_ISO, 'ISO', '14001', 420, 40, 160, '#F4A438', '#24245E', ISO_ET)} />
+        <Fragment set:html={golge(330, 526, 240, 30, 0.3) + golge(40, 594, 400, 46, 0.34)} />
+        <img class="urun" src={gorsel('hero/buzd_4al3.webp')} alt={t('Güç Plast buzdolabı poşeti kutuları', 'Güç Plast freezer bag boxes')} style="left:340px;top:300px;width:236px">
+        <img class="urun" src={gorsel('hero/guc_jumbo_j.webp')} alt={t('Güç Plast jumbo boy çöp torbası', 'Güç Plast jumbo garbage bags')} style="left:36px;top:378px;width:400px">
+        <a href={sayfa('urunler', dil) + '?grup=cop'} class="k-etiket" style="left:24px;top:330px"><span style="background:#3B5A3E"></span>{t('Çöp torbası · 5 boy', 'Garbage bags · 5 sizes')}</a>
+        <a href={sayfa('urunler', dil) + '?grup=buzdolabi'} class="k-etiket" style="left:380px;top:250px"><span style="background:#EF6840"></span>{t('Buzdolabı poşeti · 3 boy', 'Freezer bags · 3 sizes')}</a>
       </div>
     )}
   </div>
@@ -102,46 +134,60 @@ const koyu = secenek === 'H';
   @keyframes don { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   @media (prefers-reduced-motion: reduce) { :global(.ana-ust .don) { animation: none; } }
 
+
+  /* ortak: ışık, gölge, kaide, ürün, mühür, gren */
+  .ana-ust::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: 0.07; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .isik { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, var(--isik), transparent); pointer-events: none; }
+  :global(.ana-ust .golge) { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(10, 25, 15, var(--g)), transparent); filter: blur(6px); }
+  .sahne .urun { position: absolute; display: block; height: auto; filter: drop-shadow(0 18px 24px rgba(10, 25, 15, 0.22)) drop-shadow(0 4px 6px rgba(10, 25, 15, 0.12)); }
+  :global(.ana-ust .muhur) { filter: drop-shadow(0 10px 18px rgba(10, 25, 15, 0.22)); }
+  .kaide { position: absolute; height: 120px; }
+  .kaide .govde { position: absolute; left: 0; right: 0; top: 40px; bottom: 0; border-radius: 0 0 50% 50% / 0 0 36px 36px; }
+  .kaide .ust { position: absolute; left: 0; right: 0; top: 0; height: 80px; border-radius: 50%; }
+  .h-kaide .govde { background: linear-gradient(90deg, #17301F, #24432F 45%, #183121); }
+  .h-kaide .ust { background: radial-gradient(ellipse at 50% 30%, #44785B, #2B5039 72%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(181, 214, 95, 0.12); }
+  .i-kaide .govde { background: linear-gradient(90deg, #D5DFC6, #FBFCF8 45%, #D0DBC0); }
+  .i-kaide .ust { background: radial-gradient(ellipse at 50% 40%, #FFFFFF, #EEF3E6 75%); box-shadow: inset 0 -2px 0 rgba(59, 90, 62, 0.08); }
+  .zemin-golge { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(59, 90, 62, 0.12), transparent); filter: blur(10px); }
+  .i-huzme { position: absolute; inset: -40px; background: repeating-linear-gradient(118deg, rgba(255, 255, 255, 0.5) 0 34px, rgba(255, 255, 255, 0) 34px 96px); filter: blur(10px); opacity: 0.7; }
+
   /* H: orman yeşili */
-  .ust-h { background: #1F3B2B; color: #FFFFFF; }
+  .ust-h { background: radial-gradient(ellipse at 72% 40%, #24452F, #1A3324 70%); color: #FFFFFF; }
   .ust-h .ust-ic { padding-top: 88px; }
   .ust-h .kicker { color: #CFE3BD; }
   .ust-h .baslik { color: #FFFFFF; }
   .ust-h .giris { color: #D6E4CE; }
   .ust-h .sahne { height: 600px; }
-  .h-daire { position: absolute; left: 80px; top: 60px; width: 470px; height: 470px; border-radius: 50%; background: #2A4D37; }
-  .belge-satir { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-top: 18px; border-top: 1px solid rgba(207, 227, 189, 0.25); font-size: 15px; color: #D6E4CE; }
+    .belge-satir { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-top: 18px; border-top: 1px solid rgba(207, 227, 189, 0.25); font-size: 15px; color: #D6E4CE; }
   .b-bas { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B5D65F; }
 
   /* I: gün ışığı */
-  .ust-i { background: #EEF3E7; }
-  .i-kemer { position: absolute; left: 90px; top: 10px; width: 430px; height: 560px; border-radius: 215px 215px 28px 28px; background: #DCE8CC; overflow: hidden; }
-  .i-kaide { position: absolute; left: 110px; top: 470px; width: 390px; height: 110px; }
-  .i-kaide .govde { position: absolute; left: 0; right: 0; top: 34px; bottom: 0; border-radius: 0 0 195px 195px / 0 0 36px 36px; background: #E2E9D7; }
-  .i-kaide .ust { position: absolute; left: 0; right: 0; top: 0; height: 70px; border-radius: 50%; background: #FFFFFF; }
-  .rozetler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .ust-i { background: linear-gradient(180deg, #F1F5EA, #E8EFDD); }
+  .i-kemer { position: absolute; left: 90px; top: 10px; width: 430px; height: 540px; border-radius: 215px 215px 0 0; background: linear-gradient(180deg, #E6EFD9, #D3E2BF); overflow: hidden; box-shadow: inset 0 0 0 1px rgba(59, 90, 62, 0.06); }
+    .rozetler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
   .rozet { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: #FFFFFF; font-size: 14px; }
   .rozet b { font-weight: 600; }
   .tik { width: 22px; height: 22px; border-radius: 50%; background: #3B5A3E; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex: none; }
 
   /* J: dev yaprak */
-  .ust-j { background: #FFFFFF; }
+  .ust-j { background: radial-gradient(ellipse at 70% 45%, #FAFCF5, #FFFFFF 70%); }
   .ust-j .sahne { height: 640px; }
   .j-not { margin: 0; font-size: 15px; color: #3B5A3E; font-weight: 500; }
 
   /* K: tepeler */
-  .ust-k { background: #DCEBF5; }
+  .ust-k { background: linear-gradient(180deg, #CFE3F2 0%, #E7F1F7 70%); }
   .ust-k .ust-ic { align-items: flex-end; }
   .ust-k .sol { padding-bottom: 150px; }
   .ust-k .kicker, .ust-k .giris { color: var(--metin3); }
   .ust-k .sahne { height: 640px; }
   .tepeler { position: absolute; left: 0; bottom: 0; display: block; }
-  .bulut { position: absolute; width: 150px; height: 46px; border-radius: 999px; background: #FFFFFF; }
+  .bulut { position: absolute; width: 150px; height: 46px; border-radius: 999px; background: #FFFFFF; filter: drop-shadow(0 8px 10px rgba(36, 74, 110, 0.08)); opacity: 0.95; }
   .bulut::before, .bulut::after { content: ''; position: absolute; border-radius: 50%; background: #FFFFFF; }
   .bulut::before { left: 28px; top: -26px; width: 58px; height: 58px; }
   .bulut::after { left: 66px; top: -38px; width: 70px; height: 70px; }
   .bulut.kucuk { transform: scale(0.7); transform-origin: left top; }
-  .k-etiket { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 600; }
+  .k-etiket { position: absolute; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(6px); font-size: 14px; font-weight: 600; box-shadow: 0 6px 18px rgba(36, 74, 110, 0.14); }
   .k-etiket span { width: 9px; height: 9px; border-radius: 50%; }
 
   @media (max-width: 1100px) {
