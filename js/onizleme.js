@@ -16,7 +16,7 @@
     beyaz: { ad: 'Beyaz', renk: '#FFFFFF' }, yesil: { ad: 'Fıstık yeşili', renk: '#A4CB3F' }, turuncu: { ad: 'Kardelen turuncusu', renk: '#EF6840' },
     kehribar: { ad: 'Kehribar', renk: '#F4A438' }, lavanta: { ad: 'Lavanta', renk: '#B3B1CB' }, pastel: { ad: 'Pastel turuncu', renk: '#EB9A7C' }
   };
-  var UST = { H: 'Doğa ve belgeler', I: 'Gün ışığı, kaide', J: 'Dev yaprak', K: 'Tepeler ve güneş' };
+  var UST = { C: 'Belgeli üretim', D: 'Açık yeşil zemin, liste', E: 'Koyu sahne', F: 'Kayan ürün rafı', G: 'Yazının içinde ürünler', H: 'Doğa ve belgeler', I: 'Gün ışığı, kaide', J: 'Dev yaprak', K: 'Tepeler ve güneş' };
   var depo = { get: function (k) { try { return localStorage.getItem('neta-' + k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem('neta-' + k, v); } catch (e) {} } };
   var q = new URLSearchParams(location.search);
   var vars = document.body.dataset.ustVarsayilan || 'H';
@@ -43,7 +43,7 @@
     '#onizleme .etiket{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}' +
     '#onizleme .box{position:absolute;left:0;bottom:54px;width:340px;max-width:calc(100vw - 32px);max-height:calc(100vh - 90px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.2);padding:16px;display:none}' +
     '#onizleme.open .box{display:block}' +
-    '@media (max-width:600px){#onizleme>button{padding:0 12px;height:40px}#onizleme:not(.open) .etiket{display:none}}' +
+    '@media (max-width:600px){#onizleme>button{padding:0 14px;height:40px;font-size:13px}}' +
     '#onizleme h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6b6b72;font-weight:600}' +
     '#onizleme .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}' +
     '#onizleme .opt{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px;line-height:1.2;border-radius:10px;border:1.5px solid #e3e3e8;background:#fff;font:inherit;font-size:13px;cursor:pointer;text-align:left;color:inherit}' +
@@ -63,7 +63,7 @@
     html += '<h4>Ana renk</h4><div class="row">' + Object.keys(ANA).map(function (k) { return dugme('ana', k, '<span class="dot" style="background:' + ANA[k].renk + '"></span>' + ANA[k].ad); }).join('') + '</div>';
     html += '<h4>Koyu zemindeki iletişim yazıları</h4><div class="row">' + Object.keys(VURGU).map(function (k) { return dugme('vurgu', k, '<span class="dot" style="background:' + VURGU[k].renk + '"></span>' + VURGU[k].ad); }).join('') + '</div>';
     html += '<p>Bu panel yalnızca önizlemede. Seçim sayfalar arasında korunur.</p></div>';
-    html += '<button class="toggle" aria-expanded="' + wrap.classList.contains('open') + '"><span class="dot" style="background:' + ANA[secim.ana].renk + '"></span><span class="dot" style="background:' + VURGU[secim.vurgu].renk + '"></span><span class="etiket">' + (ustVar ? 'Üst bölüm: ' + secim.ust + ' · ' : '') + 'Renk: ' + ANA[secim.ana].ad + '</span></button>';
+    html += '<button class="toggle" aria-expanded="' + wrap.classList.contains('open') + '"><span class="dot" style="background:' + ANA[secim.ana].renk + '"></span><span class="dot" style="background:' + VURGU[secim.vurgu].renk + '"></span><span class="etiket">Seçenekler · ' + (ustVar ? 'Üst bölüm: ' + secim.ust + ' · ' : '') + 'Renk: ' + ANA[secim.ana].ad + '</span></button>';
     wrap.innerHTML = html;
   }
   wrap.addEventListener('click', function (e) {
