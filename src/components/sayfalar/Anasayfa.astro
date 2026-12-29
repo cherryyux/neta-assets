@@ -1,19 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AnaUst from '../AnaUst.astro';
-import AnaUstEski from '../AnaUstEski.astro';
 import Raf from '../Raf.astro';
 import Gorsel from '../Gorsel.astro';
 import FormOnay from '../FormOnay.astro';
 import KvkkPencere from '../KvkkPencere.astro';
-import { SITE } from '../../data/site';
+import { SITE, type UstSecenek } from '../../data/site';
 import { GRUPLAR, URUNLER, urunSayisi, type Dil } from '../../data/urunler';
 import { sayfa, gorsel, sec } from '../../lib/i18n';
 interface Props { dil: Dil }
 const { dil } = Astro.props;
 const t = sec(dil);
 const panel = SITE.onizlemePaneli;
-const secenekler = (panel ? ['H', 'I', 'J', 'K'] : [SITE.ustBolumVarsayilan]) as ('H' | 'I' | 'J' | 'K')[];
+const secenekler = (panel ? ['C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K'] : [SITE.ustBolumVarsayilan]) as UstSecenek[];
 const grupGorsel: Record<string, string> = { cop: 'guc_jumbo_j.webp', buzdolabi: 'buzd_orta.webp', mutfak: 'strec_film_33.jpg', evcil: 'doggy_kutu.webp' };
 const ikon = (d: string) => `<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const ozellikler = [
@@ -32,7 +31,6 @@ const referanslar = ['BİM', 'A101', 'Duru', 'Sera', 'Polinas'];
   </Fragment>
 
   {secenekler.map((s) => <AnaUst dil={dil} secenek={s} panel={panel} />)}
-  {panel && (['C', 'D', 'E', 'F', 'G'] as const).map((s) => <AnaUstEski dil={dil} secenek={s} />)}
 
   <section aria-label={t('Rakamlarla Neta Plastik', 'Neta Plastik in numbers')} class="rakamlar">
     <div class="serit" aria-hidden="true"><div style="background:#3B5A3E"></div><div style="background:#B5D65F"></div><div style="background:#1C4D92"></div><div style="background:#EF6840"></div></div>

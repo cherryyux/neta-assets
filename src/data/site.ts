@@ -1,3 +1,4 @@
+export type UstSecenek = 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I' | 'J' | 'K';
 // Şirket bilgileri ve site ayarları. Yayına alırken yalnızca bu dosyadaki değerler değişir.
 export const SITE = {
   firma: 'Neta Plastik Üretim ve Pazarlama A.Ş.',

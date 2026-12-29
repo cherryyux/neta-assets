@@ -152,7 +152,7 @@ export const URUNLER: Urun[] = [
     ad: T('Fırın torbası', 'Roasting bags'),
     aciklama: T('Et, tavuk ve sebzeyi fırında kendi suyuyla pişirmek için fırın torbası, pakette 8 torba.', 'Roasting bags for cooking meat, chicken and vegetables in their own juices, 8 bags in a pack.'),
     varyantlar: [
-      { id: '8li', ad: T("8'li", '8 bags'), olcu: '25 × 38 cm', adet: adet(8), barkod: '8683529710616', koli: paket(48), kod: '300079', gorsel: 'firin_torbasi.jpg' }
+      { id: '8li', ad: T("8'li", '8 bags'), olcu: '25 × 38 cm', adet: adet(8), barkod: '8683529710616', koli: paket(48), kod: '300079', gorsel: 'firin_paket.webp' }
     ]
   },
   {
@@ -178,7 +178,7 @@ export const URUNLER: Urun[] = [
     ad: T('Buz torbası', 'Ice cube bags'),
     aciklama: T('Kalıba gerek kalmadan buz yapmak için buz torbası: pakette 7 torba, toplam 196 buz küpü.', 'Ice cube bags for making ice without a tray: 7 bags in a pack, 196 ice cubes in all.'),
     varyantlar: [
-      { id: '7li', ad: T("7'li", '7 bags'), kisa: T('196 buz küpü', '196 ice cubes'), olcu: '36 × 17 cm', adet: adet(7), barkod: '8683529710623', koli: paket(24), kod: '300080', gorsel: 'buz_torbasi.jpg' }
+      { id: '7li', ad: T("7'li", '7 bags'), kisa: T('196 buz küpü', '196 ice cubes'), olcu: '36 × 17 cm', adet: adet(7), barkod: '8683529710623', koli: paket(24), kod: '300080', gorsel: 'buz_paket.webp' }
     ]
   },
   {
