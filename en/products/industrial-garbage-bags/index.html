@@ -29,7 +29,7 @@
       var v = d.liste.filter(function (x) { return x.id === id; })[0];
       if (!v) return; aktif = v; if (!v.gorsel2) amb = 1;
       goster();
-      if (adres) history.replaceState(null, '', location.pathname + location.search + '#boy-' + id);
+      if (adres) try { history.replaceState(null, '', location.pathname + location.search + '#boy-' + id); } catch (e) {}
     }
     document.addEventListener('click', function (e) {
       var b = e.target.closest('[data-v]'); if (b) sec(b.dataset.v, true);

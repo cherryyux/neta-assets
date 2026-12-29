@@ -17,7 +17,7 @@
       document.querySelectorAll('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', String(f[b.dataset.f] === b.dataset.k)); });
       if (adres) {
         var p = new URLSearchParams(); if (f.grup) p.set('grup', f.grup); if (f.marka) p.set('marka', f.marka);
-        history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
+        try { history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '')); } catch (e) {}
       }
     }
     document.addEventListener('click', function (e) {
