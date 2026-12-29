@@ -220,11 +220,11 @@ const rafBoy = (n: string) => n.startsWith('buzd') ? 112 : (n.startsWith('doggy'
       <div class="kicker"><span class="dort-cizgi" aria-hidden="true"><span style="background:#3B5A3E"></span><span style="background:#B5D65F"></span><span style="background:#1C4D92"></span><span style="background:#EF6840"></span></span>{t("1974'ten beri · Kemalpaşa, İzmir", 'Since 1974 · Kemalpaşa, İzmir')}</div>
       <h1 id={id} class="g-baslik">
         {t('Evin her gün', 'We make')}
-        <span aria-hidden="true" class="kapsul" style="--k1:#CBE58A;--k2:#A9CC4E"><img src={gorsel('hero/guc_jumbo_j.webp')} alt="" style="width:118%;left:-9%;bottom:-6%;transform:rotate(-7deg)"></span>
+        <span aria-hidden="true" class="kapsul" style="--k1:#CBE58A;--k2:#A9CC4E"><img src={gorsel('hero/guc_jumbo_j.webp')} alt=""></span>
         {t('kullandığı ambalajı', 'the packaging')}
-        <span aria-hidden="true" class="kapsul genis" style="--k1:#F58D6B;--k2:#E5582F"><img src={gorsel('hero/buzd_orta.webp')} alt="" style="width:96%;left:2%;bottom:6%;transform:rotate(4deg)"></span>
+        <span aria-hidden="true" class="kapsul genis" style="--k1:#F58D6B;--k2:#E5582F"><img src={gorsel('hero/buzd_orta.webp')} alt=""></span>
         {t('biz', 'your home')}
-        <span aria-hidden="true" class="kapsul" style="--k1:#3A6FB8;--k2:#173F7A"><img src={gorsel('hero/kitty_kutu.webp')} alt="" style="width:100%;left:0;bottom:10%;transform:rotate(-4deg)"></span>
+        <span aria-hidden="true" class="kapsul" style="--k1:#3A6FB8;--k2:#173F7A"><img src={gorsel('hero/kitty_kutu.webp')} alt=""></span>
         {t('üretiyoruz.', 'uses every day.')}
       </h1>
       <div class="g-alt">
@@ -327,7 +327,7 @@ const rafBoy = (n: string) => n.startsWith('buzd') ? 112 : (n.startsWith('doggy'
   .e-zemin { position: absolute; left: -80px; right: -80px; bottom: -30px; height: 90px; background: radial-gradient(closest-side, rgba(0, 0, 0, 0.38), transparent); filter: blur(10px); }
   .sutun { position: absolute; bottom: 0; width: 140px; border-radius: 0 0 0 0; background: linear-gradient(90deg, var(--c), var(--b) 38%, var(--a) 62%, var(--b) 86%, var(--c)); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.45); }
   .sutun i { position: absolute; left: 0; right: 0; top: -22px; height: 44px; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--a) 70%, #FFFFFF), var(--a) 70%); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12); }
-  .ust-e .e-etiket { background: rgba(255, 255, 255, 0.14); color: #FFFFFF; backdrop-filter: blur(8px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+  .ust-e .e-etiket { background: #FFFFFF; color: var(--ana); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28); }
 
   /* F: ürün rafı */
   .ust-f { background: linear-gradient(180deg, #FFFFFF 0%, #F7F7FA 60%, #EEEFF4 100%); }
@@ -356,8 +356,9 @@ const rafBoy = (n: string) => n.startsWith('buzd') ? 112 : (n.startsWith('doggy'
     background: radial-gradient(ellipse at 40% 20%, var(--k1), var(--k2) 80%);
     box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.35), inset 0 -12px 20px rgba(0, 0, 0, 0.12), 0 18px 32px -16px rgba(36, 36, 94, 0.45); }
   .kapsul.genis { width: 2.1em; }
-  .kapsul img { position: absolute; height: auto; filter: drop-shadow(0 10px 10px rgba(10, 25, 40, 0.3)); transition: transform 0.35s ease; }
-  .g-baslik:hover .kapsul img { transform: translateY(-4px) rotate(-3deg) !important; }
+  .kapsul { overflow: hidden; }
+  .kapsul img { position: absolute; left: 50%; top: 50%; width: 88%; height: auto; transform: translate(-50%, -50%) rotate(-4deg); filter: drop-shadow(0 6px 8px rgba(10, 25, 40, 0.3)); transition: transform 0.35s ease; }
+  .g-baslik:hover .kapsul img { transform: translate(-50%, -56%) rotate(-1deg); }
   .g-alt { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; }
   .g-alt .giris { max-width: 560px; margin: 0; }
   .g-gruplar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }

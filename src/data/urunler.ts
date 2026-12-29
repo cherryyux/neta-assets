@@ -97,10 +97,10 @@ export const URUNLER: Urun[] = [
     aciklama: T('İpini çekip bağlayıp taşıyabileceğiniz büyük boy büzgülü çöp torbası. Üç kokulu ve bir kokusuz seçenek; her kokunun torba rengi farklı.',
       'Large drawstring garbage bags: pull the string, tie and carry. Three scented options and one unscented, each with its own bag colour.'),
     varyantlar: [
-      { id: 'lavanta', ad: T('Lavanta', 'Lavender'), hacim: '50 L', olcu: '65 × 70 cm', adet: adet(10), renk: T('Mor', 'Purple'), renkKodu: ['#7A75AD'], barkod: '8683529710753', koli: paket(20), kod: '300036' },
-      { id: 'portakal', ad: T('Portakal', 'Orange'), hacim: '50 L', olcu: '65 × 70 cm', adet: adet(10), renk: T('Turuncu', 'Orange'), renkKodu: ['#E39E60'], barkod: '8683529710746', koli: paket(20), kod: '300036' },
-      { id: 'limon', ad: T('Limon', 'Lemon'), hacim: '50 L', olcu: '65 × 70 cm', adet: adet(10), renk: T('Sarı', 'Yellow'), renkKodu: ['#DDBB64'], barkod: '8683529710739', koli: paket(20), kod: '300036' },
-      { id: 'kokusuz', ad: T('Kokusuz', 'Unscented'), hacim: '50 L', olcu: '65 × 70 cm', adet: adet(10), renk: T('Mavi', 'Blue'), renkKodu: ['#68A7D2'], barkod: '8683529710722', koli: paket(20), kod: '300036' }
+      { id: 'lavanta', ad: T('Lavanta', 'Lavender'), hacim: '50 L', olcu: '65 × 70 cm', adet: adet(10), renk: T('Mor', 'Purple'), renkKodu: ['#7A75AD'], barkod: '8683529710753', koli: paket(20), kod: '300036', gorsel: 'buzgulu_lavanta.webp' },
+      { id: 'portakal', ad: T('Portakal', 'Orange'), hacim: '50 L', olcu: '65 × 70 cm', adet: adet(10), renk: T('Turuncu', 'Orange'), renkKodu: ['#E39E60'], barkod: '8683529710746', koli: paket(20), kod: '300036', gorsel: 'buzgulu_portakal.webp' },
+      { id: 'limon', ad: T('Limon', 'Lemon'), hacim: '50 L', olcu: '65 × 70 cm', adet: adet(10), renk: T('Sarı', 'Yellow'), renkKodu: ['#DDBB64'], barkod: '8683529710739', koli: paket(20), kod: '300036', gorsel: 'buzgulu_limon.webp' },
+      { id: 'kokusuz', ad: T('Kokusuz', 'Unscented'), hacim: '50 L', olcu: '65 × 70 cm', adet: adet(10), renk: T('Mavi', 'Blue'), renkKodu: ['#68A7D2'], barkod: '8683529710722', koli: paket(20), kod: '300036', gorsel: 'buzgulu_kokusuz.webp' }
     ]
   },
   {
@@ -144,7 +144,7 @@ export const URUNLER: Urun[] = [
     ad: T('Pişirme kağıdı', 'Baking paper'),
     aciklama: T('Tepsiye uygun ölçüde hazır kesilmiş pişirme kağıdı, kutuda 10 yaprak.', 'Pre-cut baking paper sized for oven trays, 10 sheets in a box.'),
     varyantlar: [
-      { id: '10lu', ad: T("10'lu", '10 sheets'), olcu: '42 × 37 cm', adet: adet(10), barkod: '8683529710586', koli: paket(24), kod: '300076', gorsel: 'pisirme_kagidi.jpg' }
+      { id: '10lu', ad: T("10'lu", '10 sheets'), olcu: '42 × 37 cm', adet: adet(10), barkod: '8683529710586', koli: paket(24), kod: '300076', gorsel: 'pisirme_kagidi_10.webp' }
     ]
   },
   {
@@ -161,7 +161,7 @@ export const URUNLER: Urun[] = [
     aciklama: T('Yiyecekleri kaplamak ve saklamak için 30 cm genişliğinde streç film, kutuda 15 ve 33 metre.', '30 cm wide cling film for covering and storing food, 15 and 33 metres in a box.'),
     varyantlar: [
       { id: '15-m', ad: T('15 metre', '15 metres'), olcu: '30 cm × 15 m', barkod: '8683529710562', koli: paket(24), kod: '300074', gorsel: 'strec_film.jpg' },
-      { id: '33-m', ad: T('33 metre', '33 metres'), olcu: '30 cm × 33 m', barkod: '8683529710579', koli: paket(24), kod: '300075', gorsel: 'strec_film_33.jpg' }
+      { id: '33-m', ad: T('33 metre', '33 metres'), olcu: '30 cm × 33 m', barkod: '8683529710579', koli: paket(24), kod: '300075', gorsel: 'strec_33.webp' }
     ]
   },
   {
@@ -170,7 +170,7 @@ export const URUNLER: Urun[] = [
     aciklama: T('Pişirmek, sarmak ve saklamak için 30 cm genişliğinde alüminyum folyo, kutuda 8 ve 15 metre.', '30 cm wide aluminium foil for cooking, wrapping and storing, 8 and 15 metres in a box.'),
     varyantlar: [
       { id: '8-m', ad: T('8 metre', '8 metres'), olcu: '30 cm × 8 m', barkod: '8683529710593', koli: paket(24), kod: '300077', gorsel: 'aluminyum_folyo.jpg' },
-      { id: '15-m', ad: T('15 metre', '15 metres'), olcu: '30 cm × 15 m', barkod: '8683529710609', koli: paket(24), kod: '300078', gorsel: 'aluminyum_folyo.jpg' }
+      { id: '15-m', ad: T('15 metre', '15 metres'), olcu: '30 cm × 15 m', barkod: '8683529710609', koli: paket(24), kod: '300078', gorsel: 'folyo_15.webp' }
     ]
   },
   {
