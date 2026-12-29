@@ -12,7 +12,7 @@ interface Props { dil: Dil }
 const { dil } = Astro.props;
 const t = sec(dil);
 const panel = SITE.onizlemePaneli;
-const secenekler = (panel ? ['C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K'] : [SITE.ustBolumVarsayilan]) as UstSecenek[];
+const secenekler = (panel ? ['C', 'D', 'E', 'G', 'H', 'I', 'J', 'K'] : [SITE.ustBolumVarsayilan]) as UstSecenek[];
 const grupGorsel: Record<string, string> = { cop: 'guc_jumbo_j.webp', buzdolabi: 'buzd_orta.webp', mutfak: 'strec_film_33.jpg', evcil: 'doggy_kutu.webp' };
 const ikon = (d: string) => `<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const ozellikler = [
@@ -67,21 +67,18 @@ const referanslar = ['BİM', 'A101', 'Duru', 'Sera', 'Polinas'];
 
   <section aria-labelledby="hakkimizda-baslik" class="gri">
     <div class="wrap bolum hakkimizda">
-      <div class="foto-yer" aria-hidden="true">
-        <img src={gorsel('hero/guc_jumbo_j.webp')} alt="" style="width:62%;position:absolute;left:8%;bottom:12%">
-        <img src={gorsel('hero/buzd_4al3.webp')} alt="" style="width:40%;position:absolute;right:8%;top:14%">
-        <span class="foto-not">{t('Tesis fotoğrafı gelecek · Kemalpaşa OSB', 'Facility photo to come · Kemalpaşa OSB')}</span>
-      </div>
       <div class="yigin genis">
         <div class="ust-etiket">{t('Hakkımızda', 'About us')}</div>
         <h2 id="hakkimizda-baslik" class="h2">{t('Kese kağıdından rulo poşete, 52 yıllık üretim.', 'From paper bags to roll bags: 52 years of production.')}</h2>
         <p class="metin">{t("1974'te Kocaeli'de kese kağıdı üreterek başladık, kendi markamız Güç Plast ile poşet üretiminde uzmanlaştık. Bugün İzmir Kemalpaşa'daki tesisimizde üretiyoruz.", 'We started in 1974 in Kocaeli making paper bags, then specialised in plastic bags with our own brand, Güç Plast. Today we produce at our facility in Kemalpaşa, İzmir.')}</p>
+        <a href={sayfa('kurumsal', dil)} class="ok-link">{t('Hakkımızda daha fazlası →', 'More about us →')}</a>
+      </div>
+      <div class="ozellikler-sag">
         <div class="ozellikler">
           {ozellikler.map(([i, b, p]) => (
             <div class="ozellik"><Fragment set:html={i} /><h3 class="h4">{b}</h3><p class="kucuk">{p}</p></div>
           ))}
         </div>
-        <a href={sayfa('kurumsal', dil)} class="ok-link">{t('Hakkımızda daha fazlası →', 'More about us →')}</a>
       </div>
     </div>
   </section>
@@ -154,12 +151,11 @@ const referanslar = ['BİM', 'A101', 'Duru', 'Sera', 'Polinas'];
   .grup-kart .gorsel-kutu { aspect-ratio: auto; height: 200px; border-radius: 20px; padding: 20px; }
   .grup-ust { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
   .adet { font-size: 13px; font-weight: 600; color: var(--metin2); white-space: nowrap; }
-  .hakkimizda { flex-direction: row; flex-wrap: wrap; gap: 56px; align-items: center; }
-  .foto-yer { flex: 1 1 440px; min-width: 0; aspect-ratio: 4 / 3; background: var(--zemin3); border-radius: 24px; position: relative; overflow: hidden; }
-  .foto-yer img { display: block; height: auto; opacity: 0.9; }
-  .foto-not { position: absolute; left: 16px; bottom: 14px; font-size: 13px; color: var(--metin2); background: rgba(255, 255, 255, 0.85); padding: 6px 10px; border-radius: 8px; }
-  .genis { flex: 1 1 480px; }
-  .ozellikler { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 28px; margin-top: 8px; }
+  .hakkimizda { flex-direction: row; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+  .genis { flex: 1 1 420px; max-width: 520px; }
+  .ozellikler-sag { flex: 1 1 520px; min-width: 0; }
+  .ozellikler { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+  .ozellik { background: #FFFFFF; border-radius: 20px; padding: 24px; box-shadow: 0 1px 0 rgba(36, 36, 94, 0.05), 0 16px 32px -24px rgba(36, 36, 94, 0.3); }
   .ozellik { display: flex; flex-direction: column; gap: 8px; }
   .h4 { margin: 0; font-size: 18px; font-weight: 600; }
   .ozel { flex-direction: row; flex-wrap: wrap; gap: 48px; align-items: stretch; }
