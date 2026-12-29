@@ -1,0 +1,140 @@
+---
+// Özel üretim. Üst bölüm, anasayfa seçeneklerinden E (koyu sahne, logo panellerinden çubuklar).
+import Base from '../../layouts/Base.astro';
+import FormOnay from '../FormOnay.astro';
+import KvkkPencere from '../KvkkPencere.astro';
+import { SITE } from '../../data/site';
+import type { Dil } from '../../data/urunler';
+import { sayfa, gorsel, sec } from '../../lib/i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const t = sec(dil);
+const neler = [
+  ['#B5D65F', t('Çöp torbaları', 'Garbage bags'), t('Rulo ve büzgülü; miniden endüstriyel jumboya.', 'On a roll or with drawstring; from mini to industrial jumbo.')],
+  ['#EF6840', t('Buzdolabı ve mutfak poşetleri', 'Freezer and kitchen bags'), t('Rulo buzdolabı, sebze meyve ve ekmek poşeti.', 'Freezer bags on a roll, produce and bread bags.')],
+  ['#1C4D92', t('Market ve kasa poşetleri', 'Carrier and checkout bags'), t('Rulo kasa poşeti ve baskılı market poşeti.', 'Checkout bags on a roll and printed carrier bags.')],
+  ['#3B5A3E', t('Evcil hayvan torbaları', 'Pet bags'), t('Kedi kumu ve köpek dışkı toplama torbası.', 'Cat litter bags and dog poop bags.')]
+];
+const secenekler = [
+  [t('Gramaj', 'Thickness'), t('İnceden endüstriyel kalınlığa', 'From thin to industrial strength')],
+  [t('Boyut', 'Size'), t('Torba ölçüsü ve paket içi adet', 'Bag size and count per pack')],
+  [t('Renk', 'Colour'), t('Torbanın rengi', 'The colour of the bag')],
+  [t('Koku', 'Scent'), t('Kokulu ya da kokusuz', 'Scented or unscented')],
+  [t('Ambalaj', 'Packaging'), t('Kağıt bant ya da jelatin, sizin tasarımınızla', 'Paper band or film, with your design')],
+  [t('Biyobozunur seçenek', 'Biodegradable option'), t('Biyolojik olarak parçalanabilen üretim', 'Production that breaks down biologically')]
+];
+const adimlar = [
+  [t('Talep', 'Request'), t('Ürün, adet ve ölçüleri bize yazarsınız.', 'You tell us the product, quantity and size.')],
+  [t('Numune ve fiyat', 'Sample and price'), t('Numune ve teklif hazırlarız.', 'We prepare a sample and a quote.')],
+  [t('Ambalaj onayı', 'Packaging approval'), t('Baskı dosyasını birlikte onaylarız.', 'We approve the print file together.')],
+  [t('Üretim', 'Production'), t("Kemalpaşa'daki tesisimizde üretilir.", 'It is made at our facility in Kemalpaşa.')],
+  [t('Sevkiyat', 'Delivery'), t("Türkiye'nin her bölgesine gönderilir.", 'It is shipped to every region of Türkiye.')]
+];
+const cubuklar = [[36, 250, '#3B5A3E'], [170, 380, '#B5D65F'], [304, 310, '#1C4D92'], [438, 220, '#EF6840']];
+---
+<Base dil={dil} aktif="ozel" trYol={sayfa('ozel', 'tr')} enYol={sayfa('ozel', 'en')}
+  baslik={t('Özel markalı üretim · Neta Plastik', 'Private label manufacturing · Neta Plastik')}
+  aciklama={t('Zincir marketler ve toptancılar için özel markalı çöp torbası, buzdolabı poşeti, market poşeti ve evcil hayvan torbası üretiyoruz. Gramaj, boyut, renk, koku ve ambalaj sizden.', 'We make private-label garbage bags, freezer bags, carrier bags and pet bags for supermarket chains and wholesalers. You choose the thickness, size, colour, scent and packaging.')}>
+  <section aria-labelledby="ozel-baslik" class="koyu">
+    <div class="wrap e-ic">
+      <div class="e-sol">
+        <div class="ust-etiket" style="color:var(--soluk)">{t('Özel markalı üretim', 'Private label')}</div>
+        <h1 id="ozel-baslik" class="h1" style="color:#FFFFFF">{t('Sizin markanızla, sizin ölçünüzde.', 'Your brand, your specification.')}</h1>
+        <p class="giris" style="color:var(--zemin2);max-width:560px">{t("Kendi markalarımızın yanında zincir marketler ve toptancılar için özel markalı ürünler üretiyoruz. Bu ürünler Türkiye'nin her yerinde, tanıdığınız mağazaların raflarında.", 'Alongside our own brands we make private-label products for supermarket chains and wholesalers. You will find them on the shelves of familiar stores all over Türkiye.')}</p>
+        <div class="dugmeler">
+          <a href="#form" class="btn btn-yesil">{t('Teklif isteyin', 'Request a quote')}</a>
+          <a href={sayfa('urunler', dil)} class="btn btn-beyaz-cizgi">{t('Ürünlerimize bakın', 'See our products')}</a>
+        </div>
+      </div>
+      <div class="e-sahne" aria-hidden="true">
+        {cubuklar.map(([x, h, c]) => <div class="cubuk" style={`left:${x}px;height:${h}px;background:${c}`}></div>)}
+        <img src={gorsel('hero/kar_battal_j.webp')} alt="" style="position:absolute;left:-10px;top:118px;width:330px;transform:rotate(-9deg)">
+        <img src={gorsel('hero/buzd_4al3.webp')} alt="" style="position:absolute;right:-6px;top:70px;width:300px">
+        <img src={gorsel('hero/guc_jumbo_j.webp')} alt="" style="position:absolute;left:70px;bottom:26px;width:450px">
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="neler">
+    <div class="wrap bolum" style="padding-bottom:40px">
+      <div class="yigin" style="gap:10px;max-width:640px">
+        <h2 id="neler" class="h2">{t('Neler üretebiliriz', 'What we can make')}</h2>
+        <p class="metin">{t('Tesisimizdeki tüm hatlar orijinal yüksek ve orta yoğunluklu polietilenle çalışır.', 'Every line at our facility runs on virgin high and medium density polyethylene.')}</p>
+      </div>
+      <div class="neler">
+        {neler.map(([r, b, p]) => <div class="ne-kart"><div class="nokta" style={`width:12px;height:12px;border-radius:4px;background:${r}`}></div><h3 class="h3">{b}</h3><p class="kucuk">{p}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="secenekler">
+    <div class="wrap bolum yan" style="padding-top:40px">
+      <div class="yigin" style="flex:1 1 360px;gap:12px">
+        <h2 id="secenekler" class="h2">{t('Neyi siz seçersiniz', 'What you choose')}</h2>
+        <p class="metin">{t('Markalarımız ya da size özel markalar için farklı gramaj, boyut, renk ve kokuda üretim yapabiliyoruz.', 'For our brands or yours, we can produce in different thicknesses, sizes, colours and scents.')}</p>
+      </div>
+      <ol class="secim-liste">
+        {secenekler.map(([b, p], i) => <li><span class="no">{i + 1}</span><div><div class="b">{b}</div><div class="kucuk">{p}</div></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="surec" class="gri">
+    <div class="wrap bolum">
+      <h2 id="surec" class="h2">{t('Nasıl çalışıyoruz', 'How we work')}</h2>
+      <ol class="adimlar">
+        {adimlar.map(([b, p], i) => <li><span class="kare">{i + 1}</span><div class="b">{b}</div><div class="kucuk">{p}</div></li>)}
+      </ol>
+      <p class="kucuk">{t('Minimum sipariş ve teslim süresi: [eklenecek]', 'Minimum order and lead time: [to be added]')}</p>
+    </div>
+  </section>
+
+  <section id="form" aria-labelledby="ozel-form">
+    <div class="wrap bolum yan">
+      <div class="yigin" style="flex:1 1 360px;gap:18px">
+        <h2 id="ozel-form" class="h2">{t('Özel üretim teklifi', 'Private-label quote')}</h2>
+        <p class="metin">{t('Bildiklerinizi yazın, gerisini birlikte netleştiririz. Genellikle ürün, yaklaşık adet ve hedef ölçü yeterli.', 'Tell us what you know and we will work out the rest together. The product, a rough quantity and the target size are usually enough.')}</p>
+        <div class="kucuk" style="display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(--ana)"><a href={SITE.telefonHref}>{SITE.telefon}</a><a href={'mailto:' + SITE.eposta}>{SITE.eposta}</a></div>
+      </div>
+      <form class="form" style="flex:1 1 560px;min-width:0;background:var(--zemin)" data-form data-konu={t('Özel üretim teklifi', 'Private-label quote')} aria-labelledby="ozel-form">
+        <label class="alan">{t('Firma', 'Company')}<input type="text" name="firma" required autocomplete="organization"></label>
+        <label class="alan">{t('Ad soyad', 'Full name')}<input type="text" name="ad_soyad" required autocomplete="name"></label>
+        <label class="alan">{t('E-posta', 'Email')}<input type="email" name="email" required autocomplete="email"></label>
+        <label class="alan">{t('Telefon', 'Phone')}<input type="tel" name="telefon" autocomplete="tel"></label>
+        <label class="alan">{t('Ürün', 'Product')}<select name="urun">
+          <option>{t('Çöp torbası', 'Garbage bags')}</option><option>{t('Buzdolabı poşeti', 'Freezer bags')}</option><option>{t('Market / kasa poşeti', 'Carrier / checkout bags')}</option><option>{t('Evcil hayvan torbası', 'Pet bags')}</option><option>{t('Diğer', 'Other')}</option>
+        </select></label>
+        <label class="alan">{t('Yaklaşık adet', 'Approximate quantity')}<input type="text" name="adet" placeholder={t('ör. 50.000 paket', 'e.g. 50,000 packs')}></label>
+        <label class="alan tam">{t('Ölçü, renk, koku ve diğer notlar', 'Size, colour, scent and other notes')}<textarea name="mesaj" rows="4"></textarea></label>
+        <FormOnay dil={dil} amac="teklif" amacEn="a quote" />
+        <button type="submit" class="btn">{t('Teklif isteyin', 'Request a quote')}</button>
+      </form>
+    </div>
+  </section>
+  <KvkkPencere dil={dil} slot="son" />
+</Base>
+
+<style>
+  .koyu { background: var(--ana); color: #FFFFFF; overflow: hidden; }
+  .e-ic { padding-top: 88px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; }
+  .e-sol { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-bottom: 96px; }
+  .e-sahne { flex: 1 1 600px; min-width: 0; position: relative; height: 560px; }
+  .e-sahne img { display: block; height: auto; }
+  .cubuk { position: absolute; bottom: 0; width: 118px; border-radius: 30px 30px 0 0; }
+  .bolum { padding-top: 88px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 32px; }
+  .yan { flex-direction: row; flex-wrap: wrap; gap: 48px 56px; }
+  .yigin { display: flex; flex-direction: column; min-width: 0; }
+  .neler { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .ne-kart { border: 1px solid var(--cizgi); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .secim-liste { flex: 2 1 560px; min-width: 0; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px; }
+  .secim-liste li { border-top: 1px solid var(--cizgi); padding: 18px 0; display: flex; gap: 14px; }
+  .secim-liste .no { font-size: 15px; font-weight: 600; color: var(--metin2); width: 24px; flex: none; }
+  .secim-liste .b, .adimlar .b { font-size: 18px; font-weight: 600; }
+  .gri { background: var(--zemin); }
+  .adimlar { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .adimlar li { background: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .kare { width: 36px; height: 36px; border-radius: 10px; background: var(--ana); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  @media (max-width: 1100px) { .e-sahne { flex: none; width: 600px; max-width: 100%; margin: 0 auto; } .e-sol { padding-bottom: 8px; } }
+  @media (max-width: 680px) { .e-sahne { zoom: 0.72; max-width: none; } .e-ic { padding-top: 56px; } }
+  @media (max-width: 480px) { .e-sahne { zoom: 0.52; } }
+</style>

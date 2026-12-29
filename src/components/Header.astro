@@ -1,0 +1,75 @@
+---
+import { sayfa, gorsel, sec } from '../lib/i18n';
+import type { Dil } from '../data/urunler';
+interface Props { dil: Dil; aktif?: string; digerDil: string }
+const { dil, aktif = '', digerDil } = Astro.props;
+const t = sec(dil);
+const menu = [
+  { id: 'urunler', ad: t('Ürünler', 'Products') },
+  { id: 'markalar', ad: t('Markalar', 'Brands') },
+  { id: 'ozel', ad: t('Özel üretim', 'Private label') },
+  { id: 'kurumsal', ad: t('Kurumsal', 'About us') },
+  { id: 'iletisim', ad: t('İletişim', 'Contact') }
+] as const;
+---
+<header class="ust">
+  <div class="wrap ust-ic">
+    <a href={sayfa('ana', dil)} class="logo" aria-label={t('Neta Plastik anasayfa', 'Neta Plastik home')}>
+      <img src={gorsel('logo/neta.svg')} alt="Neta Plastik" width="172" height="42">
+    </a>
+    <button type="button" class="menu-dugme" aria-expanded="false" aria-controls="ana-menu">
+      <span class="gizli">{t('Menü', 'Menu')}</span>
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="m1" d="M4 7h16"></path><path class="m2" d="M4 12h16"></path><path class="m3" d="M4 17h16"></path></svg>
+    </button>
+    <div class="menu-govde" id="ana-menu">
+      <nav aria-label={t('Ana menü', 'Main menu')} class="ana-menu">
+        {menu.map((m) => (
+          <a href={sayfa(m.id, dil)} aria-current={aktif === m.id ? 'page' : undefined}>{m.ad}</a>
+        ))}
+      </nav>
+      <div class="ust-sag">
+        <div role="group" aria-label={t('Dil', 'Language')} class="dil">
+          <a href={dil === 'tr' ? undefined : digerDil} aria-current={dil === 'tr' ? 'true' : undefined} lang="tr" hreflang="tr">TR</a>
+          <a href={dil === 'en' ? undefined : digerDil} aria-current={dil === 'en' ? 'true' : undefined} lang="en" hreflang="en">EN</a>
+        </div>
+        <a href={sayfa('iletisim', dil) + '#form'} class="btn btn-kucuk">{t('Teklif al', 'Get a quote')}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .ust { background: #FFFFFF; border-bottom: 1px solid var(--cizgi); position: relative; z-index: 40; }
+  .ust-ic { padding-top: 18px; padding-bottom: 18px; display: flex; align-items: center; gap: 16px 40px; }
+  .logo img { display: block; width: 172px; height: auto; }
+  .menu-govde { flex: 1 1 auto; display: flex; align-items: center; gap: 16px 40px; }
+  .ana-menu { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 16px; font-weight: 500; flex: 1 1 auto; }
+  .ana-menu a { padding: 6px 0; border-bottom: 2px solid transparent; }
+  .ana-menu a[aria-current] { border-bottom-color: var(--ana); font-weight: 600; }
+  .ust-sag { display: flex; align-items: center; gap: 16px; }
+  .dil { display: flex; border: 1px solid var(--cizgi2); border-radius: 10px; overflow: hidden; font-size: 14px; font-weight: 600; }
+  .dil a { padding: 9px 12px; color: var(--metin2); min-width: 44px; text-align: center; }
+  .dil a[aria-current] { background: var(--ana); color: #FFFFFF; }
+  .menu-dugme { display: none; margin-left: auto; width: 46px; height: 46px; border-radius: 12px; border: 1px solid var(--cizgi2); background: #FFFFFF; color: var(--ana); cursor: pointer; align-items: center; justify-content: center; }
+  @media (max-width: 960px) {
+    .menu-dugme { display: inline-flex; }
+    .menu-govde { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #FFFFFF; border-bottom: 1px solid var(--cizgi); box-shadow: 0 18px 40px rgba(16, 16, 32, 0.12); padding: 8px 20px 24px; flex-direction: column; align-items: stretch; gap: 16px; }
+    .ust.acik .menu-govde { display: flex; }
+    .ana-menu { flex-direction: column; gap: 0; font-size: 19px; }
+    .ana-menu a { padding: 14px 0; border-bottom: 1px solid var(--cizgi); }
+    .ana-menu a[aria-current] { border-bottom-color: var(--cizgi); color: var(--ana); }
+    .ust-sag { justify-content: space-between; }
+  }
+</style>
+
+<script>
+  const ust = document.querySelector('.ust');
+  const dugme = ust?.querySelector('.menu-dugme');
+  dugme?.addEventListener('click', () => {
+    const acik = ust!.classList.toggle('acik');
+    dugme.setAttribute('aria-expanded', String(acik));
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && ust?.classList.contains('acik')) { ust.classList.remove('acik'); dugme?.setAttribute('aria-expanded', 'false'); (dugme as HTMLElement)?.focus(); }
+  });
+</script>

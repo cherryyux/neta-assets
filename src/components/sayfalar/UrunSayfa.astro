@@ -1,0 +1,244 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gorsel from '../Gorsel.astro';
+import { URUNLER, grup as grupBul, marka as markaBul, ilkGorsel, barkodYaz, type Dil, type Urun } from '../../data/urunler';
+import { sayfa, urunYolu, markaYolu, gorsel, sec } from '../../lib/i18n';
+interface Props { dil: Dil; urun: Urun }
+const { dil, urun } = Astro.props;
+const t = sec(dil);
+const g = grupBul(urun.grup);
+const mk = markaBul(urun.marka);
+const ilk = urun.varyantlar[0];
+const cok = urun.varyantlar.length > 1;
+const benzer = URUNLER.filter((u) => u.grup === urun.grup && u !== urun).concat(URUNLER.filter((u) => u.grup !== urun.grup && u.marka === urun.marka && u !== urun)).slice(0, 4);
+const veri = urun.varyantlar.map((v) => ({
+  id: v.id, ad: v.ad[dil], gorsel: v.gorsel ? gorsel('urun/' + v.gorsel) : '', gorsel2: v.gorsel2 ? gorsel('urun/' + v.gorsel2) : '',
+  jpg: !!v.gorsel?.endsWith('.jpg'), hacim: v.hacim ?? '', olcu: v.olcu ?? '', adet: v.adet?.[dil] ?? '', renk: v.renkKodu ?? []
+}));
+const kutu = (bas: string, deger: string, cls: string) => ({ bas, deger, cls });
+const kutular = [
+  ilk.hacim !== undefined || urun.varyantlar.some((v) => v.hacim) ? kutu(t('Hacim', 'Volume'), ilk.hacim ?? '–', 'k-hacim') : null,
+  kutu(t('Ölçü', 'Size'), ilk.olcu ?? '–', 'k-olcu'),
+  urun.varyantlar.some((v) => v.adet) ? kutu(t('Pakette', 'Per pack'), ilk.adet?.[dil] ?? '–', 'k-adet') : null
+].filter(Boolean) as { bas: string; deger: string; cls: string }[];
+const sutunlar: [string, (v: Urun['varyantlar'][number]) => string][] = [
+  [cok ? t('Seçenek', 'Option') : t('Ürün', 'Product'), (v) => v.ad[dil]],
+  [t('Hacim', 'Volume'), (v) => v.hacim ?? ''],
+  [t('Ölçü', 'Size'), (v) => v.olcu ?? ''],
+  [t('Paket içi', 'Per pack'), (v) => v.adet?.[dil] ?? ''],
+  [t('Renk', 'Colour'), (v) => v.renk?.[dil] ?? ''],
+  [t('Koli içi', 'Per carton'), (v) => v.koli?.[dil] ?? ''],
+  [t('Barkod', 'Barcode'), (v) => barkodYaz(v.barkod)],
+  [t('Ürün kodu', 'Code'), (v) => v.kod ?? '']
+];
+const dolu = sutunlar.filter(([, f]) => urun.varyantlar.some((v) => f(v)));
+const teklif = sayfa('iletisim', dil) + '?urun=' + encodeURIComponent(urun.ad[dil]) + '#form';
+const aciklama = urun.aciklama[dil];
+---
+<Base dil={dil} aktif="urunler" trYol={urunYolu(urun.slug, 'tr')} enYol={urunYolu(urun.slug, 'en')}
+  baslik={`${urun.ad[dil]} · ${mk.ad} · Neta Plastik`} aciklama={aciklama}
+  gorsel={ilkGorsel(urun) ? gorsel('urun/' + ilkGorsel(urun)) : undefined}>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'ProductGroup', name: urun.ad[dil], description: aciklama,
+      brand: { '@type': 'Brand', name: mk.ad }, manufacturer: { '@type': 'Organization', name: 'Neta Plastik' },
+      hasVariant: urun.varyantlar.map((v) => ({ '@type': 'Product', name: `${urun.ad[dil]} ${v.ad[dil]}`, gtin13: v.barkod, size: v.olcu }))
+    })} />
+  </Fragment>
+
+  <div class="wrap">
+    <nav aria-label={t('Konum', 'Breadcrumb')} class="konum"><a href={sayfa('ana', dil)}>{t('Anasayfa', 'Home')}</a><span aria-hidden="true">/</span><a href={sayfa('urunler', dil)}>{t('Ürünler', 'Products')}</a><span aria-hidden="true">/</span><a href={sayfa('urunler', dil) + '?grup=' + g.id}>{g.ad[dil]}</a><span aria-hidden="true">/</span><span>{urun.ad[dil]}</span></nav>
+  </div>
+
+  <section aria-labelledby="urun-adi">
+    <div class="wrap ust">
+      <div class="sol">
+        <div class="ana-gorsel" style={`background:${g.zemin}`}>
+          <div class="g-yer" id="ana-gorsel"><Gorsel dosya={ilk.gorsel} alt={`${mk.ad} ${urun.ad[dil]}, ${ilk.ad[dil]}`} renk={ilk.renkKodu} etiket={t('Görsel hazırlanıyor', 'Image coming soon')} yukle="eager" /></div>
+          {urun.uc3 && <a href={sayfa('mokap', dil) + '?marka=' + urun.uc3} class="uc3" data-onek={urun.uc3} data-taban={sayfa('mokap', dil)}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path></svg>{t("3D'de çevir", 'Rotate in 3D')}</a>}
+        </div>
+      </div>
+
+      <div class="sag">
+        <a href={markaYolu(mk.id, dil)} class="m-logo" aria-label={mk.ad}><img src={gorsel('logo/' + mk.logo)} alt={mk.ad} style={`height:${Math.round(mk.logoH * 0.9)}px`}></a>
+        <div class="yigin">
+          <h1 id="urun-adi" class="u-ad">{urun.ad[dil]}</h1>
+          <p class="giris" style="font-size:18px">{aciklama}</p>
+        </div>
+
+        {cok && (
+          <div class="secim" role="group" aria-labelledby="secim-bas">
+            <div id="secim-bas" class="s-bas">{urun.grup === 'cop' && urun.varyantlar[0].hacim ? t('Boy', 'Size') : t('Seçenek', 'Option')}</div>
+            <div class="s-dugmeler">
+              {urun.varyantlar.map((v, i) => (
+                <button type="button" data-v={v.id} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  {v.renkKodu?.[0] && <span class="nokta" style={`background:${v.renkKodu[0]}`}></span>}{v.ad[dil]}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div class="kutular">
+          {kutular.map((k) => <div class="kutu"><div class="k-bas">{k.bas}</div><div class:list={['k-deger', k.cls]}>{k.deger}</div></div>)}
+        </div>
+
+        {urun.ambalaj && (
+          <div class="secim" id="ambalaj-satir">
+            <div class="s-bas">{t('Ambalaj', 'Packaging')}</div>
+            {urun.varyantlar.some((v) => v.gorsel2)
+              ? <div class="s-dugmeler" role="group" aria-label={t('Ambalaj tipi', 'Packaging type')}>
+                  <button type="button" data-a="1" aria-pressed="true">{t('Jelatin', 'Film')}</button>
+                  <button type="button" data-a="2" aria-pressed="false">{t('Kağıt bant', 'Paper band')}</button>
+                </div>
+              : <div class="kucuk">{urun.ambalaj[dil]}</div>}
+          </div>
+        )}
+
+        <div class="dugmeler" style="margin-top:4px">
+          <a href={teklif} class="btn">{t('Bu ürün için teklif alın', 'Get a quote for this product')}</a>
+          <a href={sayfa('urunler', dil) + '?grup=' + g.id} class="btn btn-cizgi">{t('Diğer ', 'More ') + g.ad[dil].toLocaleLowerCase(dil === 'tr' ? 'tr' : 'en')}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="teknik" class="gri">
+    <div class="wrap teknik">
+      <div class="t-bas">
+        <h2 id="teknik" class="h2" style="font-size:32px">{t('Teknik bilgiler', 'Specifications')}</h2>
+        <p class="kucuk" style="font-size:16px">{t('Palet bilgileri ve numune için bize yazın.', 'Write to us for pallet details and samples.')}</p>
+      </div>
+      <div class="tablo-kutu" tabindex="0" role="region" aria-labelledby="teknik">
+        <table>
+          <thead><tr>{dolu.map(([b]) => <th scope="col">{b}</th>)}</tr></thead>
+          <tbody>
+            {urun.varyantlar.map((v) => (
+              <tr id={cok ? 'boy-' + v.id : undefined} data-satir={v.id}>
+                {dolu.map(([, f], i) => i === 0 ? <th scope="row">{f(v)}{v.not && <span class="yeni">{v.not[dil]}</span>}</th> : <td class:list={[i === dolu.length - 2 && 'sayi']}>{f(v) || '–'}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  {benzer.length > 0 && (
+    <section aria-labelledby="diger">
+      <div class="wrap diger">
+        <div class="bolum-bas">
+          <h2 id="diger" class="h2" style="font-size:32px">{t('Benzer ürünler', 'Related products')}</h2>
+          <a href={sayfa('urunler', dil)} class="ok-link">{t('Tüm ürünler →', 'All products →')}</a>
+        </div>
+        <div class="izgara">
+          {benzer.map((u) => (
+            <a href={urunYolu(u.slug, dil)} class="urun-kart">
+              <div class="gorsel-kutu" style={`background:${grupBul(u.grup).zemin}`}><Gorsel dosya={ilkGorsel(u)} alt={u.ad[dil]} renk={u.varyantlar[0].renkKodu} /></div>
+              <div class="marka"><span class="nokta" style={`background:${markaBul(u.marka).renk}`}></span>{markaBul(u.marka).ad}</div>
+              <div class="ad">{u.ad[dil]}</div>
+              <div class="ozet">{u.varyantlar.length > 1 ? u.varyantlar.length + t(' seçenek', ' options') : [u.varyantlar[0].olcu, u.varyantlar[0].adet?.[dil]].filter(Boolean).join(' · ')}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section aria-label={t('Teklif', 'Quote')} class="cta">
+    <div class="wrap cta-ic">
+      <div class="yigin" style="gap:8px;max-width:640px">
+        <h2 class="h2" style="font-size:32px">{t('Toplu alım ya da kendi markanız için', 'For bulk orders or your own brand')}</h2>
+        <p class="metin" style="color:var(--zemin2)">{t('Farklı gramaj, ölçü, renk ve kokuda, sizin markanızla da üretebiliriz.', 'We can also make it in other thicknesses, sizes, colours and scents, under your brand.')}</p>
+      </div>
+      <a href={teklif} class="btn btn-yesil">{t('Teklif alın', 'Get a quote')}</a>
+    </div>
+  </section>
+
+  <script type="application/json" id="varyantlar" set:html={JSON.stringify({ urun: urun.ad[dil], marka: mk.ad, liste: veri, yok: t('Görsel hazırlanıyor', 'Image coming soon') })} />
+</Base>
+
+<script is:inline>
+  (function () {
+    var d = JSON.parse(document.getElementById('varyantlar').textContent);
+    var yer = document.getElementById('ana-gorsel');
+    var amb = 1, aktif = d.liste[0];
+    function goster() {
+      var src = amb === 2 && aktif.gorsel2 ? aktif.gorsel2 : aktif.gorsel;
+      var alt = d.marka + ' ' + d.urun + ', ' + aktif.ad;
+      if (src) {
+        yer.innerHTML = '';
+        var img = document.createElement('img'); img.src = src; img.alt = alt; if (aktif.jpg && amb === 1) img.className = 'carp';
+        yer.appendChild(img);
+      } else {
+        yer.innerHTML = '<div class="yer-tutucu" role="img" aria-label="' + alt + '"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path></svg>' +
+          (aktif.renk.length ? '<span style="display:flex;gap:6px" aria-hidden="true">' + aktif.renk.map(function (r) { return '<span style="width:14px;height:14px;border-radius:50%;background:' + r + '"></span>'; }).join('') + '</span>' : '') + '<span>' + d.yok + '</span></div>';
+      }
+      var h = document.querySelector('.k-hacim'), o = document.querySelector('.k-olcu'), a = document.querySelector('.k-adet');
+      if (h) h.textContent = aktif.hacim || '–'; if (o) o.textContent = aktif.olcu || '–'; if (a) a.textContent = aktif.adet || '–';
+      document.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === aktif.id)); });
+      document.querySelectorAll('[data-a]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(+b.dataset.a === amb));
+        b.disabled = b.dataset.a === '2' && !aktif.gorsel2;
+      });
+      var u3 = document.querySelector('.uc3');
+      if (u3) { var boy = aktif.id.replace('-30', ''); var k = amb === 2 && aktif.gorsel2 ? 'k' : 'j'; if (boy === 'jumbo' && u3.dataset.onek === 'guc') k = 'j'; u3.href = u3.dataset.taban + '?p=' + u3.dataset.onek + '_' + boy + '_' + k; }
+      document.querySelectorAll('[data-satir]').forEach(function (r) { r.classList.toggle('secili', r.dataset.satir === aktif.id && d.liste.length > 1); });
+    }
+    function sec(id, adres) {
+      var v = d.liste.filter(function (x) { return x.id === id; })[0];
+      if (!v) return; aktif = v; if (!v.gorsel2) amb = 1;
+      goster();
+      if (adres) try { history.replaceState(null, '', location.pathname + location.search + '#boy-' + id); } catch (e) {}
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-v]'); if (b) sec(b.dataset.v, true);
+      var a = e.target.closest('[data-a]'); if (a && !a.disabled) { amb = +a.dataset.a; goster(); }
+    });
+    var h = decodeURIComponent(location.hash.replace('#boy-', ''));
+    if (h && h !== location.hash) sec(h, false); else goster();
+    if (location.hash.indexOf('#boy-') === 0) window.scrollTo(0, 0);
+  })();
+</script>
+
+<style>
+  .konum { padding-top: 24px; font-size: 14px; color: var(--metin2); display: flex; flex-wrap: wrap; gap: 8px; }
+  .konum a { color: var(--metin2); }
+  .ust { padding-top: 28px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; }
+  .sol { flex: 1 1 560px; min-width: 0; }
+  .ana-gorsel { border-radius: 28px; aspect-ratio: 4 / 3; padding: 28px; display: flex; align-items: center; justify-content: center; position: relative; }
+  .g-yer { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .g-yer :global(img) { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .uc3 { position: absolute; right: 18px; bottom: 18px; background: #FFFFFF; border-radius: 12px; padding: 12px 16px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 2px var(--ana-12); }
+  .sag { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+  .m-logo img { display: block; width: auto; }
+  .yigin { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .u-ad { margin: 0; font-size: 44px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.05; }
+  .secim { display: flex; flex-direction: column; gap: 10px; }
+  .s-bas { font-size: 15px; font-weight: 600; }
+  .s-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; }
+  .s-dugmeler button { min-height: 44px; padding: 0 16px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; background: #FFFFFF; color: var(--ana); border: 1.5px solid var(--cizgi2); display: inline-flex; align-items: center; gap: 8px; }
+  .s-dugmeler button[aria-pressed=true] { background: var(--ana); color: #FFFFFF; border-color: var(--ana); }
+  .s-dugmeler button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .kutular { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .kutu { border: 1px solid var(--cizgi); border-radius: 16px; padding: 14px 16px; }
+  .k-bas { font-size: 13px; color: var(--metin2); }
+  .k-deger { font-size: 24px; font-weight: 600; margin-top: 2px; white-space: nowrap; }
+  .gri { background: var(--zemin); }
+  .teknik { padding-top: 72px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 24px; }
+  .t-bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; }
+  .tablo-kutu { min-width: 0; background: #FFFFFF; border-radius: 20px; padding: 8px 24px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 13px 12px 13px 0; border-bottom: 1px solid var(--cizgi); white-space: nowrap; }
+  thead th { font-weight: 500; color: var(--metin2); font-size: 13px; }
+  tbody th { font-weight: 600; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  tr.secili th, tr.secili td { background: var(--zemin); }
+  .sayi { font-variant-numeric: tabular-nums; }
+  .yeni { margin-left: 8px; background: var(--yesil); color: var(--ana); border-radius: 999px; padding: 1px 8px; font-size: 12px; font-weight: 600; }
+  .diger { padding-top: 72px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 28px; }
+  .bolum-bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; }
+  .cta { background: var(--ana); color: #FFFFFF; }
+  .cta-ic { padding-top: 56px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
+  @media (max-width: 640px) { .u-ad { font-size: 34px; } .ana-gorsel { padding: 18px; border-radius: 20px; } .k-deger { font-size: 20px; } .tablo-kutu { padding: 4px 16px; } }
+</style>

@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import FormOnay from '../FormOnay.astro';
+import KvkkPencere from '../KvkkPencere.astro';
+import { SITE } from '../../data/site';
+import type { Dil } from '../../data/urunler';
+import { sayfa, sec } from '../../lib/i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const t = sec(dil);
+const svg = (d: string) => `<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+---
+<Base dil={dil} aktif="iletisim" trYol={sayfa('iletisim', 'tr')} enYol={sayfa('iletisim', 'en')}
+  baslik={t('İletişim · Neta Plastik', 'Contact · Neta Plastik')}
+  aciklama={t('Neta Plastik: Kemalpaşa OSB Mah. 509 Sk. No:11, Kemalpaşa / İzmir · +90 850 377 35 70 · info@netaplastik.com.tr', 'Neta Plastik: Kemalpaşa OSB Mah. 509 Sk. No:11, Kemalpaşa / İzmir, Türkiye · +90 850 377 35 70 · info@netaplastik.com.tr')}>
+  <section aria-labelledby="i-baslik">
+    <div class="wrap bas">
+      <h1 id="i-baslik" class="h1">{t('İletişim', 'Contact')}</h1>
+      <p class="giris" style="max-width:640px">{t('Teklif, numune, özel üretim ya da tesis ziyareti için bize ulaşın.', 'Get in touch for a quote, samples, private label or a visit to our facility.')}</p>
+    </div>
+  </section>
+
+  <section aria-label={t('İletişim bilgileri', 'Contact details')}>
+    <div class="wrap kartlar">
+      <a href={SITE.telefonHref} class="kart"><Fragment set:html={svg('<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"></path>')} /><div class="kb">{t('Telefon', 'Phone')}</div><div class="kd" style="white-space:nowrap">{SITE.telefon}</div></a>
+      <a href={'mailto:' + SITE.eposta} class="kart"><Fragment set:html={svg('<rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path>')} /><div class="kb">{t('E-posta', 'Email')}</div><div class="kd" style="overflow-wrap:anywhere">{SITE.eposta}</div></a>
+      <a href={SITE.haritaHref} class="kart" rel="noopener" target="_blank"><Fragment set:html={svg('<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle>')} /><div class="kb">{t('Adres', 'Address')}</div><div class="kd" style="font-size:18px;line-height:1.4">{SITE.adres1}<br>{SITE.adres2}</div></a>
+      <div class="kart"><Fragment set:html={svg('<circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>')} /><div class="kb">{t('Çalışma saatleri', 'Opening hours')}</div><div class="kd" style="font-size:18px;color:var(--metin2)">{t('[eklenecek]', '[to be added]')}</div></div>
+    </div>
+  </section>
+
+  <section id="form" aria-labelledby="form-baslik" class="gri">
+    <div class="wrap bolum">
+      <form class="form" style="flex:1 1 560px;min-width:0;background:#FFFFFF" data-form data-konu={t('Web sitesi iletişim formu', 'Website contact form')} aria-labelledby="form-baslik">
+        <h2 id="form-baslik" class="tam h2" style="font-size:32px;margin-bottom:4px">{t('Bize yazın', 'Write to us')}</h2>
+        <label class="alan tam">{t('Konu', 'Topic')}<select name="konu" id="konu">
+          <option>{t('Teklif', 'Quote')}</option><option>{t('Özel markalı üretim', 'Private label')}</option><option>{t('Numune', 'Samples')}</option><option>{t('Tesis ziyareti', 'Facility visit')}</option><option>{t('Diğer', 'Other')}</option>
+        </select></label>
+        <label class="alan">{t('Ad soyad', 'Full name')}<input type="text" name="ad_soyad" required autocomplete="name"></label>
+        <label class="alan">{t('Firma', 'Company')}<input type="text" name="firma" autocomplete="organization"></label>
+        <label class="alan">{t('E-posta', 'Email')}<input type="email" name="email" required autocomplete="email"></label>
+        <label class="alan">{t('Telefon', 'Phone')}<input type="tel" name="telefon" autocomplete="tel"></label>
+        <label class="alan tam">{t('Mesajınız', 'Your message')}<textarea name="mesaj" id="mesaj" rows="5" required></textarea></label>
+        <FormOnay dil={dil} />
+        <button type="submit" class="btn">{t('Gönder', 'Send')}</button>
+      </form>
+      <div class="harita-yan">
+        <iframe src={SITE.haritaEmbed} title={t('Neta Plastik konumu, Google Haritalar', 'Neta Plastik location on Google Maps')} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a href={SITE.haritaHref} class="btn btn-cizgi" rel="noopener" target="_blank" style="align-self:flex-start;background:#FFFFFF">{t('Yol tarifi alın', 'Get directions')}</a>
+      </div>
+    </div>
+  </section>
+  <KvkkPencere dil={dil} slot="son" />
+</Base>
+
+<script is:inline>
+  (function () {
+    var u = new URLSearchParams(location.search).get('urun');
+    if (!u) return;
+    var m = document.getElementById('mesaj');
+    if (m && !m.value) m.value = (document.body.dataset.dil === 'tr' ? 'Ürün: ' : 'Product: ') + u + '\n\n';
+  })();
+</script>
+
+<style>
+  .bas { padding-top: 72px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 18px; }
+  .kartlar { padding-bottom: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .kart { background: var(--zemin); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .kb { font-size: 14px; color: var(--metin2); }
+  .kd { font-size: 21px; font-weight: 600; }
+  .gri { background: var(--zemin); }
+  .bolum { padding-top: 88px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: stretch; }
+  .harita-yan { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+  .harita-yan iframe { flex: 1 1 auto; min-height: 380px; width: 100%; border: 0; border-radius: 24px; background: var(--zemin3); }
+</style>

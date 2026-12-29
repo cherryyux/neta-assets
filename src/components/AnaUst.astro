@@ -1,0 +1,155 @@
+---
+// Anasayfa üst bölüm seçenekleri (doğa temalı H, I, J, K). Önizleme panelinde hangisinin
+// görüneceği seçilir; panel kapalıyken yalnız site.ts'deki varsayılan basılır.
+import { sayfa, gorsel, sec } from '../lib/i18n';
+import type { Dil } from '../data/urunler';
+interface Props { dil: Dil; secenek: 'H' | 'I' | 'J' | 'K'; panel: boolean }
+const { dil, secenek, panel } = Astro.props;
+const t = sec(dil);
+const id = 'hero-title' + (panel ? '-' + secenek.toLowerCase() : '');
+const LEAF = 'M50 4 C88 40 96 98 50 156 C4 98 12 40 50 4 Z';
+const yaprak = (x: number, y: number, w: number, rot: number, fill: string, vein: string) =>
+  `<svg aria-hidden="true" width="${w}" height="${Math.round(w * 1.6)}" viewBox="0 0 100 160" style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${rot}deg);display:block"><path d="${LEAF}" fill="${fill}"></path><path d="M50 18 L50 150" stroke="${vein}" stroke-width="2.5" fill="none" stroke-linecap="round"></path></svg>`;
+const cizgiYaprak = (x: number, y: number, w: number, rot: number, col: string) =>
+  `<svg aria-hidden="true" width="${w}" height="${Math.round(w * 1.6)}" viewBox="0 0 100 160" style="position:absolute;left:${x}px;top:${y}px;transform:rotate(${rot}deg);display:block"><path d="${LEAF}" fill="none" stroke="${col}" stroke-width="2.2"></path><path d="M50 18 L50 150 M50 60 L30 44 M50 60 L70 44 M50 92 L26 74 M50 92 L74 74 M50 122 L32 106 M50 122 L68 106" stroke="${col}" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>`;
+const muhur = (sid: string, halka: string, ust: string, alt: string, x: number, y: number, boy: number, zemin: string, yazi: string, etiket: string) =>
+  `<svg role="img" aria-label="${etiket}" width="${boy}" height="${boy}" viewBox="0 0 160 160" style="position:absolute;left:${x}px;top:${y}px;display:block;overflow:visible"><defs><path id="${sid}" d="M80,80 m-62,0 a62,62 0 1,1 124,0 a62,62 0 1,1 -124,0"></path></defs><circle cx="80" cy="80" r="78" fill="${zemin}"></circle><circle cx="80" cy="80" r="46" fill="none" stroke="${yazi}" stroke-width="1.5" opacity="0.35"></circle><g class="don"><text font-size="11.5" font-weight="600" letter-spacing="1.5" fill="${yazi}"><textPath href="#${sid}" textLength="385" lengthAdjust="spacing">${halka}</textPath></text></g><text x="80" y="${alt ? 77 : 88}" text-anchor="middle" font-size="${alt ? 22 : 30}" font-weight="700" fill="${yazi}">${ust}</text>${alt ? `<text x="80" y="101" text-anchor="middle" font-size="22" font-weight="700" fill="${yazi}">${alt}</text>` : ''}</svg>`;
+const HALKA_ISO = t('ÇEVRE YÖNETİM SİSTEMİ · BELGELİ TESİS · ', 'ENVIRONMENTAL MANAGEMENT · CERTIFIED SITE · ');
+const HALKA_TSE = t('EV ÇÖP TORBASI STANDARDI · TS EN 13592 · ', 'HOUSEHOLD WASTE SACKS · TS EN 13592 · ');
+const ISO_ET = t('ISO 14001 çevre yönetim sistemi', 'ISO 14001 environmental management system');
+const TSE_ET = t('TSE, TS EN 13592 ev çöp torbası standardı', 'TSE, TS EN 13592 household waste sack standard');
+const sfx = secenek.toLowerCase() + '-' + dil;
+const belgeler = 'ISO 9001 · ISO 14001 · ISO 22000 · ISO 45001 · TSE TS EN 13592';
+const koyu = secenek === 'H';
+---
+<section aria-labelledby={id} class:list={['ana-ust', 'ust-' + secenek.toLowerCase()]} data-ust={panel ? secenek : undefined}>
+  {secenek === 'K' && (
+    <svg aria-hidden="true" class="tepeler" width="100%" height="320" viewBox="0 0 1440 320" preserveAspectRatio="none"><path d="M0 236 C 320 180 620 160 900 126 C 1150 96 1320 70 1440 86 L1440 320 L0 320 Z" fill="#B5D65F"></path><path d="M0 276 C 400 250 720 236 1020 206 C 1240 186 1360 176 1440 182 L1440 320 L0 320 Z" fill="#78BC84"></path><path d="M0 304 C 520 296 940 284 1440 262 L1440 320 L0 320 Z" fill="#3B5A3E"></path></svg>
+  )}
+  {secenek === 'H' && <Fragment set:html={yaprak(-70, 420, 220, -38, '#264733', '#2E5039')} />}
+  <div class="wrap ust-ic">
+    <div class="sol">
+      <div class="kicker"><span class="dort-cizgi" aria-hidden="true"><span style="background:#3B5A3E"></span><span style="background:#B5D65F"></span><span style="background:#1C4D92"></span><span style="background:#EF6840"></span></span>{t("1974'ten beri · Kemalpaşa, İzmir", 'Since 1974 · Kemalpaşa, İzmir')}</div>
+      <h1 id={id} class="baslik">{t('Evin her gün kullandığı ambalajı biz üretiyoruz.', 'We make the packaging your home uses every day.')}</h1>
+      <p class="giris">{t('Çöp torbası, buzdolabı poşeti, streç film, alüminyum folyo, pişirme kağıdı ve evcil hayvan torbalarını dört markamızla üretiyoruz. Zincir marketler ve toptancılar için kendi markalarıyla da üretim yapıyoruz.', 'We make garbage bags, freezer bags, cling film, aluminium foil, baking paper and pet bags under our four brands. We also produce private-label goods for supermarket chains and wholesalers.')}</p>
+      <div class="dugmeler">
+        <a href={sayfa('urunler', dil)} class:list={['btn', koyu && 'btn-yesil']}>{t('Ürünleri inceleyin', 'Explore our products')}</a>
+        <a href={sayfa('ozel', dil) + '#form'} class:list={['btn', koyu ? 'btn-beyaz-cizgi' : 'btn-cizgi']}>{t('Özel üretim teklifi alın', 'Request a private-label quote')}</a>
+      </div>
+      {secenek === 'H' && (
+        <div class="belge-satir"><span class="b-bas">{t('Belgeli tesis', 'Certified facility')}</span><span>{belgeler}</span></div>
+      )}
+      {secenek === 'I' && (
+        <div class="rozetler">
+          <span class="rozet"><span class="tik" aria-hidden="true">✓</span><span><b>ISO 14001</b> · {t('Çevre yönetim sistemi', 'Environmental management')}</span></span>
+          <span class="rozet"><span class="tik" aria-hidden="true">✓</span><span><b>TS EN 13592</b> · {t('TSE · ev çöp torbası standardı', 'TSE · household waste sacks')}</span></span>
+        </div>
+      )}
+      {secenek === 'J' && <p class="j-not">{t('Kemalpaşa’daki belgeli tesisimizde üretiyoruz', 'Made at our certified facility in Kemalpaşa')} · ISO 14001 · TSE TS EN 13592</p>}
+    </div>
+
+    {secenek === 'H' && (
+      <div class="sahne">
+        <div aria-hidden="true" class="h-daire"></div>
+        <Fragment set:html={yaprak(330, 10, 190, 32, '#78BC84', '#5FA56C') + yaprak(70, 70, 150, -40, '#4F7F5A', '#447150') + yaprak(400, 250, 160, 72, '#B5D65F', '#9FC24A')} />
+        <img src={gorsel('hero/buzd_orta.webp')} alt={t('Güç Plast buzdolabı poşeti, orta boy kutu', 'Güç Plast freezer bags, medium box')} style="position:absolute;left:230px;top:150px;width:300px;transform:rotate(-8deg)">
+        <img src={gorsel('hero/guc_jumbo_j.webp')} alt={t('Güç Plast jumbo boy çöp torbası', 'Güç Plast jumbo garbage bags')} style="position:absolute;left:60px;top:250px;width:440px">
+        <Fragment set:html={yaprak(20, 380, 130, -70, '#A4CB3F', '#8DB233') + muhur('h1-' + sfx, HALKA_ISO, 'ISO', '14001', 0, 40, 150, '#B5D65F', '#1F3B2B', ISO_ET) + muhur('h2-' + sfx, HALKA_TSE, 'TSE', '', 440, 430, 140, '#FFFFFF', '#1F3B2B', TSE_ET)} />
+      </div>
+    )}
+    {secenek === 'I' && (
+      <div class="sahne">
+        <div aria-hidden="true" class="i-kemer"><Fragment set:html={[[-40, -30, 200, 30], [190, -60, 220, -25], [40, 150, 160, 60], [250, 190, 180, -50], [-30, 330, 170, 15]].map(([x, y, w, r]) => yaprak(x, y, w, r, 'rgba(59,90,62,0.13)', 'rgba(59,90,62,0)')).join('')} /></div>
+        <Fragment set:html={yaprak(70, 250, 150, -32, '#78BC84', '#5FA56C') + yaprak(400, 220, 160, 36, '#B5D65F', '#9FC24A')} />
+        <div aria-hidden="true" class="i-kaide"><div class="govde"></div><div class="ust"></div></div>
+        <img src={gorsel('hero/buzd_4al3.webp')} alt={t('Güç Plast buzdolabı poşeti kutuları', 'Güç Plast freezer bag boxes')} style="position:absolute;left:150px;top:230px;width:250px">
+        <img src={gorsel('hero/guc_jumbo_j.webp')} alt={t('Güç Plast jumbo boy çöp torbası', 'Güç Plast jumbo garbage bags')} style="position:absolute;left:190px;top:340px;width:330px">
+      </div>
+    )}
+    {secenek === 'J' && (
+      <div class="sahne">
+        <Fragment set:html={cizgiYaprak(-10, 380, 110, -50, '#9DBF8A') + cizgiYaprak(470, 20, 120, 40, '#9DBF8A') + cizgiYaprak(500, 400, 90, 110, '#9DBF8A')} />
+        <svg aria-hidden="true" width="420" height="672" viewBox="0 0 100 160" style="position:absolute;left:110px;top:-30px;transform:rotate(24deg);display:block"><path d={LEAF} fill="#B5D65F"></path><path d="M50 14 L50 152" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg>
+        <img src={gorsel('hero/buzd_orta.webp')} alt={t('Güç Plast buzdolabı poşeti, orta boy kutu', 'Güç Plast freezer bags, medium box')} style="position:absolute;left:250px;top:170px;width:300px;transform:rotate(9deg)">
+        <img src={gorsel('hero/guc_jumbo_j.webp')} alt={t('Güç Plast jumbo boy çöp torbası', 'Güç Plast jumbo garbage bags')} style="position:absolute;left:40px;top:300px;width:450px;transform:rotate(-5deg)">
+        <Fragment set:html={muhur('j-' + sfx, HALKA_ISO, 'ISO', '14001', 10, 70, 140, '#3B5A3E', '#FFFFFF', ISO_ET)} />
+      </div>
+    )}
+    {secenek === 'K' && (
+      <div class="sahne">
+        <div aria-hidden="true" class="bulut" style="left:40px;top:80px"></div>
+        <div aria-hidden="true" class="bulut kucuk" style="left:330px;top:200px"></div>
+        <Fragment set:html={muhur('k-' + sfx, HALKA_ISO, 'ISO', '14001', 400, 30, 170, '#F4A438', '#24245E', ISO_ET)} />
+        <img src={gorsel('hero/buzd_4al3.webp')} alt={t('Güç Plast buzdolabı poşeti kutuları', 'Güç Plast freezer bag boxes')} style="position:absolute;left:330px;top:300px;width:250px">
+        <img src={gorsel('hero/guc_jumbo_j.webp')} alt={t('Güç Plast jumbo boy çöp torbası', 'Güç Plast jumbo garbage bags')} style="position:absolute;left:30px;top:390px;width:400px">
+        <a href={sayfa('urunler', dil) + '?grup=cop'} class="k-etiket" style="left:20px;top:330px"><span style="background:#3B5A3E"></span>{t('Çöp torbası · 5 boy', 'Garbage bags · 5 sizes')}</a>
+        <a href={sayfa('urunler', dil) + '?grup=buzdolabi'} class="k-etiket" style="left:360px;top:250px"><span style="background:#EF6840"></span>{t('Buzdolabı poşeti · 3 boy', 'Freezer bags · 3 sizes')}</a>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .ana-ust { position: relative; overflow: hidden; }
+  .ust-ic { position: relative; padding-top: 80px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; }
+  .sol { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding-bottom: 88px; position: relative; }
+  .kicker { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--metin2); }
+  .baslik { margin: 0; font-size: 64px; font-weight: 600; line-height: 1.03; letter-spacing: -0.02em; }
+  .giris { max-width: 520px; }
+  .sahne { flex: 1 1 600px; min-width: 0; position: relative; height: 620px; }
+  .sahne img { display: block; height: auto; }
+  :global(.ana-ust .don) { transform-box: view-box; transform-origin: 50% 50%; animation: don 36s linear infinite; }
+  @keyframes don { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { :global(.ana-ust .don) { animation: none; } }
+
+  /* H: orman yeşili */
+  .ust-h { background: #1F3B2B; color: #FFFFFF; }
+  .ust-h .ust-ic { padding-top: 88px; }
+  .ust-h .kicker { color: #CFE3BD; }
+  .ust-h .baslik { color: #FFFFFF; }
+  .ust-h .giris { color: #D6E4CE; }
+  .ust-h .sahne { height: 600px; }
+  .h-daire { position: absolute; left: 80px; top: 60px; width: 470px; height: 470px; border-radius: 50%; background: #2A4D37; }
+  .belge-satir { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-top: 18px; border-top: 1px solid rgba(207, 227, 189, 0.25); font-size: 15px; color: #D6E4CE; }
+  .b-bas { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #B5D65F; }
+
+  /* I: gün ışığı */
+  .ust-i { background: #EEF3E7; }
+  .i-kemer { position: absolute; left: 90px; top: 10px; width: 430px; height: 560px; border-radius: 215px 215px 28px 28px; background: #DCE8CC; overflow: hidden; }
+  .i-kaide { position: absolute; left: 110px; top: 470px; width: 390px; height: 110px; }
+  .i-kaide .govde { position: absolute; left: 0; right: 0; top: 34px; bottom: 0; border-radius: 0 0 195px 195px / 0 0 36px 36px; background: #E2E9D7; }
+  .i-kaide .ust { position: absolute; left: 0; right: 0; top: 0; height: 70px; border-radius: 50%; background: #FFFFFF; }
+  .rozetler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .rozet { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: #FFFFFF; font-size: 14px; }
+  .rozet b { font-weight: 600; }
+  .tik { width: 22px; height: 22px; border-radius: 50%; background: #3B5A3E; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; flex: none; }
+
+  /* J: dev yaprak */
+  .ust-j { background: #FFFFFF; }
+  .ust-j .sahne { height: 640px; }
+  .j-not { margin: 0; font-size: 15px; color: #3B5A3E; font-weight: 500; }
+
+  /* K: tepeler */
+  .ust-k { background: #DCEBF5; }
+  .ust-k .ust-ic { align-items: flex-end; }
+  .ust-k .sol { padding-bottom: 150px; }
+  .ust-k .kicker, .ust-k .giris { color: var(--metin3); }
+  .ust-k .sahne { height: 640px; }
+  .tepeler { position: absolute; left: 0; bottom: 0; display: block; }
+  .bulut { position: absolute; width: 150px; height: 46px; border-radius: 999px; background: #FFFFFF; }
+  .bulut::before, .bulut::after { content: ''; position: absolute; border-radius: 50%; background: #FFFFFF; }
+  .bulut::before { left: 28px; top: -26px; width: 58px; height: 58px; }
+  .bulut::after { left: 66px; top: -38px; width: 70px; height: 70px; }
+  .bulut.kucuk { transform: scale(0.7); transform-origin: left top; }
+  .k-etiket { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #FFFFFF; font-size: 14px; font-weight: 600; }
+  .k-etiket span { width: 9px; height: 9px; border-radius: 50%; }
+
+  @media (max-width: 1100px) {
+    .sahne { flex-basis: 100%; flex-grow: 0; width: 600px; max-width: 600px; margin: 0 auto; }
+    .sol { padding-bottom: 0; }
+    .ust-k .sol { padding-bottom: 0; }
+  }
+  @media (max-width: 860px) { .baslik { font-size: 48px; } }
+  @media (max-width: 680px) { .sahne { flex: none; zoom: 0.72; } .ust-ic { padding-top: 56px; } }
+  @media (max-width: 480px) { .sahne { zoom: 0.52; } .baslik { font-size: 40px; } .tepeler { height: 200px; } }
+</style>

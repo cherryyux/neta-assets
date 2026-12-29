@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import KvkkMetin from '../KvkkMetin.astro';
+import type { Dil } from '../../data/urunler';
+import { sayfa, sec } from '../../lib/i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const t = sec(dil);
+---
+<Base dil={dil} aktif="" trYol={sayfa('kvkk', 'tr')} enYol={sayfa('kvkk', 'en')}
+  baslik={t('KVKK ve gizlilik · Neta Plastik', 'Privacy · Neta Plastik')}
+  aciklama={t('Neta Plastik KVKK aydınlatma metinleri ve çerez politikası.', 'Neta Plastik privacy notices and cookie policy.')}>
+  <section aria-labelledby="kv-baslik" class="gri">
+    <div class="wrap bas">
+      <h1 id="kv-baslik" class="h1" style="font-size:48px">{t('KVKK aydınlatma metni ve gizlilik', 'Privacy notice')}</h1>
+      <p class="kucuk">{t('Son güncelleme: [tarih]', 'Last updated: [date]')}</p>
+      <nav aria-label={t('Metinler', 'Notices')} class="sekmeler">
+        <a href="#musteri" class="hap">{t('Müşteri ve ziyaretçiler', 'Customers and visitors')}</a>
+        <a href="#aday" class="hap">{t('Çalışan adayları', 'Job applicants')}</a>
+        <a href="#cerez" class="hap">{t('Çerez politikası', 'Cookie policy')}</a>
+      </nav>
+    </div>
+  </section>
+  <div class="wrap govde">
+    <article id="musteri" class="kvkk-metin metin-blok" aria-labelledby="h-musteri">
+      <h2 id="h-musteri" class="h2" style="font-size:30px">{t('Müşteri ve ziyaretçiler', 'Customers and visitors')}</h2>
+      <KvkkMetin dil={dil} numara />
+    </article>
+    <article id="aday" class="kvkk-metin metin-blok" aria-labelledby="h-aday">
+      <h2 id="h-aday" class="h2" style="font-size:30px">{t('Çalışan adayları', 'Job applicants')}</h2>
+      <KvkkMetin dil={dil} tur="aday" numara />
+    </article>
+    <article id="cerez" class="kvkk-metin metin-blok" aria-labelledby="h-cerez">
+      <h2 id="h-cerez" class="h2" style="font-size:30px">{t('Çerez politikası', 'Cookie policy')}</h2>
+      <div><p class="bekliyor">{t('[Hukuk danışmanından gelecek metin.]', '[Text to come from the legal adviser.]')}</p></div>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .gri { background: var(--zemin); }
+  .bas { padding-top: 56px; padding-bottom: 40px; display: flex; flex-direction: column; gap: 14px; }
+  .sekmeler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .sekmeler .hap { background: #FFFFFF; border: 1px solid var(--cizgi); padding: 10px 16px; font-size: 15px; }
+  .govde { padding-top: 56px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 64px; max-width: 880px; margin-left: max(0px, calc((100vw - 1240px) / 2)); }
+  .metin-blok { display: flex; flex-direction: column; gap: 22px; font-size: 16px; line-height: 1.7; scroll-margin-top: 24px; }
+  .metin-blok :global(div) { scroll-margin-top: 24px; }
+  @media (max-width: 1300px) { .govde { margin-left: auto; margin-right: auto; } }
+</style>

@@ -1,0 +1,144 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gorsel from '../Gorsel.astro';
+import { GRUPLAR, MARKALAR, URUNLER, marka, grup, type Dil } from '../../data/urunler';
+import { sayfa, urunYolu, sec } from '../../lib/i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const t = sec(dil);
+const kartlar = URUNLER.flatMap((u) => u.varyantlar.map((v) => {
+  const tek = u.varyantlar.length === 1;
+  const ad = tek ? u.ad[dil] : `${u.ad[dil]} · ${v.ad[dil]}`;
+  const ozet = [v.hacim, v.olcu, v.adet?.[dil]].filter(Boolean).join(' · ') || v.kisa?.[dil] || '';
+  return { u, v, ad, ozet, href: urunYolu(u.slug, dil) + (tek ? '' : '#boy-' + v.id), ara: (ad + ' ' + marka(u.marka).ad + ' ' + grup(u.grup).ad[dil] + ' ' + ozet).toLocaleLowerCase(dil === 'tr' ? 'tr' : 'en') };
+}));
+const say = (f: (k: typeof kartlar[number]) => boolean) => kartlar.filter(f).length;
+---
+<Base dil={dil} aktif="urunler" trYol={sayfa('urunler', 'tr')} enYol={sayfa('urunler', 'en')}
+  baslik={t('Ürünler · Neta Plastik', 'Products · Neta Plastik')}
+  aciklama={t('Güç Plast, Kardelen, DoggyBag ve KittyBag: çöp torbası, buzdolabı poşeti, streç film, alüminyum folyo, pişirme kağıdı, fırın ve buz torbası, evcil hayvan torbaları.', 'Güç Plast, Kardelen, DoggyBag and KittyBag: garbage bags, freezer bags, cling film, aluminium foil, baking paper, roasting and ice cube bags, pet bags.')}>
+  <section aria-labelledby="ust-baslik" class="gri">
+    <div class="wrap bas">
+      <nav aria-label={t('Konum', 'Breadcrumb')} class="konum"><a href={sayfa('ana', dil)}>{t('Anasayfa', 'Home')}</a><span aria-hidden="true">/</span><span>{t('Ürünler', 'Products')}</span></nav>
+      <h1 id="ust-baslik" class="h1" style="font-size:48px">{t('Ürünler', 'Products')}</h1>
+      <p class="giris" style="max-width:640px;font-size:18px">{t('Dört markamızın çöp torbası, buzdolabı poşeti, mutfak ve evcil hayvan ürünleri. Toplu alım ve özel markalı üretim için teklif isteyebilirsiniz.', 'Garbage bags, freezer bags, kitchen and pet products from our four brands. Ask us for a quote for bulk orders or private label.')}</p>
+    </div>
+  </section>
+
+  <section aria-label={t('Ürün listesi', 'Product list')}>
+    <div class="wrap liste-ic">
+      <aside aria-label={t('Filtreler', 'Filters')} class="filtre">
+        <div class="f-grup" role="group" aria-labelledby="f-kat">
+          <h2 id="f-kat" class="f-bas">{t('Ürün grubu', 'Product group')}</h2>
+          <button type="button" data-f="grup" data-k="" aria-pressed="true"><span>{t('Tümü', 'All')}</span><span class="n">{kartlar.length}</span></button>
+          {GRUPLAR.map((g) => <button type="button" data-f="grup" data-k={g.id} aria-pressed="false"><span class="ad"><span class="nokta" style={`background:${g.renk}`}></span>{g.ad[dil]}</span><span class="n">{say((k) => k.u.grup === g.id)}</span></button>)}
+        </div>
+        <div class="f-grup" role="group" aria-labelledby="f-marka">
+          <h2 id="f-marka" class="f-bas">{t('Marka', 'Brand')}</h2>
+          <button type="button" data-f="marka" data-k="" aria-pressed="true"><span>{t('Tüm markalar', 'All brands')}</span><span class="n">{kartlar.length}</span></button>
+          {MARKALAR.map((m) => <button type="button" data-f="marka" data-k={m.id} aria-pressed="false"><span class="ad"><span class="nokta" style={`background:${m.renk}`}></span>{m.ad}</span><span class="n">{say((k) => k.u.marka === m.id)}</span></button>)}
+        </div>
+        <div class="ozel-kutu">
+          <div class="b">{t('Toplu alım ya da kendi markanız için mi?', 'Buying in bulk or for your own brand?')}</div>
+          <p>{t('Farklı gramaj, boyut, renk ve kokuda üretebiliriz.', 'We can make it in any thickness, size, colour or scent.')}</p>
+          <a href={sayfa('ozel', dil)} class="btn btn-yesil btn-kucuk">{t('Özel üretim', 'Private label')}</a>
+        </div>
+      </aside>
+
+      <div class="sonuc">
+        <div class="sonuc-bas">
+          <div class="toplam" aria-live="polite"><strong id="toplam">{kartlar.length}</strong> {t('ürün', 'products')}</div>
+          <label class="ara">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+            <span class="gizli">{t('Ürün ara', 'Search products')}</span>
+            <input type="search" id="ara" placeholder={t('Ürün ara, ör. jumbo', 'Search, e.g. jumbo')}>
+          </label>
+        </div>
+        <div class="izgara" id="kartlar">
+          {kartlar.map((k) => (
+            <a href={k.href} class="urun-kart" data-grup={k.u.grup} data-marka={k.u.marka} data-ara={k.ara}>
+              <div class="gorsel-kutu" style={`background:${grup(k.u.grup).zemin}`}><Gorsel dosya={k.v.gorsel} alt={k.ad} renk={k.v.renkKodu} etiket={k.v.gorsel ? undefined : t('Görsel hazırlanıyor', 'Image coming soon')} /></div>
+              <div class="marka"><span class="nokta" style={`background:${marka(k.u.marka).renk}`}></span>{marka(k.u.marka).ad}{k.v.not && <span class="yeni">{k.v.not[dil]}</span>}</div>
+              <div class="ad">{k.ad}</div>
+              <div class="ozet">{k.ozet}</div>
+            </a>
+          ))}
+        </div>
+        <div class="bos" id="bos" hidden>
+          <div class="b">{t('Bu filtrede ürün yok', 'No products match these filters')}</div>
+          <button type="button" class="btn btn-kucuk" id="temizle">{t('Filtreleri temizle', 'Clear filters')}</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (function () {
+    var f = { grup: '', marka: '' }, ara = document.getElementById('ara');
+    var q = new URLSearchParams(location.search);
+    if (q.get('grup')) f.grup = q.get('grup');
+    if (q.get('marka')) f.marka = q.get('marka');
+    var dil = document.body.dataset.dil;
+    function uygula(adres) {
+      var s = (ara.value || '').trim().toLocaleLowerCase(dil), n = 0;
+      document.querySelectorAll('#kartlar .urun-kart').forEach(function (k) {
+        var ok = (!f.grup || k.dataset.grup === f.grup) && (!f.marka || k.dataset.marka === f.marka) && (!s || k.dataset.ara.indexOf(s) > -1);
+        k.hidden = !ok; if (ok) n++;
+      });
+      document.getElementById('toplam').textContent = n;
+      document.getElementById('bos').hidden = n > 0;
+      document.querySelectorAll('[data-f]').forEach(function (b) { b.setAttribute('aria-pressed', String(f[b.dataset.f] === b.dataset.k)); });
+      if (adres) {
+        var p = new URLSearchParams(); if (f.grup) p.set('grup', f.grup); if (f.marka) p.set('marka', f.marka);
+        try { history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '')); } catch (e) {}
+      }
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-f]');
+      if (b) { f[b.dataset.f] = b.dataset.k; uygula(true); }
+      if (e.target.closest('#temizle')) { f = { grup: '', marka: '' }; ara.value = ''; uygula(true); }
+    });
+    ara.addEventListener('input', function () { uygula(false); });
+    uygula(false);
+  })();
+</script>
+
+<style>
+  .gri { background: var(--zemin); }
+  .bas { padding-top: 40px; padding-bottom: 44px; display: flex; flex-direction: column; gap: 14px; }
+  .konum { font-size: 14px; color: var(--metin2); display: flex; flex-wrap: wrap; gap: 8px; }
+  .konum a { color: var(--metin2); }
+  .liste-ic { padding-top: 40px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+  .filtre { flex: 0 0 240px; display: flex; flex-direction: column; gap: 28px; }
+  .f-grup { display: flex; flex-direction: column; gap: 6px; }
+  .f-bas { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--metin2); }
+  .f-grup button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 44px; padding: 0 14px; border-radius: 12px; font-size: 16px; text-align: left; cursor: pointer; background: #FFFFFF; color: var(--ana); border: 1px solid var(--cizgi); font-weight: 500; }
+  .f-grup button[aria-pressed=true] { background: var(--ana); color: #FFFFFF; border-color: var(--ana); font-weight: 600; }
+  .f-grup .ad { display: flex; align-items: center; gap: 10px; }
+  .f-grup .n { font-size: 13px; opacity: 0.75; }
+  .ozel-kutu { background: var(--ana); color: #FFFFFF; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .ozel-kutu .b { font-size: 18px; font-weight: 600; line-height: 1.25; }
+  .ozel-kutu p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--zemin2); }
+  .sonuc { flex: 1 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .sonuc-bas { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; }
+  .toplam { font-size: 16px; color: var(--metin2); }
+  .toplam strong { color: var(--ana); font-weight: 600; }
+  .ara { display: flex; align-items: center; gap: 10px; border: 1px solid var(--cizgi2); border-radius: 12px; padding: 0 14px; height: 46px; flex: 0 1 320px; min-width: 0; color: var(--metin2); }
+  .ara input { border: 0; outline: none; font-size: 16px; color: var(--ana); flex: 1; min-width: 0; background: transparent; }
+  .ara:focus-within { outline: 2px solid var(--mavi); }
+  .yeni { margin-left: 6px; background: var(--yesil); color: var(--ana); border-radius: 999px; padding: 1px 8px; font-size: 12px; }
+  .bos { background: var(--zemin); border-radius: 20px; padding: 40px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .bos[hidden] { display: none; }
+  .bos .b { font-size: 20px; font-weight: 600; }
+  .urun-kart[hidden] { display: none; }
+  @media (max-width: 900px) {
+    .filtre { flex: 1 1 100%; gap: 16px; }
+    .f-grup { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+    .f-bas { width: 100%; margin-bottom: 2px; }
+    .f-grup button { width: auto; min-height: 40px; font-size: 15px; gap: 8px; }
+    .f-grup .n { display: none; }
+    .ozel-kutu { display: none; }
+    .liste-ic { padding-top: 28px; gap: 24px; }
+  }
+</style>

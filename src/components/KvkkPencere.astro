@@ -1,0 +1,27 @@
+---
+// Formlardaki "aydınlatma metni" bağlantısı sayfadan çıkmadan bu pencereyi açar.
+import { SITE } from '../data/site';
+import { sec } from '../lib/i18n';
+import type { Dil } from '../data/urunler';
+import KvkkMetin from './KvkkMetin.astro';
+interface Props { dil: Dil; tur?: 'musteri' | 'aday' }
+const { dil, tur = 'musteri' } = Astro.props;
+const t = sec(dil);
+const id = 'kvkk-' + tur;
+---
+<div class="kvkk-pencere" id={id} role="dialog" aria-modal="true" aria-labelledby={id + '-baslik'}>
+  <div class="kutu">
+    <div class="bas">
+      <div>
+        <h2 id={id + '-baslik'} style="margin:0;font-size:24px;font-weight:600;line-height:1.2">{tur === 'aday' ? t('Çalışan adayı aydınlatma metni', 'Privacy notice for job applicants') : t('KVKK aydınlatma metni', 'Privacy notice')}</h2>
+        <p style="margin:6px 0 0;font-size:14px;color:var(--metin2)">{tur === 'aday' ? t('Çalışan adayları', 'Job applicants') : t('Müşteri ve ziyaretçiler', 'Customers and visitors')} · {t('Son güncelleme: [tarih]', 'Last updated: [date]')}</p>
+      </div>
+      <button type="button" class="kapat-x" data-kvkk-kapat aria-label={t('Kapat', 'Close')}>×</button>
+    </div>
+    <div class="govde kvkk-metin"><KvkkMetin dil={dil} tur={tur} /></div>
+    <div class="alt">
+      <button type="button" class="btn btn-cizgi" data-kvkk-kapat>{t('Kapat', 'Close')}</button>
+      <button type="button" class="btn" data-kvkk-onay>{t('Okudum, onaylıyorum', 'I have read it and agree')}</button>
+    </div>
+  </div>
+</div>

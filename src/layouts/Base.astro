@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../data/site';
+import { yol, sec } from '../lib/i18n';
+import type { Dil } from '../data/urunler';
+
+interface Props {
+  dil: Dil;
+  baslik: string;
+  aciklama: string;
+  aktif?: string;
+  trYol: string;   // bu sayfanın Türkçe adresi (base ile)
+  enYol: string;   // İngilizce adresi
+  gorsel?: string; // paylaşım görseli
+}
+const { dil, baslik, aciklama, aktif, trYol, enYol, gorsel } = Astro.props;
+const t = sec(dil);
+const site = Astro.site ? Astro.site.toString().replace(/\/$/, '') : '';
+const tam = (p: string) => site + p;
+const kendi = dil === 'tr' ? trYol : enYol;
+const diger = dil === 'tr' ? enYol : trYol;
+const paylasim = tam(gorsel ?? yol('img/hero/guc_jumbo_j.webp'));
+---
+<!doctype html>
+<html lang={dil}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{baslik}</title>
+  <meta name="description" content={aciklama}>
+  <link rel="canonical" href={tam(kendi)}>
+  <link rel="alternate" hreflang="tr" href={tam(trYol)}>
+  <link rel="alternate" hreflang="en" href={tam(enYol)}>
+  <link rel="alternate" hreflang="x-default" href={tam(trYol)}>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={baslik}>
+  <meta property="og:description" content={aciklama}>
+  <meta property="og:url" content={tam(kendi)}>
+  <meta property="og:image" content={paylasim}>
+  <meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_GB'}>
+  <meta name="theme-color" content="#24245E">
+  {!site.includes('netaplastik.com') && <meta name="robots" content="noindex, nofollow">}
+  <link rel="icon" href={yol('favicon.svg')} type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Organization', name: SITE.firma, url: tam(yol('')),
+    logo: tam(yol('img/logo/neta.svg')), email: SITE.eposta, telephone: SITE.telefon, foundingDate: '1974',
+    address: { '@type': 'PostalAddress', streetAddress: SITE.adres1, addressLocality: 'Kemalpaşa', addressRegion: 'İzmir', postalCode: '35730', addressCountry: 'TR' },
+    sameAs: [SITE.instagram, SITE.linkedin].filter(Boolean)
+  })} />
+  <slot name="head" />
+</head>
+<body data-dil={dil} data-anahtar={SITE.formAnahtari} data-onizleme={SITE.onizlemePaneli ? '1' : undefined} data-ust-varsayilan={SITE.ustBolumVarsayilan}>
+  <a class="atla" href="#icerik">{t('İçeriğe geç', 'Skip to content')}</a>
+  <Header dil={dil} aktif={aktif} digerDil={diger} />
+  <main id="icerik"><slot /></main>
+  <Footer dil={dil} />
+  <slot name="son" />
+  <script is:inline src={yol('js/site.js')} defer></script>
+  {SITE.onizlemePaneli && <script is:inline src={yol('js/onizleme.js')} defer></script>}
+</body>
+</html>

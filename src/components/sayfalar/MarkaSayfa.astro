@@ -1,0 +1,119 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gorsel from '../Gorsel.astro';
+import { MARKALAR, URUNLER, GRUPLAR, grup as grupBul, ilkGorsel, type Dil, type Marka } from '../../data/urunler';
+import { sayfa, urunYolu, markaYolu, gorsel, sec } from '../../lib/i18n';
+interface Props { dil: Dil; mk: Marka }
+const { dil, mk } = Astro.props;
+const t = sec(dil);
+const urunler = URUNLER.filter((u) => u.marka === mk.id);
+const vSay = urunler.reduce((n, u) => n + u.varyantlar.length, 0);
+const gruplar = GRUPLAR.map((g) => ({ g, n: urunler.filter((u) => u.grup === g.id).reduce((n, u) => n + u.varyantlar.length, 0) })).filter((x) => x.n);
+const gorseller: Record<string, [string, string][]> = {
+  'guc-plast': [['guc_mini_j.webp', t('Güç Plast mini boy çöp torbası, jelatin ambalaj', 'Güç Plast mini garbage bags, film pack')], ['buzd_orta.webp', t('Güç Plast buzdolabı poşeti', 'Güç Plast freezer bags')], ['firin_torbasi.jpg', t('Güç Plast fırın torbası', 'Güç Plast roasting bags')]],
+  kardelen: [['kar_jumbo_j.webp', t('Kardelen jumbo boy çöp torbası', 'Kardelen jumbo garbage bags')], ['kar_orta_j.webp', t('Kardelen orta boy çöp torbası', 'Kardelen medium garbage bags')], ['kar_mini_k.webp', t('Kardelen mini boy, kağıt bant', 'Kardelen mini, paper band')]],
+  doggybag: [['doggy_kutu.webp', t('DoggyBag köpek dışkı toplama torbası kutusu', 'DoggyBag dog poop bag box')]],
+  kittybag: [['kitty_kutu.webp', t('KittyBag kedi kumu torbası kutusu', 'KittyBag cat litter bag box')]]
+};
+const boylar = [['Mini', '#F0585C', '10 L · 40×50 cm'], ['Orta', '#F4A438', '30 L · 55×60 cm'], ['Büyük', '#907CAC', '50 L · 65×80 cm'], ['Battal', '#78BC84', '70 L · 75×90 cm'], ['Jumbo', '#EC6430', '90 L · 80×110 cm']];
+const boyEn: Record<string, string> = { Mini: 'Mini', Orta: 'Medium', 'Büyük': 'Large', Battal: 'Extra large', Jumbo: 'Jumbo' };
+const copMarka = mk.id === 'guc-plast' || mk.id === 'kardelen';
+const g = gorseller[mk.id];
+---
+<Base dil={dil} aktif="markalar" trYol={markaYolu(mk.id, 'tr')} enYol={markaYolu(mk.id, 'en')}
+  baslik={`${mk.ad} · ${t('Markalarımız', 'Our brands')} · Neta Plastik`} aciklama={mk.metin[dil]} gorsel={gorsel('urun/' + g[0][0])}>
+  <nav aria-label={t('Markalar', 'Brands')} class="m-nav">
+    <div class="wrap m-nav-ic">
+      <a href={sayfa('markalar', dil)} class="hap cizgili">{t('Tüm markalar', 'All brands')}</a>
+      {MARKALAR.map((m) => (
+        <a href={markaYolu(m.id, dil)} class:list={['hap', m.id === mk.id ? 'secili' : 'cizgili']} aria-current={m.id === mk.id ? 'page' : undefined}><span class="nokta" style={`background:${m.renk}`}></span>{m.ad}</a>
+      ))}
+    </div>
+  </nav>
+
+  <section aria-labelledby="marka-adi" style={`background:${mk.zemin}`}>
+    <div class="wrap m-ust">
+      <div class="yigin" style="flex:1 1 420px;gap:22px">
+        <img src={gorsel('logo/' + mk.logo)} alt="" style={`height:${mk.logoH * 1.4}px;width:auto;display:block;align-self:flex-start`}>
+        <h1 id="marka-adi" class="h1" style="font-size:56px">{mk.baslik[dil]}</h1>
+        <p class="giris" style="color:var(--koyu2);max-width:520px">{mk.metin[dil]}</p>
+        <div class="haplar">
+          {gruplar.map((x) => <span class="hap" style="background:#FFFFFF">{x.n} {x.g.ad[dil].toLocaleLowerCase(dil === 'tr' ? 'tr' : 'en')}</span>)}
+        </div>
+      </div>
+      <div class:list={['m-gorseller', g.length === 1 && 'tek']}>
+        {g.map(([d, a], i) => <div class:list={['m-g', i === 0 && 'genis']}><Gorsel dosya={d} alt={a} yukle="eager" /></div>)}
+      </div>
+    </div>
+  </section>
+
+  {copMarka && (
+    <section aria-labelledby="boylar">
+      <div class="wrap bolum" style="padding-bottom:40px">
+        <div class="yigin" style="gap:10px;max-width:560px">
+          <h2 id="boylar" class="h2" style="font-size:36px">{t('Her boyun kendi rengi var', 'Every size has its own colour')}</h2>
+          <p class="metin">{t('Çöp torbası ambalajlarında renk boyu gösterir; rafta aradığınızı uzaktan bulursunuz.', 'On our garbage bag packs the colour tells you the size, so you can spot the one you need from a distance.')}</p>
+        </div>
+        <div class="boy-izgara">
+          {boylar.map(([b, r, o]) => <div class="boy"><div style={`height:72px;background:${r}`}></div><div class="boy-alt"><div class="b">{dil === 'tr' ? b : boyEn[b]}</div><div class="kucuk" style="font-size:14px">{o}</div></div></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section aria-labelledby="marka-urunler">
+    <div class="wrap bolum">
+      <h2 id="marka-urunler" class="h2" style="font-size:36px">{t(`${mk.ad} ürünleri`, `${mk.ad} products`)} <span class="kucuk" style="font-size:18px;font-weight:500">· {vSay} {t('ürün', 'products')}</span></h2>
+      <div class="izgara">
+        {urunler.map((u) => (
+          <a href={urunYolu(u.slug, dil)} class="urun-kart">
+            <div class="gorsel-kutu" style={`background:${grupBul(u.grup).zemin}`}><Gorsel dosya={ilkGorsel(u)} alt={u.ad[dil]} renk={u.varyantlar[0].renkKodu} etiket={ilkGorsel(u) ? undefined : t('Görsel hazırlanıyor', 'Image coming soon')} /></div>
+            <div class="marka"><span class="nokta" style={`background:${grupBul(u.grup).renk}`}></span>{grupBul(u.grup).ad[dil]}</div>
+            <div class="ad">{u.ad[dil]}</div>
+            <div class="ozet">{u.varyantlar.length > 1 ? u.varyantlar.map((v) => v.ad[dil]).join(' · ') : [u.varyantlar[0].olcu, u.varyantlar[0].adet?.[dil]].filter(Boolean).join(' · ')}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="diger-markalar" class="gri">
+    <div class="wrap bolum" style="padding-top:72px;padding-bottom:72px;gap:24px">
+      <h2 id="diger-markalar" class="h2" style="font-size:28px">{t('Diğer markalarımız', 'Our other brands')}</h2>
+      <div class="diger-izgara">
+        {MARKALAR.filter((m) => m.id !== mk.id).map((m) => {
+          const n = URUNLER.filter((u) => u.marka === m.id).reduce((s, u) => s + u.varyantlar.length, 0);
+          return <a href={markaYolu(m.id, dil)} class="diger-kart" style={`background:${m.zemin}`}><div class="dl"><img src={gorsel('logo/' + m.logo)} alt={m.ad} style={`height:${m.logoH}px`}></div><div class="kucuk" style="color:var(--metin3)">{n} {t('ürün', n === 1 ? 'product' : 'products')} →</div></a>;
+        })}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .m-nav { border-bottom: 1px solid var(--cizgi); }
+  .m-nav-ic { padding-top: 14px; padding-bottom: 14px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .m-nav .hap { padding: 10px 16px; font-size: 15px; }
+  .cizgili { border: 1px solid var(--cizgi); }
+  .secili { background: var(--ana); color: #FFFFFF; }
+  .secili:hover { color: #FFFFFF; }
+  .m-ust { padding-top: 64px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .yigin { display: flex; flex-direction: column; min-width: 0; }
+  .haplar { display: flex; flex-wrap: wrap; gap: 10px; }
+  .m-gorseller { flex: 1 1 520px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .m-g { background: #FFFFFF; border-radius: 24px; padding: 18px; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; }
+  .m-g.genis { grid-column: 1 / -1; aspect-ratio: 16 / 8; padding: 20px; }
+  .m-gorseller.tek .m-g.genis { aspect-ratio: 4 / 3; }
+  .m-g :global(img) { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .bolum { padding-top: 80px; padding-bottom: 88px; display: flex; flex-direction: column; gap: 28px; }
+  .boy-izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+  .boy { border-radius: 18px; overflow: hidden; border: 1px solid var(--cizgi); }
+  .boy-alt { padding: 14px 16px; }
+  .boy-alt .b { font-size: 18px; font-weight: 600; }
+  .gri { background: var(--zemin); }
+  .diger-izgara { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .diger-kart { border-radius: 22px; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+  .diger-kart .dl { height: 56px; display: flex; align-items: center; }
+  .diger-kart img { width: auto; max-width: 100%; display: block; }
+  @media (max-width: 640px) { .m-ust :global(.h1) { font-size: 38px !important; } }
+</style>

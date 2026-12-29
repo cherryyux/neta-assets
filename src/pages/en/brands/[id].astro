@@ -1,0 +1,7 @@
+---
+import MarkaSayfa from '../../../components/sayfalar/MarkaSayfa.astro';
+import { MARKALAR } from '../../../data/urunler';
+export function getStaticPaths() { return MARKALAR.map((mk) => ({ params: { id: mk.id }, props: { mk } })); }
+const { mk } = Astro.props;
+---
+<MarkaSayfa dil="en" mk={mk} />

@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import FormOnay from '../FormOnay.astro';
+import KvkkPencere from '../KvkkPencere.astro';
+import { SITE } from '../../data/site';
+import type { Dil } from '../../data/urunler';
+import { sayfa, gorsel, sec } from '../../lib/i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const t = sec(dil);
+---
+<Base dil={dil} aktif="" trYol={sayfa('kariyer', 'tr')} enYol={sayfa('kariyer', 'en')}
+  baslik={t('Kariyer · Neta Plastik', 'Careers · Neta Plastik')}
+  aciklama={t("Neta Plastik'te yönetim ofisimizde ve Kemalpaşa'daki üretim tesisimizde çalışmak için başvurun.", 'Apply to work at Neta Plastik, in our office or at our production facility in Kemalpaşa.')}>
+  <section aria-labelledby="ka-baslik" style="background:#EFF6DA">
+    <div class="wrap ust">
+      <div class="yigin" style="flex:1 1 520px;gap:20px">
+        <div class="ust-etiket" style="color:var(--koyu2)">{t('Kariyer', 'Careers')}</div>
+        <h1 id="ka-baslik" class="h1">{t('Bizimle çalışmak ister misiniz?', 'Would you like to work with us?')}</h1>
+        <p class="giris" style="color:var(--koyu2);max-width:560px">{t("Yönetim ofisimizde ve Kemalpaşa'daki üretim tesisimizde görev almak için formu doldurarak bize ulaşabilirsiniz.", 'To join our office or our production facility in Kemalpaşa, fill in the form below.')}</p>
+      </div>
+      <div class="foto" aria-hidden="true"><img src={gorsel('logo/neta-isaret.svg')} alt="" style="width:46%;opacity:0.9"><span>{t('Ekip fotoğrafı gelecek', 'Team photo to come')}</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="pozisyonlar">
+    <div class="wrap bolum" style="padding-bottom:40px">
+      <h2 id="pozisyonlar" class="h2" style="font-size:36px">{t('Açık pozisyonlar', 'Open positions')}</h2>
+      <div class="bos">
+        <div class="yigin" style="gap:6px"><div style="font-size:19px;font-weight:600">{t('Şu anda açık ilanımız yok', 'We have no open positions right now')}</div><div class="kucuk" style="font-size:16px">{t('Genel başvurunuzu alıp uygun bir pozisyon açıldığında size dönüyoruz.', 'Send us a general application and we will get back to you when a suitable role opens.')}</div></div>
+        <a href="#basvuru" class="btn btn-kucuk">{t('Genel başvuru', 'General application')}</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="basvuru" aria-labelledby="b-baslik">
+    <div class="wrap bolum yan" style="padding-top:40px">
+      <div class="yigin" style="flex:1 1 320px;gap:12px">
+        <h2 id="b-baslik" class="h2" style="font-size:36px">{t('Kendinizden bahsedin', 'Tell us about yourself')}</h2>
+        <p class="metin">{t('Firmamıza gösterdiğiniz ilgi için teşekkür ederiz.', 'Thank you for your interest in working with us.')}</p>
+        <p class="kucuk">{t('Özgeçmişinizi ', 'You can also email your CV to ')}<a href={'mailto:' + SITE.eposta + '?subject=' + encodeURIComponent(t('İş başvurusu', 'Job application'))} style="text-decoration:underline">{SITE.eposta}</a>{t(' adresine e-postayla da gönderebilirsiniz.', '.')}</p>
+      </div>
+      <form class="form" style="flex:2 1 560px;min-width:0;background:var(--zemin)" data-form data-konu={t('İş başvurusu', 'Job application')} aria-labelledby="b-baslik">
+        <label class="alan">{t('Ad soyad', 'Full name')}<input type="text" name="ad_soyad" required autocomplete="name"></label>
+        <label class="alan">{t('İlgilendiğiniz alan', 'Area of interest')}<select name="alan">
+          <option>{t('Üretim', 'Production')}</option><option>{t('Depo ve sevkiyat', 'Warehouse and shipping')}</option><option>{t('Ofis ve idari işler', 'Office and administration')}</option><option>{t('Satış ve pazarlama', 'Sales and marketing')}</option><option>{t('Diğer', 'Other')}</option>
+        </select></label>
+        <label class="alan">{t('E-posta', 'Email')}<input type="email" name="email" required autocomplete="email"></label>
+        <label class="alan">{t('Telefon', 'Phone')}<input type="tel" name="telefon" required autocomplete="tel"></label>
+        <label class="alan tam">{t('Deneyiminiz ve neden bizimle çalışmak istediğiniz', 'Your experience and why you would like to work with us')}<textarea name="mesaj" rows="5" required></textarea></label>
+        <label class="alan tam">{t('Özgeçmiş bağlantısı (isteğe bağlı)', 'Link to your CV (optional)')}<input type="url" name="ozgecmis" placeholder={t('ör. LinkedIn profiliniz ya da Drive bağlantısı', 'e.g. your LinkedIn profile or a Drive link')}></label>
+        <FormOnay dil={dil} tur="aday" amac="başvurum" amacEn="my application" />
+        <button type="submit" class="btn">{t('Başvuruyu gönder', 'Send application')}</button>
+      </form>
+    </div>
+  </section>
+  <KvkkPencere dil={dil} tur="aday" slot="son" />
+</Base>
+
+<style>
+  .ust { padding-top: 72px; padding-bottom: 80px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .yigin { display: flex; flex-direction: column; min-width: 0; }
+  .foto { flex: 1 1 420px; min-width: 0; aspect-ratio: 4 / 3; background: #DCE8B8; border-radius: 28px; display: flex; flex-direction: column; gap: 16px; align-items: center; justify-content: center; color: var(--koyu2); font-size: 14px; }
+  .bolum { padding-top: 80px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 20px; }
+  .yan { flex-direction: row; flex-wrap: wrap; gap: 48px; }
+  .bos { border: 1px dashed var(--soluk3); border-radius: 22px; padding: 28px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+</style>

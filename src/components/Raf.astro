@@ -1,0 +1,46 @@
+---
+// Kayan ürün rafı (üst bölüm F'den). Hareket azaltma açıksa durur; üstüne gelince durur.
+import { gorsel, sec } from '../lib/i18n';
+import type { Dil } from '../data/urunler';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const t = sec(dil);
+const raf: [string, number, string, string][] = [
+  ['guc_jumbo_j', 176, 'Güç Plast jumbo boy çöp torbası', 'Güç Plast jumbo garbage bags'],
+  ['buzd_orta', 112, 'Güç Plast buzdolabı poşeti, orta boy', 'Güç Plast freezer bags, medium'],
+  ['kar_orta_j', 168, 'Kardelen orta boy çöp torbası', 'Kardelen medium garbage bags'],
+  ['kitty_kutu', 96, 'KittyBag kedi kumu torbası', 'KittyBag cat litter bags'],
+  ['guc_battal_j', 172, 'Güç Plast battal boy çöp torbası', 'Güç Plast extra large garbage bags'],
+  ['buzd_buyuk', 112, 'Güç Plast buzdolabı poşeti, büyük boy', 'Güç Plast freezer bags, large'],
+  ['guc_mini_j', 176, 'Güç Plast mini boy çöp torbası', 'Güç Plast mini garbage bags'],
+  ['kar_buyuk_j', 164, 'Kardelen büyük boy çöp torbası', 'Kardelen large garbage bags'],
+  ['doggy_kutu', 92, 'DoggyBag köpek dışkı toplama torbası', 'DoggyBag dog poop bags'],
+  ['guc_orta_j', 168, 'Güç Plast orta boy çöp torbası', 'Güç Plast medium garbage bags'],
+  ['buzd_kucuk', 112, 'Güç Plast buzdolabı poşeti, küçük boy', 'Güç Plast freezer bags, small'],
+  ['kar_mini_j', 176, 'Kardelen mini boy çöp torbası', 'Kardelen mini garbage bags'],
+  ['guc_buyuk_j', 164, 'Güç Plast büyük boy çöp torbası', 'Güç Plast large garbage bags']
+];
+---
+<section class="raf-bolum" aria-label={t('Ürünlerimiz rafta', 'Our products on the shelf')}>
+  <div class="serit-dis">
+    <div class="raf">
+      {[0, 1].map((k) => (
+        <div class="grup" aria-hidden={k === 1 ? 'true' : undefined}>
+          {raf.map(([n, h, a, e]) => <img src={gorsel('raf/' + n + '.webp')} alt={k === 1 ? '' : t(a, e)} style={`height:${h}px`} loading="lazy" decoding="async">)}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .raf-bolum { background: #FFFFFF; padding-top: 8px; }
+  .serit-dis { position: relative; overflow: hidden; background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 62%, var(--zemin) 62%, var(--zemin) 100%); }
+  .raf { display: flex; width: max-content; animation: kay 80s linear infinite; }
+  .serit-dis:hover .raf { animation-play-state: paused; }
+  .grup { display: flex; align-items: flex-end; gap: 56px; padding: 0 28px 44px; }
+  .grup img { width: auto; flex: none; display: block; }
+  @keyframes kay { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .raf { animation: none; } }
+  @media (max-width: 640px) { .grup { gap: 32px; } .grup img { zoom: 0.62; } }
+</style>

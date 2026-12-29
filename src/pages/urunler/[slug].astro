@@ -1,0 +1,9 @@
+---
+import UrunSayfa from '../../components/sayfalar/UrunSayfa.astro';
+import { URUNLER } from '../../data/urunler';
+export function getStaticPaths() {
+  return URUNLER.map((urun) => ({ params: { slug: urun.slug.tr }, props: { urun } }));
+}
+const { urun } = Astro.props;
+---
+<UrunSayfa dil="tr" urun={urun} />

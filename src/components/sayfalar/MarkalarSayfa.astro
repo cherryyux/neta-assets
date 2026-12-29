@@ -1,0 +1,67 @@
+---
+// Markalar: başlıkta kelimelerin arasına ürün kapsülleri (üst bölüm G'den), altta dört marka.
+import Base from '../../layouts/Base.astro';
+import { MARKALAR, URUNLER, GRUPLAR, type Dil } from '../../data/urunler';
+import { sayfa, markaYolu, gorsel, sec } from '../../lib/i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const t = sec(dil);
+const kapsul = (dosya: string, zemin: string, en: number, dolu = '88%') =>
+  `<span aria-hidden="true" class="kapsul" style="width:${en}em;background:${zemin}"><img src="${gorsel('hero/' + dosya)}" alt="" style="width:${dolu};height:${dolu}"></span>`;
+const kartGorsel: Record<string, string> = { 'guc-plast': 'guc_jumbo_j.webp', kardelen: 'kar_jumbo_j.webp', doggybag: 'doggy_kutu.webp', kittybag: 'kitty_kutu.webp' };
+const ozet = (id: string) => {
+  const us = URUNLER.filter((u) => u.marka === id);
+  return GRUPLAR.filter((g) => us.some((u) => u.grup === g.id)).map((g) => g.ad[dil]).join(' · ');
+};
+---
+<Base dil={dil} aktif="markalar" trYol={sayfa('markalar', 'tr')} enYol={sayfa('markalar', 'en')}
+  baslik={t('Markalarımız · Neta Plastik', 'Our brands · Neta Plastik')}
+  aciklama={t('Güç Plast, Kardelen, DoggyBag ve KittyBag: Neta Plastik’in dört markası.', 'Güç Plast, Kardelen, DoggyBag and KittyBag: the four brands of Neta Plastik.')}>
+  <section aria-labelledby="m-baslik">
+    <div class="wrap ust">
+      <div class="ust-etiket">{t('Markalarımız', 'Our brands')}</div>
+      <h1 id="m-baslik" class="dev">
+        <Fragment set:html={`<span class="satir">Güç Plast ${kapsul('guc_jumbo_j.webp', '#B5D65F', 1.7, '104%')} Kardelen ${kapsul('kar_battal_j.webp', '#EF6840', 1.7, '104%')}</span> <span class="satir">DoggyBag ${kapsul('doggy_kutu.webp', '#3B5A3E', 1.9)} KittyBag ${kapsul('kitty_kutu.webp', '#1C4D92', 1.9)}</span>`} />
+      </h1>
+      <p class="giris" style="max-width:640px">{t('Dört markamızın her biri logomuzdaki bir paneli taşır. Çöp torbasından evcil hayvan torbasına, hepsi Kemalpaşa’daki tesisimizde üretilir.', 'Each of our four brands carries one panel of our logo. From garbage bags to pet bags, they are all made at our facility in Kemalpaşa.')}</p>
+    </div>
+  </section>
+
+  <section aria-label={t('Markalar', 'Brands')}>
+    <div class="wrap kartlar">
+      {MARKALAR.map((m) => {
+        const n = URUNLER.filter((u) => u.marka === m.id).reduce((s, u) => s + u.varyantlar.length, 0);
+        return (
+          <a href={markaYolu(m.id, dil)} class="kart" style={`background:${m.zemin}`}>
+            <div class="k-sol">
+              <div class="logo-yer"><img src={gorsel('logo/' + m.logo)} alt={m.ad} style={`height:${m.logoH * 1.2}px`}></div>
+              <h2 class="k-bas">{m.baslik[dil]}</h2>
+              <p class="kucuk" style="color:var(--metin3)">{ozet(m.id)} · {n} {t('ürün', n === 1 ? 'product' : 'products')}</p>
+              <span class="ok-link" style={`color:${m.id === 'guc-plast' ? 'var(--ana)' : m.renk}`}>{t('Markayı inceleyin →', 'See the brand →')}</span>
+            </div>
+            <div class="k-gorsel"><img src={gorsel('urun/' + kartGorsel[m.id])} alt="" loading="lazy"></div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ust { padding-top: 72px; padding-bottom: 56px; display: flex; flex-direction: column; gap: 28px; }
+  .dev { margin: 0; font-size: 84px; font-weight: 600; line-height: 1.08; letter-spacing: -0.035em; }
+  .dev :global(.kapsul) { display: inline-flex; align-items: center; justify-content: center; height: 0.8em; border-radius: 999px; vertical-align: -0.06em; margin: 0 0.04em; overflow: hidden; }
+  .dev :global(.satir) { white-space: nowrap; }
+  .dev :global(.kapsul img) { object-fit: contain; display: block; }
+  .kartlar { padding-bottom: 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px; }
+  .kart { border-radius: 28px; padding: 32px; display: flex; gap: 20px; align-items: center; min-height: 280px; overflow: hidden; }
+  .k-sol { flex: 1 1 0; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .logo-yer { height: 66px; display: flex; align-items: center; }
+  .logo-yer img { width: auto; max-width: 100%; display: block; }
+  .k-bas { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.2; }
+  .k-gorsel { flex: 0 0 42%; align-self: stretch; display: flex; align-items: center; justify-content: center; }
+  .k-gorsel img { width: 100%; height: auto; max-height: 220px; object-fit: contain; display: block; }
+  @media (max-width: 1180px) { .dev { font-size: 64px; } }
+  @media (max-width: 860px) { .dev { font-size: 48px; } .dev :global(.satir) { white-space: normal; } .kartlar { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .dev { font-size: 40px; } .kart { flex-direction: column; align-items: stretch; padding: 24px; } .k-gorsel { flex-basis: auto; } }
+</style>

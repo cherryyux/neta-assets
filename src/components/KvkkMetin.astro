@@ -1,0 +1,36 @@
+---
+import { SITE } from '../data/site';
+import type { Dil } from '../data/urunler';
+interface Props { dil: Dil; tur?: 'musteri' | 'aday'; numara?: boolean }
+const { dil, tur = 'musteri', numara = false } = Astro.props;
+const tr = dil === 'tr';
+const bek = (s: string) => (tr ? '[Hukuk danışmanından gelecek metin' + (s ? ': ' + s : '') + '.]' : '[Text to come from the legal adviser' + (s ? ': ' + s : '') + '.]');
+const bolumler = tur === 'aday'
+  ? [
+      [tr ? 'İşlenen kişisel veriler' : 'Personal data processed', bek(tr ? 'başvuru formunda ve özgeçmişte yer alan kimlik, iletişim, eğitim ve iş deneyimi bilgileri' : 'identity, contact, education and work experience details in the application form and CV')],
+      [tr ? 'İşleme amaçları' : 'Purposes of processing', bek(tr ? 'işe alım sürecinin yürütülmesi, adayla iletişim' : 'running the recruitment process and contacting the applicant')],
+      [tr ? 'Saklama süresi' : 'Retention period', bek('')],
+      [tr ? 'Verilerin aktarılması' : 'Transfer of data', bek('')],
+      [tr ? 'Haklarınız' : 'Your rights', bek(tr ? "KVKK'nın 11. maddesindeki haklar" : 'the rights under Article 11 of the Turkish data protection law (KVKK)')],
+      [tr ? 'Başvuru' : 'How to apply', bek(tr ? 'başvuru yolu ve adresi' : 'how and where to apply')]
+    ]
+  : [
+      [tr ? 'İşlenen kişisel veriler' : 'Personal data processed', bek(tr ? 'formlarda alınan ad soyad, firma, e-posta, telefon ve mesaj içeriği gibi veriler' : 'data collected through the forms such as name, company, email, phone and message')],
+      [tr ? 'İşleme amaçları' : 'Purposes of processing', bek('')],
+      [tr ? 'Verilerin aktarılması' : 'Transfer of data', bek('')],
+      [tr ? 'Toplama yöntemi ve hukuki sebep' : 'Collection method and legal basis', bek('')],
+      [tr ? 'Haklarınız' : 'Your rights', bek(tr ? "KVKK'nın 11. maddesindeki haklar" : 'the rights under Article 11 of the Turkish data protection law (KVKK)')],
+      [tr ? 'Başvuru' : 'How to apply', bek(tr ? 'başvuru yolu ve adresi' : 'how and where to apply')]
+    ];
+const pre = tur === 'aday' ? 'a' : 'k';
+---
+<div id={numara ? pre + '1' : undefined}>
+  <h3>1. {tr ? 'Veri sorumlusu' : 'Data controller'}</h3>
+  <p>{SITE.firma}<br>{SITE.adres1}, {SITE.adres2}<br>{SITE.eposta} · {SITE.telefon}</p>
+</div>
+{bolumler.map(([b, p], i) => (
+  <div id={numara ? pre + (i + 2) : undefined}>
+    <h3>{i + 2}. {b}</h3>
+    <p class="bekliyor">{p}</p>
+  </div>
+))}

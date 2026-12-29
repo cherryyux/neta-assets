@@ -1,0 +1,14 @@
+---
+// Ürün görseli ya da (görsel yoksa) yer tutucu. jpg'ler beyaz zeminli olduğu için zemine karışır.
+import { gorsel } from '../lib/i18n';
+interface Props { dosya?: string; alt: string; renk?: string[]; etiket?: string; yukle?: 'lazy' | 'eager' }
+const { dosya, alt, renk = [], etiket, yukle = 'lazy' } = Astro.props;
+const jpg = dosya?.endsWith('.jpg');
+---
+{dosya
+  ? <img src={gorsel('urun/' + dosya)} alt={alt} loading={yukle} decoding="async" class:list={[jpg && 'carp']}>
+  : <div class="yer-tutucu" role="img" aria-label={alt}>
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"></path><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"></path></svg>
+      {renk.length > 0 && <span style="display:flex;gap:6px" aria-hidden="true">{renk.map((r) => <span style={`width:14px;height:14px;border-radius:50%;background:${r}`}></span>)}</span>}
+      {etiket && <span>{etiket}</span>}
+    </div>}

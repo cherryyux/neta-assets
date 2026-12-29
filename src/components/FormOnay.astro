@@ -1,0 +1,16 @@
+---
+// KVKK onay kutusu + gizli bot tuzağı + durum satırı. Bağlantı sayfadan çıkmadan pencereyi açar.
+import { sayfa } from '../lib/i18n';
+import type { Dil } from '../data/urunler';
+interface Props { dil: Dil; tur?: 'musteri' | 'aday'; amac?: string; amacEn?: string }
+const { dil, tur = 'musteri', amac = 'talebim', amacEn = 'my request' } = Astro.props;
+const href = sayfa('kvkk', dil) + (tur === 'aday' ? '#aday' : '');
+---
+<label class="onay tam">
+  <input type="checkbox" name="kvkk" value="evet">
+  {dil === 'tr'
+    ? <span><a href={href} data-kvkk={tur}>{tur === 'aday' ? 'Çalışan adayı aydınlatma metnini' : 'KVKK aydınlatma metnini'}</a> okudum, kişisel verilerimin {amac} için işlenmesini kabul ediyorum.</span>
+    : <span>I have read the <a href={href} data-kvkk={tur}>{tur === 'aday' ? 'privacy notice for job applicants' : 'privacy notice'}</a> and agree to my personal data being processed for {amacEn}.</span>}
+</label>
+<input type="checkbox" name="botcheck" class="bal" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="durum" role="status" aria-live="polite"></p>

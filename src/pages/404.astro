@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { sayfa } from '../lib/i18n';
+---
+<Base dil="tr" trYol={sayfa('ana', 'tr')} enYol={sayfa('ana', 'en')} baslik="Sayfa bulunamadı · Neta Plastik" aciklama="Aradığınız sayfa bulunamadı.">
+  <section class="wrap" style="padding-top:96px;padding-bottom:120px;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+    <div class="ust-etiket">404</div>
+    <h1 class="h1">Aradığınız sayfa bulunamadı.</h1>
+    <p class="giris" style="max-width:560px">Sayfa taşınmış ya da kaldırılmış olabilir. <span lang="en">The page you are looking for could not be found.</span></p>
+    <div class="dugmeler"><a href={sayfa('ana', 'tr')} class="btn">Anasayfa</a><a href={sayfa('urunler', 'tr')} class="btn btn-cizgi">Ürünler</a><a href={sayfa('ana', 'en')} class="btn btn-cizgi" lang="en">English</a></div>
+  </section>
+</Base>

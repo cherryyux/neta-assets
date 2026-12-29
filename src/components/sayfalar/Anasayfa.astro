@@ -1,0 +1,177 @@
+---
+import Base from '../../layouts/Base.astro';
+import AnaUst from '../AnaUst.astro';
+import Raf from '../Raf.astro';
+import Gorsel from '../Gorsel.astro';
+import FormOnay from '../FormOnay.astro';
+import KvkkPencere from '../KvkkPencere.astro';
+import { SITE } from '../../data/site';
+import { GRUPLAR, URUNLER, urunSayisi, type Dil } from '../../data/urunler';
+import { sayfa, gorsel, sec } from '../../lib/i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const t = sec(dil);
+const panel = SITE.onizlemePaneli;
+const secenekler = (panel ? ['H', 'I', 'J', 'K'] : [SITE.ustBolumVarsayilan]) as ('H' | 'I' | 'J' | 'K')[];
+const grupGorsel: Record<string, string> = { cop: 'guc_jumbo_j.webp', buzdolabi: 'buzd_orta.webp', mutfak: 'strec_film_33.jpg', evcil: 'doggy_kutu.webp' };
+const ikon = (d: string) => `<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const ozellikler = [
+  [ikon('<circle cx="10" cy="14" r="7"></circle><circle cx="10" cy="14" r="2.5"></circle><path d="M10 7h14v14H10"></path>'), t("Türkiye'de ilk rulo poşet", 'First roll bags in Türkiye'), t("90'ların başında makine parkını Avrupa makineleriyle yeniledik ve rulo poşet üretimini Türkiye'de ilk biz başlattık.", 'In the early 1990s we renewed our machinery with European lines and were the first in Türkiye to make bags on a roll.')],
+  [ikon('<rect x="4" y="5" width="20" height="10" rx="3"></rect><path d="M9 15v8M14 15v6M19 15v8"></path>'), 'POŞETMATİK', t('Emniyet kemerinden esinlenen patentli aparatımız: poşet yavaş çekilince çözülür, hızlı çekilince kopar.', 'Our patented dispenser, inspired by the seat belt: pull slowly and the bag unrolls, pull quickly and it tears off.')],
+  [ikon('<path d="M14 3c4 5 7 9 7 13a7 7 0 0 1-14 0c0-4 3-8 7-13z"></path>'), t('Orijinal hammadde', 'Virgin raw material'), t('Tüm hatlarda orijinal yüksek ve orta yoğunluklu polietilen. Daha ince ama daha dayanıklı.', 'Virgin high and medium density polyethylene on every line: thinner, yet stronger.')],
+  [ikon('<path d="M15 3L6 16h7l-1 9 9-13h-7l1-9z"></path>'), t('Yenilenebilir enerji', 'Renewable energy'), t('Üretimin tamamında yenilenebilir enerji kullanıyoruz; biyobozunur ürün de üretebiliyoruz.', 'All our production runs on renewable energy, and we can also make biodegradable products.')]
+];
+const referanslar = ['BİM', 'A101', 'Duru', 'Sera', 'Polinas'];
+---
+<Base dil={dil} aktif="" trYol={sayfa('ana', 'tr')} enYol={sayfa('ana', 'en')}
+  baslik={t('Neta Plastik · Çöp torbası, buzdolabı poşeti ve mutfak ürünleri', 'Neta Plastik · Garbage bags, freezer bags and kitchen products')}
+  aciklama={t("1974'ten beri İzmir Kemalpaşa'da çöp torbası, buzdolabı poşeti, streç film, alüminyum folyo, pişirme kağıdı ve evcil hayvan torbası üretiyoruz. Özel markalı üretim için teklif alın.", 'Since 1974 we have made garbage bags, freezer bags, cling film, aluminium foil, baking paper and pet bags in Kemalpaşa, İzmir. Ask us for a private-label quote.')}>
+  <Fragment slot="head">
+    {panel && <style is:inline>{`html:not([data-ust]) [data-ust]:not([data-ust="${SITE.ustBolumVarsayilan}"]){display:none}`}</style>}
+  </Fragment>
+
+  {secenekler.map((s) => <AnaUst dil={dil} secenek={s} panel={panel} />)}
+
+  <section aria-label={t('Rakamlarla Neta Plastik', 'Neta Plastik in numbers')} class="rakamlar">
+    <div class="serit" aria-hidden="true"><div style="background:#3B5A3E"></div><div style="background:#B5D65F"></div><div style="background:#1C4D92"></div><div style="background:#EF6840"></div></div>
+    <div class="wrap rakam-ic">
+      <div><div class="sayi">1974</div><div class="ne" data-vurgu-yazi>{t("Kocaeli'de kuruluş", 'Founded in Kocaeli')}</div></div>
+      <div><div class="sayi">{t('50+ yıl', '50+ years')}</div><div class="ne" data-vurgu-yazi>{t('ambalaj üretiminde', 'making packaging')}</div></div>
+      <div><div class="sayi">{t('İlk', 'First')}</div><div class="ne" data-vurgu-yazi>{t("Türkiye'de rulo poşet üretimi", 'to make roll bags in Türkiye')}</div></div>
+      <div><div class="sayi">4 ISO</div><div class="ne" data-vurgu-yazi>{t('kalite, çevre, gıda güvenliği, iş sağlığı', 'quality, environment, food safety, occupational health')}</div></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="urunler-baslik">
+    <div class="wrap bolum">
+      <div class="bolum-bas">
+        <div class="yigin"><div class="ust-etiket">{t('Ürünlerimiz', 'Our products')}</div><h2 id="urunler-baslik" class="h2">{t('Dört ürün grubu', 'Four product groups')}</h2></div>
+        <a href={sayfa('urunler', dil)} class="ok-link">{t('Tüm ürünler →', 'All products →')}</a>
+      </div>
+      <div class="gruplar">
+        {GRUPLAR.map((g) => {
+          const n = urunSayisi((u) => u.grup === g.id);
+          return (
+            <a href={sayfa('urunler', dil) + '?grup=' + g.id} class="grup-kart">
+              <div class="gorsel-kutu" style={`background:${g.zemin}`}><Gorsel dosya={grupGorsel[g.id]} alt={g.ad[dil]} /></div>
+              <div class="grup-ust"><h3 class="h3">{g.ad[dil]}</h3><span class="adet">{n} {t('ürün', n === 1 ? 'product' : 'products')}</span></div>
+              <p class="kucuk">{g.kisa[dil]}</p>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <Raf dil={dil} />
+
+  <section aria-labelledby="hakkimizda-baslik" class="gri">
+    <div class="wrap bolum hakkimizda">
+      <div class="foto-yer" aria-hidden="true">
+        <img src={gorsel('hero/guc_jumbo_j.webp')} alt="" style="width:62%;position:absolute;left:8%;bottom:12%">
+        <img src={gorsel('hero/buzd_4al3.webp')} alt="" style="width:40%;position:absolute;right:8%;top:14%">
+        <span class="foto-not">{t('Tesis fotoğrafı gelecek · Kemalpaşa OSB', 'Facility photo to come · Kemalpaşa OSB')}</span>
+      </div>
+      <div class="yigin genis">
+        <div class="ust-etiket">{t('Hakkımızda', 'About us')}</div>
+        <h2 id="hakkimizda-baslik" class="h2">{t('Kese kağıdından rulo poşete, 52 yıllık üretim.', 'From paper bags to roll bags: 52 years of production.')}</h2>
+        <p class="metin">{t("1974'te Kocaeli'de kese kağıdı üreterek başladık, kendi markamız Güç Plast ile poşet üretiminde uzmanlaştık. Bugün İzmir Kemalpaşa'daki tesisimizde üretiyoruz.", 'We started in 1974 in Kocaeli making paper bags, then specialised in plastic bags with our own brand, Güç Plast. Today we produce at our facility in Kemalpaşa, İzmir.')}</p>
+        <div class="ozellikler">
+          {ozellikler.map(([i, b, p]) => (
+            <div class="ozellik"><Fragment set:html={i} /><h3 class="h4">{b}</h3><p class="kucuk">{p}</p></div>
+          ))}
+        </div>
+        <a href={sayfa('kurumsal', dil)} class="ok-link">{t('Hakkımızda daha fazlası →', 'More about us →')}</a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ozel-baslik">
+    <div class="wrap bolum ozel">
+      <div class="ozel-kart">
+        <img src={gorsel('logo/neta-isaret.svg')} alt="" aria-hidden="true" class="isaret">
+        <div class="ust-etiket" style="color:var(--soluk)">{t('Özel markalı üretim', 'Private label')}</div>
+        <h2 id="ozel-baslik" class="h2" style="max-width:460px">{t('Sizin markanızla, sizin ölçünüzde.', 'Your brand, your specification.')}</h2>
+        <p class="metin" style="color:var(--zemin2);max-width:480px">{t('Kendi markalarımızın yanında zincir marketler ve toptancılar için özel markalı çöp torbası, buzdolabı poşeti ve baskılı market poşeti üretiyoruz.', 'Alongside our own brands, we make private-label garbage bags, freezer bags and printed carrier bags for supermarket chains and wholesalers.')}</p>
+        <div class="haplar">
+          {[t('Farklı gramaj', 'Any thickness'), t('Farklı boyut', 'Any size'), t('İstediğiniz renk', 'Your colour'), t('İstediğiniz koku', 'Your scent')].map((h) => <span class="hap" style="border:1px solid var(--ana-a2);font-weight:500">{h}</span>)}
+        </div>
+        <a href={sayfa('ozel', dil)} class="btn btn-yesil" style="align-self:flex-start;margin-top:8px">{t('Özel üretim teklifi alın', 'Request a private-label quote')}</a>
+      </div>
+      <div class="yigin referans">
+        <div class="ust-etiket">{t('Referanslarımız', 'Our customers')}</div>
+        <h2 class="h2" style="font-size:32px">{t("Ürünlerimiz Türkiye'nin her yerinde raflarda.", 'Our products are on shelves all over Türkiye.')}</h2>
+        <div class="ref-izgara">{referanslar.map((r) => <div>{r}</div>)}</div>
+        <p class="kucuk">{t("Ege ve Akdeniz'de grup firmalarımız Ege Duru Pazarlama ve Duru Pazarlama ile dağıtım yapıyoruz; diğer bölgelere doğrudan sevkiyat sağlıyoruz.", 'In the Aegean and Mediterranean regions we distribute through our group companies Ege Duru Pazarlama and Duru Pazarlama; elsewhere we ship directly.')}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="teklif" aria-labelledby="teklif-baslik" class="gri">
+    <div class="wrap bolum teklif">
+      <div class="yigin" style="flex:1 1 360px">
+        <div class="ust-etiket">{t('İletişim', 'Contact')}</div>
+        <h2 id="teklif-baslik" class="h2">{t('Teklif alın', 'Get a quote')}</h2>
+        <p class="metin">{t('Markalarımız ya da size özel markalar için farklı gramaj, boyut, renk ve kokuda üretim yapabiliriz. Bilgi ve teklif için yazın.', 'We can produce in different thicknesses, sizes, colours and scents, for our brands or yours. Write to us for information and a quote.')}</p>
+        <div class="iletisim-liste">
+          <a href={SITE.telefonHref}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"></path></svg>{SITE.telefon}</a>
+          <a href={'mailto:' + SITE.eposta}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>{SITE.eposta}</a>
+          <a href={SITE.haritaHref}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg><span>{SITE.adres1}<br>{SITE.adres2}</span></a>
+        </div>
+      </div>
+      <form class="form" style="flex:1 1 560px;min-width:0;background:#FFFFFF" data-form data-konu={t('Teklif isteği', 'Quote request')} aria-label={t('Teklif formu', 'Quote form')} novalidate={false}>
+        <label class="alan">{t('Ad soyad', 'Full name')}<input type="text" name="ad_soyad" required autocomplete="name"></label>
+        <label class="alan">{t('Firma', 'Company')}<input type="text" name="firma" autocomplete="organization"></label>
+        <label class="alan">{t('E-posta', 'Email')}<input type="email" name="email" required autocomplete="email"></label>
+        <label class="alan">{t('Telefon', 'Phone')}<input type="tel" name="telefon" autocomplete="tel"></label>
+        <label class="alan tam">{t('İlgilendiğiniz konu', 'Topic')}<select name="konu">
+          <option>{t('Özel markalı üretim', 'Private label')}</option>
+          {GRUPLAR.map((g) => <option>{g.ad[dil]}</option>)}
+          <option>{t('Diğer', 'Other')}</option>
+        </select></label>
+        <label class="alan tam">{t('Mesajınız', 'Your message')}<textarea name="mesaj" rows="4" required></textarea></label>
+        <FormOnay dil={dil} amac="teklif" amacEn="a quote" />
+        <button type="submit" class="btn">{t('Gönder', 'Send')}</button>
+      </form>
+    </div>
+  </section>
+
+  <KvkkPencere dil={dil} slot="son" />
+</Base>
+
+<style>
+  .bolum { padding-top: 88px; padding-bottom: 96px; display: flex; flex-direction: column; gap: 36px; }
+  .gri { background: var(--zemin); }
+  .yigin { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+  .bolum-bas { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .bolum-bas .yigin { gap: 10px; }
+  .rakamlar { background: var(--ana); color: #FFFFFF; }
+  .rakam-ic { padding-top: 48px; padding-bottom: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+  .sayi { font-size: 44px; font-weight: 600; line-height: 1; }
+  .ne { margin-top: 10px; font-size: 16px; color: var(--soluk); }
+  .gruplar { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .grup-kart { display: flex; flex-direction: column; gap: 14px; }
+  .grup-kart .gorsel-kutu { aspect-ratio: auto; height: 200px; border-radius: 20px; padding: 20px; }
+  .grup-ust { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .adet { font-size: 13px; font-weight: 600; color: var(--metin2); white-space: nowrap; }
+  .hakkimizda { flex-direction: row; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .foto-yer { flex: 1 1 440px; min-width: 0; aspect-ratio: 4 / 3; background: var(--zemin3); border-radius: 24px; position: relative; overflow: hidden; }
+  .foto-yer img { display: block; height: auto; opacity: 0.9; }
+  .foto-not { position: absolute; left: 16px; bottom: 14px; font-size: 13px; color: var(--metin2); background: rgba(255, 255, 255, 0.85); padding: 6px 10px; border-radius: 8px; }
+  .genis { flex: 1 1 480px; }
+  .ozellikler { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 28px; margin-top: 8px; }
+  .ozellik { display: flex; flex-direction: column; gap: 8px; }
+  .h4 { margin: 0; font-size: 18px; font-weight: 600; }
+  .ozel { flex-direction: row; flex-wrap: wrap; gap: 48px; align-items: stretch; }
+  .ozel-kart { flex: 1 1 520px; min-width: 0; background: var(--ana); color: #FFFFFF; border-radius: 28px; padding: 48px; display: flex; flex-direction: column; gap: 20px; position: relative; overflow: hidden; }
+  .ozel-kart .isaret { position: absolute; right: -40px; bottom: -30px; height: 180px; width: auto; opacity: 0.9; }
+  .haplar { display: flex; flex-wrap: wrap; gap: 8px; max-width: 420px; }
+  .referans { flex: 1 1 400px; justify-content: center; }
+  .ref-izgara { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ref-izgara div { border: 1px solid var(--cizgi); border-radius: 16px; height: 76px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 600; color: var(--metin2); }
+  .teklif { flex-direction: row; flex-wrap: wrap; gap: 56px; }
+  .iletisim-liste { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; font-size: 16px; }
+  .iletisim-liste a { display: flex; gap: 12px; align-items: flex-start; line-height: 1.5; }
+  .iletisim-liste svg { flex: none; margin-top: 1px; }
+  @media (max-width: 640px) { .bolum { padding-top: 64px; padding-bottom: 72px; } .ozel-kart { padding: 32px 24px; } .ozel-kart .isaret { height: 120px; } }
+</style>

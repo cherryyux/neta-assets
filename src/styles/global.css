@@ -1,0 +1,125 @@
+/* Neta Plastik — ortak stiller. Lacivert ailesi değişkenlerde; önizleme paneli bunları değiştirir. */
+:root {
+  --ana: #24245E;
+  --metin2: #5B5B70;
+  --metin3: #4A4A60;
+  --koyu2: #3A3A5C;
+  --zemin: #F3F3F6;
+  --zemin2: #E1E1EE;
+  --zemin3: #E4E4EC;
+  --cizgi: #E6E6EE;
+  --cizgi2: #D9D9E3;
+  --soluk: #C9C9E0;
+  --soluk3: #C9C9D6;
+  --ana-a1: #3E3E78;
+  --ana-a2: #5A5A8E;
+  --ana-a3: #8E8EC0;
+  --ana-k1: #33336E;
+  --ana-k2: #1E1E4E;
+  --ana-12: rgba(36, 36, 94, 0.12);
+  --vurgu: #FFFFFF;
+  --yesil: #B5D65F;
+  --mavi: #1C4D92;
+  --turuncu: #EF6840;
+  --orman: #3B5A3E;
+  --font: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; font-family: var(--font); color: var(--ana); background: #FFFFFF; line-height: 1.5; }
+img { max-width: 100%; }
+a { color: var(--ana); text-decoration: none; }
+a:hover { color: var(--mavi); }
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 3px solid var(--mavi); outline-offset: 2px; }
+.gizli { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.atla { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--ana); color: #FFF; padding: 10px 16px; border-radius: 10px; }
+.atla:focus { top: 12px; color: #FFF; }
+
+/* düzen */
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
+@media (max-width: 640px) { .wrap { padding-left: 20px; padding-right: 20px; } }
+.ust-etiket { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--metin2); }
+.h1 { margin: 0; font-size: 60px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.04; }
+.h2 { margin: 0; font-size: 40px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.1; }
+.h3 { margin: 0; font-size: 21px; font-weight: 600; line-height: 1.25; }
+.giris { margin: 0; font-size: 19px; line-height: 1.6; color: var(--metin2); }
+.metin { margin: 0; font-size: 17px; line-height: 1.6; color: var(--metin2); }
+.kucuk { margin: 0; font-size: 15px; line-height: 1.5; color: var(--metin2); }
+@media (max-width: 860px) { .h1 { font-size: 44px; } .h2 { font-size: 32px; } }
+@media (max-width: 480px) { .h1 { font-size: 38px; } .h2 { font-size: 28px; } .giris { font-size: 17px; } }
+
+/* düğmeler */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 12px; font-size: 16px; font-weight: 600; border: 1.5px solid var(--ana); background: var(--ana); color: #FFFFFF; cursor: pointer; text-align: center; }
+.btn:hover { color: #FFFFFF; background: var(--ana-k1); border-color: var(--ana-k1); }
+.btn-cizgi { background: transparent; color: var(--ana); }
+.btn-cizgi:hover { background: var(--zemin); color: var(--ana); border-color: var(--ana); }
+.btn-yesil { background: var(--yesil); border-color: var(--yesil); color: var(--ana); }
+.btn-yesil:hover { background: #C6E07B; border-color: #C6E07B; color: var(--ana); }
+.btn-beyaz-cizgi { background: transparent; border-color: rgba(255, 255, 255, 0.55); color: #FFFFFF; }
+.btn-beyaz-cizgi:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; border-color: #FFFFFF; }
+.btn-kucuk { min-height: 44px; padding: 0 18px; font-size: 15px; border-radius: 10px; }
+.dugmeler { display: flex; flex-wrap: wrap; gap: 12px; }
+.ok-link { font-size: 16px; font-weight: 600; }
+
+/* dört renk */
+.dort-cizgi { display: flex; gap: 3px; }
+.dort-cizgi span { width: 14px; height: 6px; border-radius: 3px; }
+.serit { display: flex; height: 6px; }
+.serit > div { flex: 1; }
+
+/* kart ve görseller */
+.gorsel-kutu { background: var(--zemin); border-radius: 18px; aspect-ratio: 4 / 3; padding: 18px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.gorsel-kutu img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.carp { mix-blend-mode: multiply; }
+.yer-tutucu { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--metin2); font-size: 14px; text-align: center; width: 100%; height: 100%; }
+.yer-tutucu svg { opacity: 0.55; }
+.urun-kart { display: flex; flex-direction: column; gap: 10px; }
+.urun-kart:hover .gorsel-kutu { box-shadow: inset 0 0 0 2px var(--cizgi2); }
+.urun-kart .ad { font-size: 19px; font-weight: 600; line-height: 1.25; }
+.urun-kart .ozet { font-size: 15px; color: var(--metin2); }
+.urun-kart .marka { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--metin2); }
+.nokta { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+.izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px 20px; }
+@media (max-width: 600px) {
+  .izgara { grid-template-columns: 1fr 1fr; gap: 20px 12px; }
+  .urun-kart .ad { font-size: 16px; }
+  .urun-kart .ozet { font-size: 13px; }
+  .urun-kart .marka { font-size: 12px; }
+}
+.hap { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; }
+
+/* formlar */
+.form { border-radius: 24px; padding: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 16px; align-content: start; }
+.form label.alan { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; min-width: 0; }
+.form .tam { grid-column: 1 / -1; }
+.form input[type=text], .form input[type=email], .form input[type=tel], .form input[type=url], .form select, .form textarea { height: 46px; border: 1px solid var(--cizgi2); border-radius: 10px; padding: 0 14px; font-size: 16px; color: var(--ana); background: #FFFFFF; width: 100%; }
+.form select { padding: 0 12px; }
+.form textarea { height: auto; padding: 12px 14px; resize: vertical; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--mavi); outline-offset: 0; border-color: var(--mavi); }
+.form .onay { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: var(--metin2); }
+.form .onay input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--ana); }
+.form .onay a { text-decoration: underline; }
+.form button[type=submit] { justify-self: start; border: 0; padding: 0 32px; }
+.form .durum { grid-column: 1 / -1; margin: 0; font-size: 15px; line-height: 1.5; border-radius: 12px; padding: 12px 16px; }
+.form .durum:empty { display: none; }
+.form .durum.ok { background: #EFF6DA; color: #2E4A30; }
+.form .durum.hata { background: #FDE6DE; color: #8A2E14; }
+.form .bal { display: none; }
+@media (max-width: 640px) { .form { grid-template-columns: minmax(0, 1fr); padding: 24px; } }
+
+/* KVKK penceresi */
+.kvkk-pencere { position: fixed; inset: 0; z-index: 60; background: rgba(16, 16, 32, 0.55); display: none; align-items: center; justify-content: center; padding: 24px; }
+.kvkk-pencere.acik { display: flex; }
+.kvkk-pencere .kutu { background: #FFFFFF; border-radius: 24px; width: 100%; max-width: 640px; max-height: calc(100vh - 48px); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(16, 16, 32, 0.28); }
+.kvkk-pencere .bas { padding: 24px 24px 16px 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 1px solid var(--cizgi); }
+.kvkk-pencere .govde { padding: 20px 28px; overflow: auto; font-size: 15px; line-height: 1.65; display: flex; flex-direction: column; gap: 18px; }
+.kvkk-pencere .alt { padding: 16px 28px 24px; border-top: 1px solid var(--cizgi); display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
+.kapat-x { flex: none; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--cizgi); background: #FFFFFF; color: var(--ana); font-size: 22px; line-height: 1; cursor: pointer; }
+.kvkk-metin h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.kvkk-metin p { margin: 0; }
+.kvkk-metin .bekliyor { color: var(--metin2); }
+
+/* önizleme panelindeki 'koyu zemindeki iletişim yazıları' seçimi */
+html[data-vurgu] [data-vurgu-yazi] { color: var(--vurgu) !important; }
