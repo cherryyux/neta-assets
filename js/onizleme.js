@@ -48,7 +48,8 @@
     '#onizleme .etiket{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}' +
     '#onizleme .box{position:absolute;left:0;bottom:54px;width:340px;max-width:calc(100vw - 32px);max-height:calc(100vh - 90px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.2);padding:16px;display:none}' +
     '#onizleme.open .box{display:block}' +
-    '@media (max-width:600px){#onizleme>button{padding:0 14px;height:40px;font-size:13px}}' +
+    '#onizleme .kapat{position:sticky;top:0;float:right;margin:-6px -6px 0 0;width:36px;height:36px;border-radius:50%;border:0;background:#F3F3F6;font-size:22px;line-height:1;cursor:pointer;color:#1d1d1f;z-index:1}' +
+    '@media (max-width:600px){#onizleme>button{padding:0 14px;height:40px;font-size:13px}#onizleme .box{max-height:52vh}}' +
     '#onizleme h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6b6b72;font-weight:600}' +
     '#onizleme .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}' +
     '#onizleme .opt{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px;line-height:1.2;border-radius:10px;border:1.5px solid #e3e3e8;background:#fff;font:inherit;font-size:13px;cursor:pointer;text-align:left;color:inherit}' +
@@ -63,7 +64,7 @@
   wrap.id = 'onizleme';
   function dugme(g, k, icerik) { return '<button class="opt" data-g="' + g + '" data-k="' + k + '" aria-pressed="' + (secim[g] === k) + '">' + icerik + '</button>'; }
   function doldur() {
-    var html = '<div class="box" role="dialog" aria-label="Tasarım denemesi">';
+    var html = '<div class="box" role="dialog" aria-label="Tasarım denemesi"><button class="kapat" type="button" aria-label="Paneli kapat">×</button>';
     if (ustVar) html += '<h4>Anasayfa üst bölüm</h4><div class="row">' + Object.keys(UST).map(function (k) { return dugme('ust', k, '<span class="harf">' + k + '</span><span>' + UST[k] + '</span>'); }).join('') + '</div>';
     if (document.querySelector('[data-ust="H"]')) html += '<h4>H: Doğa ve belgeler zemini</h4><div class="row">' + Object.keys(HZEMIN).map(function (k) { return dugme('hzemin', k, '<span class="dot" style="background:' + HZEMIN[k].renk + '"></span>' + HZEMIN[k].ad); }).join('') + '</div>';
     html += '<h4>Ana renk</h4><div class="row">' + Object.keys(ANA).map(function (k) { return dugme('ana', k, '<span class="dot" style="background:' + ANA[k].renk + '"></span>' + ANA[k].ad); }).join('') + '</div>';
@@ -76,6 +77,7 @@
     e.stopPropagation(); // panel yeniden çizilince tıklanan düğme sayfadan kopuyor; dışarı tıklandı sanılıp kapanmasın
     var b = e.target.closest('button');
     if (!b) return;
+    if (b.classList.contains('kapat')) { wrap.classList.remove('open'); doldur(); wrap.querySelector('.toggle').focus(); return; }
     if (b.classList.contains('toggle')) { wrap.classList.toggle('open'); doldur(); wrap.querySelector('.toggle').focus(); return; }
     secim[b.dataset.g] = b.dataset.k;
     depo.set(b.dataset.g, b.dataset.k);
