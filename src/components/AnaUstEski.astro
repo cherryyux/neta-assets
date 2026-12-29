@@ -1,0 +1,48 @@
+---
+// Anasayfa üst bölüm seçenekleri C–G (tasarım kanvasından, eski önizleme sitesinden taşındı).
+// Yalnız önizleme paneli açıkken basılır; HTML'ler src/data/ust/ içinde (TR ve EN).
+import { sayfa, gorsel } from '../lib/i18n';
+import type { Dil } from '../data/urunler';
+interface Props { dil: Dil; secenek: 'C' | 'D' | 'E' | 'F' | 'G' }
+const { dil, secenek } = Astro.props;
+const dosyalar = import.meta.glob('../data/ust/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const ham = dosyalar[`../data/ust/${secenek}.${dil}.html`] ?? '';
+const html = ham.replaceAll('%%IMG%%', gorsel('ust/')).replaceAll('%%URUNLER%%', sayfa('urunler', dil));
+---
+<Fragment set:html={html} />
+
+<style is:global>
+  @keyframes ust-f-kay { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .ust-f-raf { animation: ust-f-kay 70s linear infinite; }
+  .ust-f-serit:hover .ust-f-raf { animation-play-state: paused; }
+  @keyframes ust-don { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .ust-don { transform-box: view-box; transform-origin: 50% 50%; animation: ust-don 36s linear infinite; }
+  @media (prefers-reduced-motion: reduce) { .ust-f-raf, .ust-don { animation: none; } }
+  @media (max-width: 640px) {
+  section[data-ust="C"] > div > div:last-child { height: auto !important; padding: 24px !important; }
+  section[data-ust="C"] > div > div:last-child > img { position: relative !important; right: auto !important; top: auto !important; width: 100% !important; margin: 8px 0 12px; }
+  section[data-ust="C"] > div > div:last-child > div:last-child { grid-template-columns: 1fr !important; }
+  section[data-ust="C"] > div > div:last-child > div[style*="font-size: 34px"] { font-size: 28px !important; }
+  section[data-ust="D"] > div > div:last-child > a { gap: 12px !important; padding: 10px 14px 10px 10px !important; }
+  section[data-ust="D"] > div > div:last-child > a > span:first-child { width: 96px !important; height: 76px !important; }
+  section[data-ust="D"] > div > div:last-child > a > span:nth-child(2) > span:nth-child(2) { font-size: 19px !important; }
+  section[data-ust="D"] > div > div:last-child > a > span:nth-child(2) > span:nth-child(3) { font-size: 13px !important; }
+  section[data-ust="E"] > div > div:first-child { padding-bottom: 8px !important; }
+  section[data-ust="E"] h1, section[data-ust="F"] h1 { font-size: 44px !important; }
+  section[data-ust="E"] .ust-e-sahne { height: 360px !important; flex-basis: 100% !important; }
+  section[data-ust="E"] .ust-e-sahne > div { width: 64px !important; border-radius: 18px 18px 0 0 !important; }
+  section[data-ust="E"] .ust-e-sahne > div:nth-of-type(1) { left: 10px !important; height: 150px !important; }
+  section[data-ust="E"] .ust-e-sahne > div:nth-of-type(2) { left: 84px !important; height: 230px !important; }
+  section[data-ust="E"] .ust-e-sahne > div:nth-of-type(3) { left: 158px !important; height: 190px !important; }
+  section[data-ust="E"] .ust-e-sahne > div:nth-of-type(4) { left: 232px !important; height: 135px !important; }
+  section[data-ust="E"] .ust-e-sahne > img:nth-of-type(1) { left: -8px !important; top: 92px !important; width: 190px !important; }
+  section[data-ust="E"] .ust-e-sahne > img:nth-of-type(2) { right: -4px !important; top: 62px !important; width: 150px !important; }
+  section[data-ust="E"] .ust-e-sahne > img:nth-of-type(3) { left: 14px !important; bottom: 16px !important; width: 260px !important; }
+  section[data-ust="E"] .ust-e-sahne > a { font-size: 13px !important; }
+  section[data-ust="E"] .ust-e-sahne > a:first-of-type { top: 22px !important; }
+  section[data-ust="E"] .ust-e-sahne > a:last-of-type { top: 0 !important; }
+  section[data-ust="F"] .ust-f-raf { zoom: 0.6; }
+  section[data-ust="G"] h1 { font-size: 46px !important; }
+  section[data-ust="G"] nav { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 0 16px !important; }
+  }
+</style>

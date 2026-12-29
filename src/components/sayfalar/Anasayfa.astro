@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AnaUst from '../AnaUst.astro';
+import AnaUstEski from '../AnaUstEski.astro';
 import Raf from '../Raf.astro';
 import Gorsel from '../Gorsel.astro';
 import FormOnay from '../FormOnay.astro';
@@ -31,6 +32,7 @@ const referanslar = ['BİM', 'A101', 'Duru', 'Sera', 'Polinas'];
   </Fragment>
 
   {secenekler.map((s) => <AnaUst dil={dil} secenek={s} panel={panel} />)}
+  {panel && (['C', 'D', 'E', 'F', 'G'] as const).map((s) => <AnaUstEski dil={dil} secenek={s} />)}
 
   <section aria-label={t('Rakamlarla Neta Plastik', 'Neta Plastik in numbers')} class="rakamlar">
     <div class="serit" aria-hidden="true"><div style="background:#3B5A3E"></div><div style="background:#B5D65F"></div><div style="background:#1C4D92"></div><div style="background:#EF6840"></div></div>
