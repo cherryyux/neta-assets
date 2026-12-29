@@ -12,7 +12,7 @@ interface Props { dil: Dil }
 const { dil } = Astro.props;
 const t = sec(dil);
 const panel = SITE.onizlemePaneli;
-const secenekler = (panel ? ['C', 'D', 'E', 'G', 'H', 'I', 'J', 'K'] : [SITE.ustBolumVarsayilan]) as UstSecenek[];
+const secenekler = (panel ? ['D', 'H', 'I', 'J', 'K'] : [SITE.ustBolumVarsayilan]) as UstSecenek[];
 const grupGorsel: Record<string, string> = { cop: 'guc_jumbo_j.webp', buzdolabi: 'buzd_orta.webp', mutfak: 'strec_film_33.jpg', evcil: 'doggy_kutu.webp' };
 const ikon = (d: string) => `<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
 const ozellikler = [

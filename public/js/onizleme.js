@@ -16,7 +16,7 @@
     beyaz: { ad: 'Beyaz', renk: '#FFFFFF' }, yesil: { ad: 'Fıstık yeşili', renk: '#A4CB3F' }, turuncu: { ad: 'Kardelen turuncusu', renk: '#EF6840' },
     kehribar: { ad: 'Kehribar', renk: '#F4A438' }, lavanta: { ad: 'Lavanta', renk: '#B3B1CB' }, pastel: { ad: 'Pastel turuncu', renk: '#EB9A7C' }
   };
-  var UST = { C: 'Belgeli üretim', D: 'Açık yeşil zemin, liste', E: 'Koyu sahne', G: 'Yazının içinde ürünler', H: 'Doğa ve belgeler', I: 'Gün ışığı, kaide', J: 'Dev yaprak', K: 'Tepeler ve güneş' };
+  var UST = { D: 'Açık yeşil zemin, liste', H: 'Doğa ve belgeler', I: 'Gün ışığı, kaide', J: 'Dev yaprak', K: 'Tepeler ve güneş' };
   var HZEMIN = {
     orman: { ad: 'Orman yeşili', renk: '#1F3B2B' }, lacivert: { ad: 'Lacivert', renk: '#24245E' }, antrasit: { ad: 'Antrasit', renk: '#383E42' },
     gece: { ad: 'Gece mavisi', renk: '#172039' }, petrol: { ad: 'Petrol', renk: '#174245' }, acik: { ad: 'Açık', renk: '#EEF2E6' }
