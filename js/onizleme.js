@@ -67,6 +67,7 @@
     wrap.innerHTML = html;
   }
   wrap.addEventListener('click', function (e) {
+    e.stopPropagation(); // panel yeniden çizilince tıklanan düğme sayfadan kopuyor; dışarı tıklandı sanılıp kapanmasın
     var b = e.target.closest('button');
     if (!b) return;
     if (b.classList.contains('toggle')) { wrap.classList.toggle('open'); doldur(); wrap.querySelector('.toggle').focus(); return; }
@@ -76,7 +77,7 @@
     var y = wrap.querySelector('[data-g="' + b.dataset.g + '"][data-k="' + b.dataset.k + '"]'); if (y) y.focus();
     if (b.dataset.g === 'ust') window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
-  document.addEventListener('click', function (e) { if (!wrap.contains(e.target) && wrap.classList.contains('open')) { wrap.classList.remove('open'); doldur(); } });
+  document.addEventListener('click', function (e) { if (e.target.isConnected && !wrap.contains(e.target) && wrap.classList.contains('open')) { wrap.classList.remove('open'); doldur(); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('open')) { wrap.classList.remove('open'); doldur(); wrap.querySelector('.toggle').focus(); } });
   doldur();
   document.body.appendChild(wrap);
