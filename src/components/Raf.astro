@@ -2,6 +2,7 @@
 // Kayan ürün rafı (üst bölüm F'den). Hareket azaltma açıksa durur; üstüne gelince durur.
 import { gorsel, sec } from '../lib/i18n';
 import type { Dil } from '../data/urunler';
+import { rafGenislik } from '../data/olcek';
 interface Props { dil: Dil }
 const { dil } = Astro.props;
 const t = sec(dil);
@@ -26,7 +27,7 @@ const raf: [string, number, string, string][] = [
     <div class="raf">
       {[0, 1].map((k) => (
         <div class="grup" aria-hidden={k === 1 ? 'true' : undefined}>
-          {raf.map(([n, h, a, e]) => <img src={gorsel('raf/' + n + '.webp')} alt={k === 1 ? '' : t(a, e)} style={`height:${h}px`} loading="lazy" decoding="async">)}
+          {raf.map(([n, h, a, e]) => <img src={gorsel('raf/' + n + '.webp')} alt={k === 1 ? '' : t(a, e)} style={`width:${rafGenislik(n, 9)}px`} loading="lazy" decoding="async">)}
         </div>
       ))}
     </div>
@@ -39,7 +40,7 @@ const raf: [string, number, string, string][] = [
   .raf { display: flex; width: max-content; animation: kay 80s linear infinite; }
   .serit-dis:hover .raf { animation-play-state: paused; }
   .grup { display: flex; align-items: flex-end; gap: 56px; padding: 0 28px 44px; }
-  .grup img { width: auto; flex: none; display: block; }
+  .grup img { height: auto; flex: none; display: block; filter: drop-shadow(0 14px 12px rgba(36, 36, 94, 0.16)); }
   @keyframes kay { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .raf { animation: none; } }
   @media (max-width: 640px) { .grup { gap: 32px; } .grup img { zoom: 0.62; } }

@@ -4,6 +4,7 @@
 import { sayfa, gorsel, sec } from '../lib/i18n';
 import { GRUPLAR, urunSayisi, type Dil } from '../data/urunler';
 import type { UstSecenek } from '../data/site';
+import { rafGenislik } from '../data/olcek';
 interface Props { dil: Dil; secenek: UstSecenek; panel: boolean }
 const { dil, secenek, panel } = Astro.props;
 const t = sec(dil);
@@ -51,7 +52,7 @@ const grupAlt: Record<string, string> = {
 const grupYolu = (id: string) => sayfa('urunler', dil) + '?grup=' + id;
 const OK = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const RAF = ['guc_mini_j', 'buzd_kucuk', 'kar_orta_j', 'doggy_kutu', 'guc_battal_j', 'buzd_orta', 'kar_buyuk_j', 'kitty_kutu', 'guc_jumbo_j', 'buzd_buyuk', 'kar_mini_j', 'guc_orta_j', 'guc_buyuk_j'];
-const rafBoy = (n: string) => n.startsWith('buzd') ? 112 : (n.startsWith('doggy') || n.startsWith('kitty')) ? 92 : 168;
+
 ---
 <section aria-labelledby={id} class:list={['ana-ust', 'ust-' + secenek.toLowerCase()]} data-ust={panel ? secenek : undefined}>
   {secenek === 'K' && (
@@ -207,7 +208,7 @@ const rafBoy = (n: string) => n.startsWith('buzd') ? 112 : (n.startsWith('doggy'
         <div class="f-serit">
           <div class="f-kayan">
             {[...RAF, ...RAF].map((n) => (
-              <span class="f-urun"><img src={gorsel('raf/' + n + '.webp')} alt="" style={`height:${rafBoy(n)}px`} loading="lazy"><i></i></span>
+              <span class="f-urun"><img src={gorsel('raf/' + n + '.webp')} alt="" style={`width:${rafGenislik(n, 10)}px`} loading="lazy"><i></i></span>
             ))}
           </div>
         </div>
@@ -341,7 +342,7 @@ const rafBoy = (n: string) => n.startsWith('buzd') ? 112 : (n.startsWith('doggy'
   .f-serit:hover .f-kayan { animation-play-state: paused; }
   @keyframes f-kay { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .f-urun { position: relative; display: block; flex: none; }
-  .f-urun img { display: block; width: auto; filter: drop-shadow(0 14px 12px rgba(36, 36, 94, 0.18)); position: relative; z-index: 1; }
+  .f-urun img { display: block; height: auto; filter: drop-shadow(0 14px 12px rgba(36, 36, 94, 0.18)); position: relative; z-index: 1; }
   .f-urun i { position: absolute; left: 6%; right: 6%; bottom: -6px; height: 16px; border-radius: 50%; background: radial-gradient(closest-side, rgba(20, 20, 50, 0.32), transparent); filter: blur(3px); }
   .f-tahta { position: relative; height: 62px; }
   .f-tahta .ust { position: absolute; left: 0; right: 0; top: 0; height: 22px; background: linear-gradient(180deg, #FFFFFF, #ECEDF2); box-shadow: inset 0 -1px 0 rgba(36, 36, 94, 0.06); }
