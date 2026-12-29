@@ -17,11 +17,15 @@
     kehribar: { ad: 'Kehribar', renk: '#F4A438' }, lavanta: { ad: 'Lavanta', renk: '#B3B1CB' }, pastel: { ad: 'Pastel turuncu', renk: '#EB9A7C' }
   };
   var UST = { C: 'Belgeli üretim', D: 'Açık yeşil zemin, liste', E: 'Koyu sahne', F: 'Kayan ürün rafı', G: 'Yazının içinde ürünler', H: 'Doğa ve belgeler', I: 'Gün ışığı, kaide', J: 'Dev yaprak', K: 'Tepeler ve güneş' };
+  var HZEMIN = {
+    orman: { ad: 'Orman yeşili', renk: '#1F3B2B' }, lacivert: { ad: 'Lacivert', renk: '#24245E' }, antrasit: { ad: 'Antrasit', renk: '#383E42' },
+    gece: { ad: 'Gece mavisi', renk: '#172039' }, petrol: { ad: 'Petrol', renk: '#174245' }, acik: { ad: 'Açık', renk: '#EEF2E6' }
+  };
   var depo = { get: function (k) { try { return localStorage.getItem('neta-' + k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem('neta-' + k, v); } catch (e) {} } };
   var q = new URLSearchParams(location.search);
   var vars = document.body.dataset.ustVarsayilan || 'H';
   function al(k, liste, v) { var x = q.get(k); if (liste[x]) return x; x = depo.get(k); return liste[x] ? x : v; }
-  var secim = { ana: al('ana', ANA, 'lacivert'), vurgu: al('vurgu', VURGU, 'beyaz'), ust: al('ust', UST, vars) };
+  var secim = { ana: al('ana', ANA, 'lacivert'), vurgu: al('vurgu', VURGU, 'beyaz'), ust: al('ust', UST, vars), hzemin: al('hzemin', HZEMIN, 'orman') };
 
   function uygula() {
     var a = ANA[secim.ana];
@@ -30,6 +34,7 @@
     root.style.setProperty('--ana-12', 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',0.12)');
     root.style.setProperty('--vurgu', VURGU[secim.vurgu].renk);
     root.dataset.ust = secim.ust;
+    root.dataset.hzemin = secim.hzemin;
     if (secim.vurgu === 'beyaz') delete root.dataset.vurgu; else root.dataset.vurgu = secim.vurgu;
     var meta = document.querySelector('meta[name=theme-color]'); if (meta) meta.content = a.renk;
   }
@@ -60,6 +65,7 @@
   function doldur() {
     var html = '<div class="box" role="dialog" aria-label="Tasarım denemesi">';
     if (ustVar) html += '<h4>Anasayfa üst bölüm</h4><div class="row">' + Object.keys(UST).map(function (k) { return dugme('ust', k, '<span class="harf">' + k + '</span><span>' + UST[k] + '</span>'); }).join('') + '</div>';
+    if (document.querySelector('[data-ust="H"]')) html += '<h4>H: Doğa ve belgeler zemini</h4><div class="row">' + Object.keys(HZEMIN).map(function (k) { return dugme('hzemin', k, '<span class="dot" style="background:' + HZEMIN[k].renk + '"></span>' + HZEMIN[k].ad); }).join('') + '</div>';
     html += '<h4>Ana renk</h4><div class="row">' + Object.keys(ANA).map(function (k) { return dugme('ana', k, '<span class="dot" style="background:' + ANA[k].renk + '"></span>' + ANA[k].ad); }).join('') + '</div>';
     html += '<h4>Koyu zemindeki iletişim yazıları</h4><div class="row">' + Object.keys(VURGU).map(function (k) { return dugme('vurgu', k, '<span class="dot" style="background:' + VURGU[k].renk + '"></span>' + VURGU[k].ad); }).join('') + '</div>';
     html += '<p>Bu panel yalnızca önizlemede. Seçim sayfalar arasında korunur.</p></div>';
@@ -73,9 +79,10 @@
     if (b.classList.contains('toggle')) { wrap.classList.toggle('open'); doldur(); wrap.querySelector('.toggle').focus(); return; }
     secim[b.dataset.g] = b.dataset.k;
     depo.set(b.dataset.g, b.dataset.k);
+    if (b.dataset.g === 'hzemin') { secim.ust = 'H'; depo.set('ust', 'H'); }
     uygula(); doldur();
     var y = wrap.querySelector('[data-g="' + b.dataset.g + '"][data-k="' + b.dataset.k + '"]'); if (y) y.focus();
-    if (b.dataset.g === 'ust') window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (b.dataset.g === 'ust' || b.dataset.g === 'hzemin') window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   document.addEventListener('click', function (e) { if (e.target.isConnected && !wrap.contains(e.target) && wrap.classList.contains('open')) { wrap.classList.remove('open'); doldur(); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && wrap.classList.contains('open')) { wrap.classList.remove('open'); doldur(); wrap.querySelector('.toggle').focus(); } });
