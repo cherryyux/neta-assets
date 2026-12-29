@@ -43,6 +43,7 @@
     '#onizleme .etiket{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}' +
     '#onizleme .box{position:absolute;left:0;bottom:54px;width:340px;max-width:calc(100vw - 32px);max-height:calc(100vh - 90px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.2);padding:16px;display:none}' +
     '#onizleme.open .box{display:block}' +
+    '@media (max-width:600px){#onizleme>button{padding:0 12px;height:40px}#onizleme:not(.open) .etiket{display:none}}' +
     '#onizleme h4{margin:0 0 8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#6b6b72;font-weight:600}' +
     '#onizleme .row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}' +
     '#onizleme .opt{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 10px;line-height:1.2;border-radius:10px;border:1.5px solid #e3e3e8;background:#fff;font:inherit;font-size:13px;cursor:pointer;text-align:left;color:inherit}' +
